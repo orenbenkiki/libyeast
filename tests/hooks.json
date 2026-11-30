@@ -515,6 +515,59 @@
     }
   ],
 
+  "repeated_sentences.py": [
+    {
+      "probes": "a comment in a function body",
+      "file": "# SPDX-License-Identifier: MIT\n\"\"\"A probe. The hooks read it.\"\"\"\n\n\ndef held() -> int:\n    \"\"\"The count a walk takes.\"\"\"\n    # The walk counts the ways.\n    return 1\n",
+      "answers": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk counts the ways", "new_string": "The count a walk takes" }
+      },
+      "passes": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk counts the ways", "new_string": "The walk counts the calls" }
+      }
+    },
+    {
+      "probes": "a comment",
+      "file": "# SPDX-License-Identifier: MIT\n\"\"\"A probe. The hooks read it.\"\"\"\n\n# The set a walk builds. The walk reads the grammar.\nHELD = ()\n",
+      "answers": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk reads the grammar", "new_string": "The set a walk builds" }
+      },
+      "passes": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk reads the grammar", "new_string": "The walk reads the tree" }
+      }
+    },
+    {
+      "probes": "a string literal",
+      "file": "# SPDX-License-Identifier: MIT\n\"\"\"A probe. The hooks read it.\"\"\"\n\nHELD = \"The set a walk builds. The walk reads the grammar.\"\n",
+      "answers": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk reads the grammar", "new_string": "The set a walk builds" }
+      },
+      "passes": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk reads the grammar", "new_string": "The walk reads the tree" }
+      }
+    },
+    {
+      "probes": "a markdown line",
+      "file": "# The design\n\nThe set a walk builds. The walk reads the grammar.\n",
+      "answers": {
+        "tool_input": { "file_path": "TREE/DESIGN.md", "old_string": "The walk reads the grammar", "new_string": "The set a walk builds" }
+      },
+      "passes": {
+        "tool_input": { "file_path": "TREE/DESIGN.md", "old_string": "The walk reads the grammar", "new_string": "The walk reads the tree" }
+      }
+    },
+    {
+      "probes": "a docstring",
+      "file": "# SPDX-License-Identifier: MIT\n\"\"\"A probe. The hooks read it.\n\nThe set a walk builds. The walk reads the grammar.\n\"\"\"\n",
+      "answers": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk reads the grammar", "new_string": "The set a walk builds" }
+      },
+      "passes": {
+        "tool_input": { "file_path": "TREE/generator/probe.py", "old_string": "The walk reads the grammar", "new_string": "The walk reads the tree" }
+      }
+    }
+  ],
+
   "prose_answer.py": [
     {
       "probes": "a proposal the critic states",

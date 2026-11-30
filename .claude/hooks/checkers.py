@@ -50,12 +50,13 @@ import prose_citations
 import prose_rewrite
 import prose_words
 import public_citations
+import repeated_sentences
 import settling_state
 import short_comments
 import step_arguments
 import unread_files
 
-# The prose of a fragment the edit touches, or a literal of that edit. `prose_words` and `prose_rewrite` read that text.
+# The prose of a fragment the edit touches, or a literal of that edit.
 _PROSE = "prose"
 
 # The text of a markdown file whole, or the touched fragments and literals of a source joined. `no_tree_numbers` reads a
@@ -141,6 +142,7 @@ _CHECKERS = (
         lambda one: prose_rewrite.refusal_for(one.said, one.path, one.is_stating_why, one.is_literal),
         _PROSE,
     ),
+    ("repeated_sentences.py", lambda one: repeated_sentences.refusal_for(one.said, one.path), _PROSE),
     ("no_tree_numbers.py", lambda one: no_tree_numbers.refusal_for(one.said, one.path), _DOCUMENT),
     (
         "prose_citations.py",
@@ -219,10 +221,11 @@ def refusals_for_edit(edit: Any, path: str) -> list[str]:
     """
     The refusals `_CHECKERS` gives for an edit. `path` names the file relative to the tree.
 
-    A fragment the edit touches takes a separate pass through the `_PROSE` checkers where its prose is not blank. So
-    does a literal of that edit. A markdown file goes to the `_DOCUMENT` checkers whole. A source hands the `_DOCUMENT`
-    checkers the touched fragments and literals joined together. `is_prose_of_the_project` decides whether a file
-    reaches the prose checkers at all. The `_ANY` checkers read the file either way.
+    A fragment the edit touches takes a separate pass through the `_PROSE` checkers where its prose is not blank. A
+    touched literal goes through the `_PROSE` checkers even where it is blank. A markdown file goes to the `_DOCUMENT`
+    checkers whole. A source hands the `_DOCUMENT` checkers the touched fragments and literals joined together.
+    `is_prose_of_the_project` decides whether a file reaches the prose checkers at all. The `_ANY` checkers read the
+    file either way.
 
     A `_PROSE` checker and a `_DOCUMENT` checker read the text with the wrapping taken out. A `_FILE` checker reads
     `_measured` and no text.

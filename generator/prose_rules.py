@@ -148,8 +148,8 @@ _A_BACK_POINTER = re.compile(r"^(?:It|Its|They|Their|That|Those|This|These)\b")
 # The pronoun openers in a row before the run wants a named subject behind it.
 _FEWEST_IN_A_RUN = 2
 
-# The markup closing a sentence off. The full-stop check strips this markup first. A full stop inside emphasis then
-# counts.
+# The markup and whitespace closing a sentence off. The full-stop check strips this markup first. A full stop inside
+# emphasis then counts.
 _CLOSING_MARKUP = re.compile(r"[*_`\s]+$")
 
 # The pattern matches a sentence. A sentence ends at a full stop, a question mark or an exclamation mark. A block
@@ -554,11 +554,13 @@ def said_by(prose: str) -> str:
     return "\n\n".join(" ".join(one.split()) for one in A_PARAGRAPH_BREAK.split(read) if one.strip())
 
 
-def _sentences(prose: str) -> list[str]:
+def sentences(prose: str) -> list[str]:
     """
-    The sentences `prose` writes, a list entry apiece, with the code spans intact.
+    Split `prose` into a list of its sentences, and leave a code span intact.
 
-    A full stop inside a code span belongs to the name. The split skips it. A paragraph break ends a sentence.
+    The split skips a full stop inside a code span. A paragraph break ends a sentence.
+
+    Public. `words_found` splits prose through `sentences`.
     """
     held = []
     for paragraph in A_PARAGRAPH_BREAK.split(prose):
@@ -663,7 +665,7 @@ def words_found(prose: str) -> dict[str, list[str]]:
     then read a bolded claim as a bare one.
     """
     found: dict[str, set[str]] = {fault: set() for fault in _A_WORD_RULE}
-    for sentence in _sentences(said_by(prose)):
+    for sentence in sentences(said_by(prose)):
         bare = _EMPHASIS.sub("", sentence).strip()
         for what, (patterns, _) in _A_WORD_RULE.items():
             for pattern in patterns:
@@ -738,7 +740,7 @@ def _fragment_faults(prose: str) -> list[str]:
     closing that sentence is markup, and a full stop inside it counts. A paragraph opening on a pronoun sends the reader
     back over the blank line to find the noun.
     """
-    said = [one for one in _sentences(said_by(prose)) if _CLOSING_MARKUP.sub("", one)]
+    said = [one for one in sentences(said_by(prose)) if _CLOSING_MARKUP.sub("", one)]
     if not said:
         return []
     found = []
@@ -774,7 +776,7 @@ def _pronoun_openers(prose: str, is_opener_reported: bool) -> list[str]:
     for at, paragraph in enumerate(A_PARAGRAPH_BREAK.split(prose)):
         if at == 0 and is_opener_reported:
             continue
-        said = _sentences(said_by(paragraph))
+        said = sentences(said_by(paragraph))
         pronoun = _A_PRONOUN_OPENER.match(_EMPHASIS.sub("", said[0]).strip()) if said else None
         if pronoun:
             found.append(f"[a paragraph opening on a pronoun: {pronoun.group(0).strip()!r}] {said[0].strip()}")
@@ -936,7 +938,7 @@ def _shape_faults(prose: str, is_stating_why: bool = False) -> list[str]:
         f"[a possessive with its noun dropped: {elided.group(0).strip()!r}] {elided.group(0).strip()}"
         for elided in _AN_ELIDED_NOUN_BEFORE_A_CONJUNCTION.finditer(prose)
     ]
-    for sentence in _sentences(whole):
+    for sentence in sentences(whole):
         said = sentence.strip()
         over = _over(said, is_stating_why) if len(said.split()) >= _FEWEST_WORDS else []
         nominal = _A_NOMINAL_SUBJECT.match(said)

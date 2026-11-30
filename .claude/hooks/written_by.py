@@ -4,10 +4,10 @@
 Say whether a Python script writes a file. `no-shell-file-writes.sh` asks this of a script its `declared` list leaves
 out.
 
-A function writes where its body opens a file for writing. A function also writes where it calls a function that writes.
-The call may reach a function of the same module or a function of a module of the tree. The code of a script includes
-the functions the script defines. A script writes where that code writes. A script calling `claim_state.claims_written`
-writes the claim store, and its own text opens nothing.
+A function writes where its body opens a file for writing or calls `write_text` or `write_bytes`. A function also writes
+where it calls a function that writes. The call may reach a function of the same module or a function of a module of the
+tree. The code of a script includes the functions the script defines. A script writes where that code writes. A script
+calling `claim_state.claims_written` writes the claim store through `replaced`, and its own text opens nothing.
 
 The modules of the tree sit under the directories `_SEARCHED` names. A module outside them is no module of the tree.
 

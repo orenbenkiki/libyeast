@@ -644,7 +644,7 @@ def asked_in(asked: str) -> str:
 
 def said_by(one: Fragment) -> str:
     """
-    A fragment as a claims reader reads it. The prose comes first and the code it documents follows.
+    A fragment as a claims reader reads it. The key and the line come first, then the prose, then the code it documents.
 
     Public. `converge_claims` writes a fragment into the reader's message this way. `.claude/mcp/fetch_fragments.py`
     answers a fetch this way unless it serves an outline.

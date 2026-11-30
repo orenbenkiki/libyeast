@@ -8271,16 +8271,15 @@ _LOWER_REPETITIONS = _Phase(
 )
 
 # The phase takes `_EVERY_FORBIDDEN_ONLY_MATCHES_AND_ASKS` to none. `interpreter._is_forbidden_here` matches an
-# exclusion's pattern through `_try_probe`, and the probe rewinds the match. An exclusion forbids a pattern. The step
-# gives that pattern a copy that matches and asks. The phase runs before `lower-scopes` lowers a `(token)`. The copy
-# drops the `(token)` nodes.
+# exclusion's pattern through `_try_probe`, and the probe rewinds the match. The phase runs before `lower-scopes` lowers
+# a `(token)`.
 _FORBIDDEN_PROBES = _Phase(
     "forbidden-probes",
     settles=_EVERY_FORBIDDEN_ONLY_MATCHES_AND_ASKS,
     steps=(
-        # An exclusion forbids a pattern. The step gives that pattern a copy of its own. The copy drops the `(token)`
-        # nodes and matches the same text. The productions the pattern reaches get copies too. The calls inside the
-        # copies name the copies. The originals keep their tokens for the ways outside the pattern.
+        # The step gives the pattern of an exclusion a copy of its own. The copy drops the `(token)` nodes and matches
+        # the same text. The productions the pattern reaches get copies too. The calls inside the copies name the
+        # copies. The originals keep their tokens for the ways outside the pattern.
         _Step("mint-forbidden-probes", _mint_forbidden_probes, settles=_EVERY_FORBIDDEN_ONLY_MATCHES_AND_ASKS),
     ),
 )

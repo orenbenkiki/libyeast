@@ -181,8 +181,6 @@ The prose checkers read a comment beside code and a document alike.
   twice. The copy left behind goes quietly false. A pair of places may want the same detail. The first place of such a
   pair says the detail, and the second cites the first. Parallel wording for parallel things is no repeat. *Not
   mechanised.*
-- **a-sentence-is-written-once-per-fragment** - a fragment does not repeat a sentence word for word across its sites. A
-  writer edits a site and leaves its copy alone. The copy goes quietly false. *Not mechanised.*
 - **a-comment-describes-what** - a comment says HOW only where HOW matters. Density matches the surrounding code. **The
   default is no WHY at all.** A comment may say why code sits where it sits. The comment says so only where a reader
   would otherwise move the code. The explanation runs to a single sentence, and a checker holds its claims like any

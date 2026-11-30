@@ -109,7 +109,7 @@ ys_char ys_next_char_slow(const uint8_t *bytes, size_t size) {
     return YS_KEY_CONTENT | YS_LENGTH_BITS(lead.length);
 }
 
-// Advance while the character is in `set`. The ASCII branch classifies a byte at a time.
+// The ASCII branch classifies a byte at a time.
 ys_consumed ys_consume_set(const uint8_t *bytes, size_t size, ys_set_id set) {
     const uint32_t wanted = YS_SET_BITS[set];
     ys_consumed taken = {0, 0};

@@ -2061,6 +2061,9 @@
   character would turn the refined failure into an error. A run inside a `(max)` window could cross the window's
   ceiling. A site where either can happen keeps the counted run.
 
+- `repeated_sentences` refuses a fragment or a string literal that writes a sentence twice. `checkers` runs it on an
+  edit.
+
 - `every-gated-way-acts-first` checks that a way with a gate performs an action before anything else.
   `flatten-call-trees` reduces it.
 

@@ -243,7 +243,8 @@ appends its result to this file with `settling_state.completed`. The append hold
 ### The checkers
 
 `checkers` holds the list of mechanical checkers. Prose passes through the checkers before a file, a queue or a list of
-pending proposals takes it. `draft_refusals` runs the checkers over a draft bound for the tree or the queue.
+pending proposals takes it. `draft_refusals` runs the checkers through `text_refusals` over a draft bound for the tree
+or the queue.
 
 A caller reaches the checkers through `checkers.refusals_for_edit`. The function reads a write to a file.
 `apply_prose.text_refusals` asks `refusals_for_edit` about a file with new text. `apply_prose.draft_refusals` asks

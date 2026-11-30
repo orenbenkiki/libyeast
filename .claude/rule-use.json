@@ -2,7 +2,7 @@
   "_": "A settling run cites a rule of `.claude/conventions.md` per change. `cited` counts the changes citing a rule. `accepted` counts the changes the comparator let through. `overlaps` pairs a rule with a second rule. A later change applied that second rule to the same run of text. `record_run` writes this file.",
   "rules": {
     "a-comment-describes-what": {
-      "cited": 659,
+      "cited": 660,
       "accepted": 392
     },
     "a-condition-names-what-decides-it": {
@@ -22,16 +22,16 @@
       "accepted": 6
     },
     "a-piece-of-prose-is-written-once": {
-      "cited": 1126,
-      "accepted": 469
+      "cited": 1128,
+      "accepted": 471
     },
     "a-sentence-names-its-actor": {
       "cited": 1927,
       "accepted": 953
     },
     "a-sentence-says-one-thing": {
-      "cited": 9945,
-      "accepted": 4397
+      "cited": 9948,
+      "accepted": 4400
     },
     "every-claim-is-checked-before-it-is-written": {
       "cited": 251,
