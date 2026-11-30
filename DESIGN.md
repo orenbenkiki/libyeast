@@ -391,7 +391,7 @@ comparator decided.
 
 #### Failures
 
-1. A rate-limited or overloaded API stops the run, and a later run resumes.
+1. A rate-limited or overloaded API stops the run, and a later run of `generator/converge_claims.py` resumes.
    https://platform.claude.com/docs/en/api/errors names those statuses. `agent_calls.does_the_reply_stop_the_run` reads
    the status off a reply.
 
@@ -399,7 +399,7 @@ comparator decided.
    `generator/converge_prose.py` counts a critic call that speaks for no fragment of its batch as dead too. The driver
    kills a call past its time limit, and that call counts as dead. A dead call stops the run as a fault. A reply that
    `does_the_reply_stop_the_run` accepts stops the run as resumable instead. A condense call of
-   `generator/converge_prose.py` stops the run as a fault even on such a reply. A claims call of `converge_claims` that
+   `generator/converge_prose.py` stops the run as resumable on such a reply too. A claims call of `converge_claims` that
    ran out of answers gives up its fragment and stops nothing. A call dying in `agent_calls` leaves a transcript under
    `dead/` in the run's directory. A stop as a fault names that transcript. A stop over an agent lacking a tool or
    writing no init line names none. A dead seed call names none. A stop over a critic speaking for no fragment names its
@@ -445,7 +445,8 @@ A person investigates a stop with the status `FAILED`.
 The critic and the comparator read prose. The condense reads the proposals the critics raised. The claims agent reads
 prose too. The rest of the pass is mechanism. `converge_prose` starts an agent through `agent_calls` as
 `claude -p --agent`, writes a message to the agent's standard input, and reads a JSON answer. An agent holds the tools
-`write_agent_prompts.TOOLS` names for it. The message contains what the agent reads.
+`write_agent_prompts.TOOLS` names for it. The message contains the batch the agent reads. The claims agent fetches
+further fragments through its tools.
 
 `.claude/agents/prose-critic.md` is the critic's system prompt, as https://code.claude.com/docs/en/sub-agents says of an
 agent definition. `write_agent_prompts` writes the answer schema, the conventions and the rejected proposals into that

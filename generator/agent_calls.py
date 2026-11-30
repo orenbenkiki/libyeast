@@ -375,10 +375,10 @@ def does_the_reply_stop_the_run(reply: dict[str, Any]) -> bool:
     """
     Whether the reply stops the run.
 
-    An error reply with a status in `_A_WALL` stops the run. This answers false for an error with another status. The
-    caller decides what such an error does.
+    An error reply with a status in `_A_WALL` stops the run. So does the reply of an agent a stop signal ended. This
+    answers false for an error of another kind.
     """
-    return bool(reply.get("is_error")) and reply.get("api_error_status") in _A_WALL
+    return bool(reply.get(KILLED)) or bool(reply.get("is_error")) and reply.get("api_error_status") in _A_WALL
 
 
 def killed(caller: Caller) -> None:

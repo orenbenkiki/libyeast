@@ -2207,7 +2207,8 @@
 ### Fixed
 
 - `converge_prose` recorded the reply of an agent a stop signal ended, and a later run read that reply as a dead call.
-  Such a reply stops the run and records no result. The next run makes the call again.
+  Such a reply stops the run and records no result. The next run makes the call again. The claims pass, the seed calls
+  and the condense call stop on such a reply too, and the run stays resumable.
 
 - `every-option-is-reachable` read a way apart from what runs after it. A way that did not fail counted as keeping the
   parse. A failure further on still comes back into the choice. A gate counted as refusing the states it admits. The

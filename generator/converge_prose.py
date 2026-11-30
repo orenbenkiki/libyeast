@@ -887,12 +887,12 @@ async def _calling(  # pylint: disable=broad-exception-caught
     except Exception as caught:  # failure-is-reported: The error reply below holds the exception.
         said = None
         reply = {"is_error": True, "result": f"the call raised {type(caught).__name__}: {caught}"}
-    if reply.get(agent_calls.KILLED):
-        _stop(state, str(reply["result"]), True)
-    if state.caller.is_killing or reply.get(agent_calls.KILLED):
-        return
     is_stopping = agent_calls.does_the_reply_stop_the_run(reply)
     stopped = str(reply.get("result") or reply.get("api_error_status")) if is_stopping else ""
+    if state.caller.is_killing or reply.get(agent_calls.KILLED):
+        if is_stopping:
+            _stop(state, stopped, True)
+        return
     told = str(reply.get("result") or "")[:2000]
     if reply.get("transcript"):
         told += f". {reply['transcript']} holds what the call streamed"
@@ -1076,6 +1076,9 @@ async def _condensed(state: _Settling) -> None:
     ask = f"{_CONDENSE}\n\n{agent_answers.rules_by_use()}\n\n{_ruled()}"
     message = f"{ask}\n\n{json.dumps(proposals, indent=2)}"
     said, reply = await agent_calls.spoken(state.caller, "condense", message, (len(proposals), 0))
+    if agent_calls.does_the_reply_stop_the_run(reply):
+        _stop(state, str(reply.get("result") or reply.get("api_error_status")), True)
+        return
     if said is None:
         why = str(reply.get("result"))[:160]
         _stop(state, f"the condense call died: {why}. {reply.get('transcript')} holds what it streamed", False)

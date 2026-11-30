@@ -33,8 +33,9 @@ These bind your messages as much as your file edits.
 </rules>
 RULES
 
-# The settling loop records the rules this project's writers break. The lines below print those rules.
-# `agent_answers.rules_by_use` writes those rules to a list. The critic reads that list too. In a tree where the
-# settling loop has run no round, `gate.rule_use` answers with an empty map. The hook then prints nothing.
+# `generator/record_run.py` counts the citations of a rule a change cites. It also counts the citations the comparator
+# accepts. The lines below print some of the counted rules. `agent_answers.rules_by_use` chooses the rules to print.
+# `rules_by_use` writes a line per rule. The critic reads that list too. In a tree where the settling loop has run no
+# round, `gate.rule_use` answers with an empty map. The hook then prints nothing.
 PYTHONPATH="$CLAUDE_PROJECT_DIR/generator" python3 -c \
     'import agent_answers; said = agent_answers.rules_by_use(); print(said) if said else None'

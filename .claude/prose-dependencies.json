@@ -4351,7 +4351,7 @@
       "own": "1361e7af9277c0ca:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_is_refused": "a87d3fc142814b6e",
         "Python:converge_prose.py:_read_critic": "8fa9b34bc2cd6b63",
         "Python:converge_prose.py:_stop": "07034d779edff2d3"
@@ -4407,27 +4407,6 @@
         "mentions:_A_PASS_BUDGET": "c51351d83ca10988"
       }
     },
-    "Markdown:DESIGN.md:Failures #5f197067": {
-      "own": "5f1970673ee54200:e3b0c44298fc1c14",
-      "rounds": 1,
-      "read": {
-        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
-        "Python:agent_calls.py:_kept": "cc07234b2426b702",
-        "Python:agent_calls.py:_replied": "897588ccbd389a31",
-        "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
-        "Python:claim_state.py:stale_claims": "509b6e21b4bd684d",
-        "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
-        "Python:converge_prose.py:_died": "ffaa8877ae3a8c6e",
-        "Python:converge_prose.py:_read": "d27a832c0ea36120",
-        "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "Python:settling_state.py:prose_queue": "a57112a95b904aca",
-        "Python:settling_state.py:prose_queue_rewritten": "98c3b7c247eab791",
-        "Python:settling_state.py:prose_state_written": "82cf2dcf879a1a71",
-        "callers:does_the_reply_stop_the_run": "8af6096ea28e9def"
-      }
-    },
     "Markdown:DESIGN.md:Failures #7814d380": {
       "own": "7814d380d2ce11e9:e3b0c44298fc1c14",
       "rounds": 1,
@@ -4439,6 +4418,28 @@
         "Python:converge_prose.py:_stop": "07034d779edff2d3"
       }
     },
+    "Markdown:DESIGN.md:Failures #7f79ecf8": {
+      "own": "7f79ecf85ff72b17:e3b0c44298fc1c14",
+      "rounds": 1,
+      "read": {
+        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
+        "Python:agent_calls.py:_kept": "cc07234b2426b702",
+        "Python:agent_calls.py:_replied": "897588ccbd389a31",
+        "Python:agent_calls.py:does_the_reply_stop_the_run": "ffc31304f0509de9",
+        "Python:agent_calls.py:try_stopping": "efcb977ad27b18f0",
+        "Python:claim_state.py:stale_claims": "509b6e21b4bd684d",
+        "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
+        "Python:converge_claims.py:_re_read": "d140187e16bd155a",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
+        "Python:converge_prose.py:_died": "ffaa8877ae3a8c6e",
+        "Python:converge_prose.py:_read": "d27a832c0ea36120",
+        "Python:converge_prose.py:_seed": "40a12efd28248c78",
+        "Python:settling_state.py:prose_queue": "a57112a95b904aca",
+        "Python:settling_state.py:prose_queue_rewritten": "98c3b7c247eab791",
+        "Python:settling_state.py:prose_state_written": "82cf2dcf879a1a71"
+      }
+    },
     "Markdown:DESIGN.md:Failures #b30633ee": {
       "own": "b30633ee6604b369:e3b0c44298fc1c14",
       "rounds": 1,
@@ -4447,21 +4448,24 @@
         "Python:converge_prose.py:_try_compare_task": "10b5d236a7b51495"
       }
     },
-    "Markdown:DESIGN.md:Failures #c7b78625": {
-      "own": "c7b78625e1dfeb4f:e3b0c44298fc1c14",
+    "Markdown:DESIGN.md:Failures #b6d9654e": {
+      "own": "b6d9654e9ae1edae:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:_A_WALL": "97189c569ff4cd6f",
-        "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78"
+        "Python:agent_calls.py:does_the_reply_stop_the_run": "ffc31304f0509de9",
+        "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
+        "Python:converge_claims.py:_stop": "9167c2cb6666d90b",
+        "callers:does_the_reply_stop_the_run": "c08f34b1d83d36ee"
       }
     },
     "Markdown:DESIGN.md:Failures #cab6fc92": {
       "own": "cab6fc927c6020dd:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_run": "68333436bb727861",
-        "callers:converge_prose._condensed": "c4cfe53a044188eb"
+        "callers:_condensed": "c4cfe53a044188eb"
       }
     },
     "Markdown:DESIGN.md:Failures #d483a65e": {
@@ -4669,9 +4673,10 @@
       "rounds": 1,
       "read": {
         "Markdown:prose-claims.md": "ff1429ca4abccde6",
-        "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
+        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
+        "Python:agent_calls.py:does_the_reply_stop_the_run": "ffc31304f0509de9",
         "Python:agent_calls.py:spoken": "3276da09d5ba2b5f",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py": "c8c22c39f8dc6f58",
         "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced",
         "callers:agent_calls": "e3b0c44298fc1c14"
       }
@@ -4701,17 +4706,14 @@
         "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a"
       }
     },
-    "Markdown:DESIGN.md:The agents #a1b06254": {
-      "own": "a1b0625411a7b005:e3b0c44298fc1c14",
+    "Markdown:DESIGN.md:The agents #beef456b": {
+      "own": "beef456bfc2130a7:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:_called": "29d3ed86368baa0c",
         "Python:agent_calls.py:_replied": "897588ccbd389a31",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
-        "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_message": "9970c3b2a24361ce",
-        "Python:converge_prose.py:_proposed": "bda77650ed80c5df",
         "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced"
       }
     },
@@ -4743,16 +4745,17 @@
       "own": "c88573eef5957565:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_ruled": "a1bc27599e1e6c6d",
         "Python:converge_prose.py:_run": "68333436bb727861",
         "Python:settling_state.py:PENDING": "8c91601a27c1f08e",
         "Python:settling_state.py:SUGGESTED": "3a8e2cc3e80934a4",
         "Python:write_agent_prompts.py:_AGENTS": "f086d137154e8436",
+        "Python:write_agent_prompts.py:_HEADINGS": "2ce634c83472ce1c",
         "Python:write_agent_prompts.py:_SOURCES": "a5b63de7c8386a27",
         "Python:write_agent_prompts.py:_judged_rules": "03aba5f48c9d3673",
-        "Python:write_agent_prompts.py:_rendered": "e0c521da35a813af",
-        "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a"
+        "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a",
+        "callers:_condensed": "c4cfe53a044188eb"
       }
     },
     "Markdown:DESIGN.md:The agents #ce2623ba": {
@@ -4764,12 +4767,11 @@
         "Python:collect_fragments.py:CRITIC_BATCH": "39f9c84120f62b28",
         "Python:converge_prose.py:_ask": "b929d4aed9f7a406",
         "Python:converge_prose.py:_asked": "3fbbc1651793c4f3",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:_message": "9970c3b2a24361ce",
         "Python:write_agent_prompts.py:_AGENTS": "f086d137154e8436",
         "Python:write_agent_prompts.py:_rendered": "e0c521da35a813af",
-        "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a",
-        "mentions:CRITIC_BATCH": "2e33f408b1b78a0e"
+        "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a"
       }
     },
     "Markdown:DESIGN.md:The answer #4e05508f": {
@@ -4807,7 +4809,7 @@
       "own": "16e380f8947bcf8c:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:record_run.py:proposal_refusals": "8f0b4472a58a8e3f"
       }
     },
@@ -4934,12 +4936,12 @@
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:FAILED": "732f88745cf51cee",
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_is_refused": "a87d3fc142814b6e",
         "Python:converge_prose.py:_stop": "07034d779edff2d3",
         "Python:converge_prose.py:_written_into_tree": "2aa226da69480efe",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
-        "callers:converge_prose._stop": "bf75c82a06c11ca2"
+        "callers:converge_prose._stop": "9c560eea800a569c"
       }
     },
     "Markdown:DESIGN.md:The checkers #fda43cba": {
@@ -5003,7 +5005,7 @@
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:killed": "e98fdcf1bca38469",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
         "Python:settling_state.py:LEDGER": "046cf030b585ddd4",
         "Python:settling_state.py:PENDING": "8c91601a27c1f08e",
@@ -5017,10 +5019,10 @@
         "Python:settling_state.py:_UNSETTLED": "6f944798f561592d",
         "Python:settling_state.py:_WRITES": "0a027fe126d57c19",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d",
+        "Python:settling_state.py:completed_taken": "44dc5cc81173e7df",
         "Python:settling_state.py:prose_queue": "a57112a95b904aca",
         "Python:settling_state.py:run_locked": "97dcab8acf6a2a7f",
-        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee",
-        "callers:settling_state.completed": "fb84b31ea3a7594b"
+        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee"
       }
     },
     "Markdown:DESIGN.md:The process #6903b1da": {
@@ -5107,13 +5109,12 @@
       "own": "1988b9494f031abe:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:settling_state.py:TaskResult": "5c25a3790324adf6",
         "Python:settling_state.py:_COMPLETED_TASKS": "877c424d7fdf4fb4",
         "Python:settling_state.py:_completed_locked": "a92b672ae8281414",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d",
-        "callers:completed": "fb84b31ea3a7594b",
-        "mentions:_COMPLETED_TASKS": "a8ba09b28916944c"
+        "callers:completed": "0105dfc826a6e95d"
       }
     },
     "Markdown:DESIGN.md:The queues #2e029b19": {
@@ -5224,7 +5225,7 @@
         "Python:fetch_fragments.py:_fetched": "5cab617938d2b2fb",
         "Python:fetch_fragments.py:_mentioning": "cfcb271efd901004",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139",
-        "mentions:CLAIM_RECORD": "e674f0122b869350"
+        "mentions:CLAIM_RECORD": "4d23d2c827f5d5e7"
       }
     },
     "Markdown:DESIGN.md:The tools #6a3f878c": {
@@ -5282,12 +5283,12 @@
       "own": "19c344849e44db90:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:_try_pass": "328ef72b9f976ab8",
         "Python:settling_state.py:_completed_locked": "a92b672ae8281414",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d",
         "Python:settling_state.py:completed_taken": "44dc5cc81173e7df",
-        "callers:completed": "fb84b31ea3a7594b",
+        "callers:completed": "0105dfc826a6e95d",
         "callers:completed_taken": "5f6270acb54c0edf"
       }
     },
@@ -5296,10 +5297,8 @@
       "rounds": 1,
       "read": {
         "Python:converge_prose.py:_proposed": "bda77650ed80c5df",
-        "Python:converge_prose.py:_read_critic": "8fa9b34bc2cd6b63",
         "Python:settling_state.py:SUGGESTED": "3a8e2cc3e80934a4",
-        "callers:_proposed": "70c10a0a5ea0b72e",
-        "mentions:SUGGESTED": "1f5de8ba8597203a"
+        "mentions:SUGGESTED": "dd089af1d2ad732f"
       }
     },
     "Markdown:DESIGN.md:Updating the prose queue #261f9deb": {
@@ -5750,7 +5749,7 @@
     },
     "Python:agent_answers.py:rules_by_use": {
       "own": "5a65cb14f27dd829:f48a644cc0d7215c",
-      "rounds": 3,
+      "rounds": 1,
       "read": {
         "Python:agent_answers.py:_FEWEST_CITED": "b87f5a74fa520356",
         "Python:agent_answers.py:_RULES_SHOWN": "4f5d227d7fc4e215",
@@ -5758,7 +5757,7 @@
         "Python:converge_prose.py:_ask": "b929d4aed9f7a406",
         "Python:gate.py:rule_use": "e0c728a0cd5da839",
         "Shell:standing-rules.sh": "8e96461808a00466",
-        "callers:rules_by_use": "c7f7be174d9bbe86"
+        "callers:rules_by_use": "b1ecbe311c6b1aa6"
       }
     },
     "Python:agent_answers.py:runs_of": {
@@ -5811,14 +5810,12 @@
       }
     },
     "Python:agent_calls.py": {
-      "own": "0e150f2e41d8ffc3:9ebe275f2036d6a2",
-      "rounds": 2,
+      "own": "0e150f2e41d8ffc3:ad775869bc3afe79",
+      "rounds": 1,
       "read": {
         "Python:agent_calls.py:Caller": "e2822d0862df5424",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
-        "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced",
-        "callers:spoken": "249a37c6e78d591f"
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
+        "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced"
       }
     },
     "Python:agent_calls.py:Caller": {
@@ -5833,7 +5830,7 @@
         "Python:agent_calls.py:killed": "e98fdcf1bca38469",
         "Python:agent_calls.py:spoken": "3276da09d5ba2b5f",
         "Python:agent_calls.py:try_stopping": "efcb977ad27b18f0",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
         "mentions:Caller": "cb4ca75222e77737"
       }
@@ -5853,8 +5850,8 @@
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:_replied": "897588ccbd389a31",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
-        "mentions:KILLED": "2517f54af47df757"
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
+        "mentions:KILLED": "87a6fe42b233bc1b"
       }
     },
     "Python:agent_calls.py:RESUMABLE": {
@@ -5910,12 +5907,15 @@
       "own": "07c92df01e87a30d:97189c569ff4cd6f",
       "rounds": 1,
       "read": {
-        "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
+        "Python:agent_calls.py:does_the_reply_stop_the_run": "ffc31304f0509de9",
+        "Python:converge_claims.py:_answered": "c7db4af249ce8060",
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_claims.py:_taken_over": "340dcf025d4c36c7",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "callers:does_the_reply_stop_the_run": "8af6096ea28e9def",
-        "mentions:_A_WALL": "96a569d063985a1f"
+        "callers:does_the_reply_stop_the_run": "c08f34b1d83d36ee",
+        "mentions:_A_WALL": "26fea9a751fdca43"
       }
     },
     "Python:agent_calls.py:_KEPT": {
@@ -6047,24 +6047,20 @@
       }
     },
     "Python:agent_calls.py:does_the_reply_stop_the_run": {
-      "own": "a6ec8dd2cf1be9ef:4e18bf75d1454c78",
+      "own": "a7775d2589d164a5:ffc31304f0509de9",
       "rounds": 1,
       "read": {
-        "Python:agent_calls.py:_A_WALL": "97189c569ff4cd6f",
-        "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
-        "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "callers:does_the_reply_stop_the_run": "8af6096ea28e9def"
+        "Python:agent_calls.py:KILLED": "e453ecd3a3bccbbc",
+        "Python:agent_calls.py:_A_WALL": "97189c569ff4cd6f"
       }
     },
     "Python:agent_calls.py:killed": {
       "own": "1aa1fa7c5c0b1177:e98fdcf1bca38469",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "callers:killed": "0abb05da371a30ef",
-        "mentions:Caller": "cb4ca75222e77737",
-        "mentions:KILLED": "2517f54af47df757"
+        "mentions:KILLED": "87a6fe42b233bc1b"
       }
     },
     "Python:agent_calls.py:last_refusal": {
@@ -6086,7 +6082,7 @@
         "Python:agent_calls.py:_replied": "897588ccbd389a31",
         "Python:agent_calls.py:_spent": "302856541d262d86",
         "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "callers:spoken": "249a37c6e78d591f"
+        "callers:spoken": "c08f34b1d83d36ee"
       }
     },
     "Python:agent_calls.py:stops_on_signals": {
@@ -9537,13 +9533,11 @@
       "rounds": 1,
       "read": {
         "JS:pre-commit-review.js": "6be1cd5037d22677",
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:gate.py:report": "0f65c8c7ca5f0d83",
-        "Python:record_run.py:_pending_with": "abad75a9504616de",
         "Python:record_run.py:main": "15990788e609a19f",
         "Python:record_run.py:proposals_appended": "b40922274c829da5",
-        "Python:settling_state.py:PENDING": "8c91601a27c1f08e",
-        "callers:record_run.proposals_appended": "9790e2b789274dd6"
+        "callers:record_run.proposals_appended": "e00775dbfe7c04ec"
       }
     },
     "Python:check_proposals.py:_A_HEADING": {
@@ -10420,8 +10414,11 @@
       "own": "ab90a00a554e6323:641445c7a2315cce",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
-        "mentions:CLAIM_DRAFT": "2ad6f188fd59eed5"
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
+        "Python:prose_answer.py:_drafts": "083b0a90aa7158ff",
+        "Python:prose_answer.py:_judged": "54a1ec44717b76d5",
+        "callers:Python:prose_answer.py:_drafts": "dc8117fc34648592",
+        "mentions:CLAIM_DRAFT": "d5781431384b8094"
       }
     },
     "Python:collect_fragments.py:CLAIM_RECORD": {
@@ -10429,13 +10426,13 @@
       "rounds": 1,
       "read": {
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139",
         "Python:prose_answer.py:_reads": "2bf3bd2b3694b9b4",
         "Python:prose_answer.py:_unpointed": "b98ad42c82ba2620",
         "Python:prose_answer.py:_unread_names": "d3e42987a0405844",
         "callers:_reads": "4e00bce0e4d38791",
-        "mentions:CLAIM_RECORD": "e674f0122b869350"
+        "mentions:CLAIM_RECORD": "4d23d2c827f5d5e7"
       }
     },
     "Python:collect_fragments.py:COPIED_BELOW": {
@@ -10451,11 +10448,11 @@
       "own": "49a8344c9e66f805:39f9c84120f62b28",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:prose_answer.py": "c7d138c4ae748636",
         "Python:prose_answer.py:_batch": "5bad1cdd8020681f",
-        "callers:Python:prose_answer.py:_batch": "8b9e24c8a6bb4a33",
-        "mentions:CRITIC_BATCH": "2e33f408b1b78a0e"
+        "callers:_batch": "8b9e24c8a6bb4a33",
+        "mentions:CRITIC_BATCH": "e34c998beb50b1cf"
       }
     },
     "Python:collect_fragments.py:Fragment": {
@@ -12673,9 +12670,8 @@
       "own": "2d304ff71c18856d:1de053e64e12815f",
       "rounds": 1,
       "read": {
-        "Python:agent_calls.py:_A_WALL": "97189c569ff4cd6f",
         "Python:agent_calls.py:_spent": "302856541d262d86",
-        "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
+        "Python:agent_calls.py:does_the_reply_stop_the_run": "ffc31304f0509de9",
         "Python:agent_calls.py:try_stopping": "efcb977ad27b18f0",
         "Python:converge_claims.py:_applied": "27bafb581d9f38e2",
         "Python:converge_claims.py:_given_up": "7f06e8675b5413e6",
@@ -12763,7 +12759,7 @@
       }
     },
     "Python:converge_prose.py": {
-      "own": "8e1cc07f6c483e30:f32a8e7f2ec69427",
+      "own": "8e1cc07f6c483e30:c8c22c39f8dc6f58",
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:_called": "29d3ed86368baa0c",
@@ -12780,7 +12776,8 @@
         "Python:settling_state.py:_UNSETTLED": "6f944798f561592d",
         "Python:settling_state.py:_WRITES": "0a027fe126d57c19",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d",
-        "Python:settling_state.py:completed_taken": "44dc5cc81173e7df"
+        "Python:settling_state.py:completed_taken": "44dc5cc81173e7df",
+        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee"
       }
     },
     "Python:converge_prose.py:_AN_AGENT": {
@@ -12943,14 +12940,12 @@
     },
     "Python:converge_prose.py:_Settling": {
       "own": "12546aa34ae59be5:9d5e39cb0549d103",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
         "Python:agent_calls.py:spoken": "3276da09d5ba2b5f",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
-        "Python:converge_prose.py:_claims_files": "665d177b812fea5f",
         "Python:converge_prose.py:_converge": "4ed6e82411167019",
-        "Python:converge_prose.py:_counted": "f81e94e06d04ac77",
         "Python:converge_prose.py:_keyed_batch": "2bd1407e64dfc4b6",
         "Python:converge_prose.py:_logged": "f8320b46891e0f20",
         "Python:converge_prose.py:_progress": "e96c28d29613ecc9",
@@ -12960,8 +12955,9 @@
         "Python:converge_prose.py:_try_compare_task": "10b5d236a7b51495",
         "Python:converge_prose.py:_try_critic_task": "40b016863dcf0238",
         "Python:converge_prose.py:_try_launching": "e985c392d0d0f4db",
+        "Python:converge_prose.py:_try_pass": "328ef72b9f976ab8",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
-        "mentions:_Settling": "4dd5ed3d2f89a5b7"
+        "mentions:_Settling": "deac875d34836d5f"
       }
     },
     "Python:converge_prose.py:_Settling.is_resumable": {
@@ -13045,10 +13041,12 @@
       "read": {}
     },
     "Python:converge_prose.py:_calling": {
-      "own": "81cbaecba85b81a8:9441b26fc91e16f3",
+      "own": "81cbaecba85b81a8:7568b119a7826c05",
       "rounds": 1,
       "read": {
+        "Python:agent_calls.py:does_the_reply_stop_the_run": "ffc31304f0509de9",
         "Python:converge_prose.py:_Settling": "9d5e39cb0549d103",
+        "Python:converge_prose.py:_stop": "07034d779edff2d3",
         "Python:converge_prose.py:_try_planning": "520cf64478d7bce7",
         "Python:settling_state.py:TaskResult": "5c25a3790324adf6",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d"
@@ -13079,9 +13077,9 @@
       "read": {
         "Python:collect_fragments.py:CLAIM_DRAFT": "641445c7a2315cce",
         "Python:collect_fragments.py:CLAIM_RECORD": "7af06fdecfeae977",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
-        "callers:_claims_files": "e634a703d3114e86"
+        "callers:_claims_files": "dec13cedf827e58b"
       }
     },
     "Python:converge_prose.py:_claims_settled": {
@@ -13096,10 +13094,11 @@
       }
     },
     "Python:converge_prose.py:_condensed": {
-      "own": "f135df396da182b9:b2e62181c5e47079",
+      "own": "f135df396da182b9:1061cd8e82eb350d",
       "rounds": 1,
       "read": {
         "Python:converge_prose.py:_stop": "07034d779edff2d3",
+        "Python:record_run.py:proposal_refusals": "8f0b4472a58a8e3f",
         "Python:record_run.py:proposals_appended": "b40922274c829da5"
       }
     },
@@ -13150,7 +13149,7 @@
       "own": "3be808a98c96ccd4:e3dd2cdc6db4cf21",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:_try_launching": "e985c392d0d0f4db",
         "mentions:_finished": "3c51c34dbf4a2cc5"
       }
@@ -13290,12 +13289,12 @@
       "rounds": 1,
       "read": {
         "Python:converge_prose.py:_approved": "928586d1e4b0c9e4",
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
         "Python:converge_prose.py:_is_refused": "a87d3fc142814b6e",
         "Python:converge_prose.py:_read": "d27a832c0ea36120",
         "Python:settling_state.py:TaskResult": "5c25a3790324adf6",
-        "callers:TaskResult": "5abb7abf08d1add2",
-        "callers:_read_critic": "958cacc325af9b79"
+        "callers:_read_critic": "958cacc325af9b79",
+        "mentions:TaskResult": "6f30d3215b975e46"
       }
     },
     "Python:converge_prose.py:_resolved": {
@@ -13314,8 +13313,9 @@
       "rounds": 1,
       "read": {
         "Python:converge_prose.py:_CONDENSE": "8445d825ecb80c5c",
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
-        "callers:_ruled": "8b0bd3038f0f0a46"
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
+        "Python:settling_state.py:PENDING": "8c91601a27c1f08e",
+        "callers:_ruled": "2dea3a5550187467"
       }
     },
     "Python:converge_prose.py:_run": {
@@ -13612,7 +13612,8 @@
         "Python:collect_fragments.py:CLAIM_RECORD": "7af06fdecfeae977",
         "Python:converge_claims.py:_converge": "1f457cdfbefdcaf0",
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "mentions:CLAIM_RECORD": "e674f0122b869350"
+        "Python:converge_claims.py:_took": "1de053e64e12815f",
+        "mentions:CLAIM_RECORD": "4d23d2c827f5d5e7"
       }
     },
     "Python:fetch_fragments.py:#455b54fa": {
@@ -22610,7 +22611,7 @@
         "Python:prose_answer.py:_logged": "01fdee410c681d27",
         "Python:refusal.py:amend": "7ca139b9374fa36e",
         "Python:refusal.py:refuse": "eaf024607a33bb11",
-        "callers:_logged": "ff28432c66a6ecf4",
+        "callers:_logged": "e7577804db82ebfc",
         "mentions:_DECISIONS": "68b07adc9661581a"
       }
     },
@@ -23347,9 +23348,9 @@
     },
     "Python:prose_rules.py:_A_RULE_IS_STATED_IN": {
       "own": "9c638c7b4c75557e:dce53005be0876bf",
-      "rounds": 3,
+      "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:prose_answer.py:_proposed": "c8d1393dbeb0256f",
         "Python:prose_rules.py:_does_state_a_rule": "443abbb6dfeea72a",
         "Python:record_run.py:proposal_refusals": "8f0b4472a58a8e3f",
@@ -23359,7 +23360,7 @@
         "Python:write_agent_prompts.py:_SOURCES": "a5b63de7c8386a27",
         "Python:write_agent_prompts.py:_rendered": "e0c521da35a813af",
         "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a",
-        "callers:proposal_refusals": "ade6fb06cfd50c05",
+        "callers:proposal_refusals": "cc0d7449f609e0f8",
         "mentions:_A_RULE_IS_STATED_IN": "bdc39fdb641fe3ba"
       }
     },
@@ -24050,23 +24051,23 @@
       "own": "66bd6d3b0c3d8703:8f0b4472a58a8e3f",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_is_refused": "a87d3fc142814b6e",
         "Python:prose_answer.py:_proposed": "c8d1393dbeb0256f",
         "Python:record_run.py:_pending_with": "abad75a9504616de",
         "Python:record_run.py:main": "15990788e609a19f",
         "Python:record_run.py:proposals_appended": "b40922274c829da5",
         "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee",
-        "callers:proposal_refusals": "ade6fb06cfd50c05"
+        "callers:proposal_refusals": "cc0d7449f609e0f8"
       }
     },
     "Python:record_run.py:proposals_appended": {
       "own": "05827f357737eed0:b40922274c829da5",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:record_run.py:_pending_with": "abad75a9504616de",
-        "callers:proposals_appended": "9790e2b789274dd6"
+        "callers:proposals_appended": "e00775dbfe7c04ec"
       }
     },
     "Python:record_run.py:rule_use_counted": {
@@ -24531,9 +24532,9 @@
       "own": "629e64dc72ed5268:3a8e2cc3e80934a4",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_condensed": "1061cd8e82eb350d",
         "Python:converge_prose.py:_proposed": "bda77650ed80c5df",
-        "mentions:SUGGESTED": "1f5de8ba8597203a"
+        "mentions:SUGGESTED": "dd089af1d2ad732f"
       }
     },
     "Python:settling_state.py:Task": {
@@ -24550,8 +24551,8 @@
       "own": "bcd835cb821bbdbc:5c25a3790324adf6",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
-        "mentions:TaskResult": "ca9822fb3a4bef87"
+        "Python:converge_prose.py:_calling": "7568b119a7826c05",
+        "mentions:TaskResult": "6f30d3215b975e46"
       }
     },
     "Python:settling_state.py:UNEXAMINED": {
@@ -24719,7 +24720,7 @@
       "read": {
         "Python:settling_state.py:completed_taken": "44dc5cc81173e7df",
         "Python:settling_state.py:rewritten": "6f9c0b77ee6a8819",
-        "callers:lines_read": "666497a2a2517b29"
+        "callers:rewritten": "33f5a6c57b894749"
       }
     },
     "Python:settling_state.py:prose_queue": {
@@ -26749,9 +26750,10 @@
       "read": {
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
         "Python:converge_claims.py:_record_path": "ab23ab1621a1ea10",
+        "Python:fetch_fragments.py:_fetched": "5cab617938d2b2fb",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139",
         "Shell:no-shell-file-writes.sh": "0635ac05662e2147",
-        "mentions:CLAIM_RECORD": "e674f0122b869350"
+        "mentions:CLAIM_RECORD": "4d23d2c827f5d5e7"
       }
     },
     "Shell:no-shell-file-writes.sh:#eabeb446": {
@@ -26825,15 +26827,16 @@
         "JSON:settings.json": "e9658b90680367e1"
       }
     },
-    "Shell:standing-rules.sh:#d12655bb": {
-      "own": "d12655bb71eb3e60:e3b0c44298fc1c14",
+    "Shell:standing-rules.sh:#edb1b1ad": {
+      "own": "edb1b1adeca4ecec:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
         "Python:agent_answers.py:rules_by_use": "f48a644cc0d7215c",
         "Python:converge_prose.py:_ask": "b929d4aed9f7a406",
         "Python:gate.py:rule_use": "e0c728a0cd5da839",
+        "Python:record_run.py:_counted": "466fa8a6855c4660",
         "Shell:standing-rules.sh": "8e96461808a00466",
-        "callers:agent_answers.rules_by_use": "c7f7be174d9bbe86"
+        "callers:rules_by_use": "b1ecbe311c6b1aa6"
       }
     },
     "Shell:workflow-from-the-tree.sh": {
