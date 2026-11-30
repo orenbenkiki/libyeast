@@ -2424,17 +2424,15 @@ _LOWERED_RUN: ir.Question[ir.Node] = ir.Question(
 
 def _mint_forbidden_probes(grammar: dict[str, ir.Prod], namer: _Namer) -> dict[str, ir.Prod]:
     """
-    The pattern an exclusion forbids gets a copy of its own. The copy holds only what the pattern matches and what it
-    answers.
+    The productions that `_forbidden_productions` finds in the reach of an exclusion's pattern get copies of their own.
+    The copy keeps the original body and puts the item of a `(token)` in its place.
 
     The pattern answers whether the forbidden text is there. `_try_probe` goes back under either answer. A `(token)`
     inside the pattern therefore gives a code to characters that no token keeps. The copy drops the annotation and
     matches the same text.
 
-    This mints a copy rather than rewriting the original. A way inside the pattern and a way outside it reach the same
-    production. `c-directives-end` is the `---` a document really opens with, and the `---` a plain scalar must not run
-    into. The parse matches the second to throw it away, and keeps the first. The whole reach that minting touches gets
-    a copy, and the callers inside that reach name the copies.
+    This mints a copy rather than dropping the `(token)` from the original. The whole reach that minting touches gets a
+    copy, and the callers inside that reach name the copies.
     """
     copies = {name: namer.fresh(name) for name in sorted(_forbidden_productions(grammar))}
 
@@ -2973,8 +2971,9 @@ _FORBIDDEN_NAMES: ir.Question[Iterable[str]] = ir.Question(
 
 def _forbidden_productions(grammar: dict[str, ir.Prod]) -> set[str]:
     """
-    The productions an exclusion's pattern reaches, and the productions those reach. `interpreter._is_forbidden_here`
-    runs these productions at a start of line, to answer whether the forbidden text is there.
+    The productions an exclusion's pattern reaches, and the productions those reach. `_mint_forbidden_probes` copies
+    these productions. `interpreter._is_forbidden_here` runs the pattern at a start of line through `_try_probe`, to
+    answer whether the forbidden text is there.
     """
     seen = set()
     worklist = [
@@ -4151,9 +4150,9 @@ _LOOKED: ir.Question[tuple[bool, ir.Node] | None] = ir.Question(
 )
 
 
-def _merge_gate_peeks(grammar: dict[str, ir.Prod], _namer: _Namer) -> dict[str, ir.Prod]:
+def _peeks_merged(way: ir.AlternativeState) -> ir.AlternativeState:
     """
-    Say a gate's questions about the character in front of it as one.
+    Merge the peeks in `way`'s gate into a single peek.
 
     A pair of peeks in a gate ask about the same character at the same position. The sets therefore say between them
     what a single set says. The `LookGuard`s together admit the intersection of their sets. The set any `NegLookGuard`
@@ -4161,36 +4160,42 @@ def _merge_gate_peeks(grammar: dict[str, ir.Prod], _namer: _Namer) -> dict[str, 
 
     A gate may read ahead twice where no single set says both reads. Such a gate is a fault rather than a shape to leave
     in place. An `EndOfStreamGuard` holds no set. It does not fold into a `LookGuard`. It does not sit beside a
-    `LookGuard` either. The machine would ask twice about a character the parse reads once. The grammar would not say
-    which answer the machine acts on.
+    `LookGuard` either. The machine would ask twice about a character the parse reads once.
+
+    A gate asking for the end of the input drops its `NegLookGuard`s. `interpreter._try_set` matches nothing at the end
+    of the input. A `NegLookGuard` holds there.
     """
-
-    def merged(way: ir.AlternativeState) -> ir.AlternativeState:
-        ahead = [guard for guard in way.gate.guards if ir.IS_LOOKING_AHEAD(guard)]
-        looked = [found for guard in ahead if (found := _LOOKED(guard)) is not None]
-        if len(ahead) < 2:
-            return way
-        if len(looked) != len(ahead):
-            kinds = ", ".join(sorted(type(guard).__name__ for guard in ahead))
-            raise AssertionError(
-                f"a gate reads ahead as {kinds}. That form asks a pair of questions about a single character."
-            )
-        rest = [guard for guard in way.gate.guards if _LOOKED(guard) is None]
-        looks = [ir.SPANS_OF_A_SET(item) for is_admitted, item in looked if is_admitted]
-        refused = chars.merged_spans(
-            [span for is_admitted, item in looked if not is_admitted for span in ir.SPANS_OF_A_SET(item)]
+    if any(_DOES_ASK_FOR_THE_END(guard) for guard in way.gate.guards):
+        kept = tuple(guard for guard in way.gate.guards if (refusal := _LOOKED(guard)) is None or refusal[0])
+        way = dataclasses.replace(way, gate=ir.GatePart(guards=kept))
+    ahead = [guard for guard in way.gate.guards if ir.IS_LOOKING_AHEAD(guard)]
+    looked = [found for guard in ahead if (found := _LOOKED(guard)) is not None]
+    if len(ahead) < 2:
+        return way
+    if len(looked) != len(ahead):
+        kinds = ", ".join(sorted(type(guard).__name__ for guard in ahead))
+        raise AssertionError(
+            f"a gate reads ahead as {kinds}. That form asks a pair of questions about a single character."
         )
-        if looks:
-            admitted = list(looks[0])
-            for spans in looks[1:]:
-                admitted = chars.intersected_spans(admitted, list(spans))
-            asked: ir.Node = ir.LookGuard(item=_spans_node(chars.subtracted_spans(admitted, refused)))
-        else:
-            asked = ir.NegLookGuard(item=_spans_node(refused))
-        return dataclasses.replace(way, gate=ir.GatePart(guards=(*rest, asked)))
+    rest = [guard for guard in way.gate.guards if _LOOKED(guard) is None]
+    looks = [ir.SPANS_OF_A_SET(item) for is_admitted, item in looked if is_admitted]
+    refused = chars.merged_spans(
+        [span for is_admitted, item in looked if not is_admitted for span in ir.SPANS_OF_A_SET(item)]
+    )
+    if looks:
+        admitted = list(looks[0])
+        for spans in looks[1:]:
+            admitted = chars.intersected_spans(admitted, list(spans))
+        asked: ir.Node = ir.LookGuard(item=_spans_node(chars.subtracted_spans(admitted, refused)))
+    else:
+        asked = ir.NegLookGuard(item=_spans_node(refused))
+    return dataclasses.replace(way, gate=ir.GatePart(guards=(*rest, asked)))
 
+
+def _merge_gate_peeks(grammar: dict[str, ir.Prod], _namer: _Namer) -> dict[str, ir.Prod]:
+    """Merge the peeks in the gates of `grammar`'s choices. `_peeks_merged` merges the peeks of a way's gate."""
     return {
-        name: dataclasses.replace(production, body=_WAYS_RETOLD(production.body, merged))
+        name: dataclasses.replace(production, body=_WAYS_RETOLD(production.body, _peeks_merged))
         for name, production in grammar.items()
     }
 
@@ -4272,6 +4277,27 @@ def _every_conditional_way_is_gated(grammar: dict[str, ir.Prod]) -> list[str]:
 _EVERY_CONDITIONAL_WAY_IS_GATED = _Invariant("every-conditional-way-is-gated", _every_conditional_way_is_gated)
 
 
+def _is_gated_with_no_action(way: ir.AlternativeState) -> bool:
+    """Whether the gate of `way` holds a guard and `way` performs no action."""
+    return bool(way.gate.guards) and not way.actions
+
+
+def _every_gated_way_acts_first(grammar: dict[str, ir.Prod]) -> list[str]:
+    """
+    Check that a way with a gate performs an action before anything else. An `AlternativeState` with no action goes from
+    the gate straight to a call, or to the end of the production.
+    """
+    return [
+        f"{name}: a way with a gate and no action"
+        for name, production in grammar.items()
+        for way in _ALTERNATIVES(production.body) or ()
+        if _is_gated_with_no_action(way)
+    ]
+
+
+_EVERY_GATED_WAY_ACTS_FIRST = _Invariant("every-gated-way-acts-first", _every_gated_way_acts_first)
+
+
 # The state the questions below share, per grammar somebody has asked them about. `kept_for` keeps the grammar itself
 # beside the tables. A table is a fixed point over the whole grammar.
 _TABLES: ir.Kept = {}
@@ -4309,20 +4335,25 @@ def _ways_consuming_by_themselves(grammar: dict[str, ir.Prod], ways: _Ways) -> l
     return found
 
 
+def _admitted_by(guards: Iterable[ir.Node], grammar: dict[str, ir.Prod]) -> spaces.SubSpace:
+    """The states in which `guards` let a parse through together, as a `spaces.SubSpace`."""
+    space = spaces.COMPLETE
+    for guard in guards:
+        space = space & _admits(guard, grammar)
+    return space
+
+
 def _gated_by(path: Iterable[ir.Node], way: ir.AlternativeState, grammar: dict[str, ir.Prod]) -> spaces.SubSpace:
     """
     The states in which a parse may enter `way` along a path into its production, as a `spaces.SubSpace`.
 
-    `_asked_where_entered` hands back the paths into a production, and `path` is one of them. `_entry_and_exit_spaces`,
-    `spaces_of_ways` and `_does_reach_nothing` pass the empty path instead, and the way's gate then decides the set.
-    That path holds the guards the ways leading here asked since the last take. A caller that consumed before its call
-    asks about somewhere else. The parse asks the way's gate at that same position, and that gate is part of the set
-    admitting the way. The set therefore takes the path's guards and the gate together.
+    `_asked_where_entered` hands back the paths into a production, and `_entered_in` passes one of them as `path`.
+    `_dead_ways_dropped_once` and `_flatten_call_trees` also pass the guards their own walks gather down the calls.
+    `_entry_and_exit_spaces`, `spaces_of_ways` and `_does_reach_nothing` pass the empty path instead, and the way's gate
+    then decides the set. `path` holds the guards the ways leading here asked since the last take. The parse asks the
+    way's gate at the position where the path's guards asked. The set takes the path's guards and the gate together.
     """
-    space = spaces.COMPLETE
-    for guard in (*path, *way.gate.guards):
-        space = space & _admits(guard, grammar)
-    return space
+    return _admitted_by((*path, *way.gate.guards), grammar)
 
 
 def _accepted_and_gated_charsets_are_equal(grammar: dict[str, ir.Prod]) -> list[str]:
@@ -4377,8 +4408,8 @@ def _entered_in(
     name: str, way: ir.AlternativeState, grammar: dict[str, ir.Prod], entering: _Entered
 ) -> spaces.SubSpace:
     """
-    The states that a parse may enter `way` in, as a `spaces.SubSpace`. That is the gate crossed with the paths reaching
-    the way.
+    The states that a parse may enter `way` in, as a `spaces.SubSpace`. That is the join of the subspaces `_gated_by`
+    gives for the way's gate along the paths that `entering` holds for the production `name`.
     """
     held = spaces.NOWHERE
     for path in entering[name]:
@@ -4816,10 +4847,13 @@ def _consumed(
     def move(
         guard_answers: spaces.GuardAnswers, held: spaces._Quantities
     ) -> Iterable[tuple[tuple[bool, ...], tuple[int, ...]]]:
+        if held.column == 0 and not guard_answers.is_at_line_start:
+            # A parse at column `0` and off a line start sits at the end of the input, where `spaces._all_guard_answers`
+            # puts it. A consume takes nothing there.
+            return
         if breaks:
             yield (True, False, False, True), held._replace(column=0, consumed_length=0)
         if mark:
-            # A mark takes no column. The consumed length ranges up to the column.
             for reach in range(0, held.column + 1):
                 for full in (False,) if guard_answers.is_at_line_start else (False, True):
                     yield (guard_answers.is_at_line_start, False, full, True), held._replace(consumed_length=reach)
@@ -4918,7 +4952,10 @@ def _took_a_run(action: ir.ConsumeSpanAction, grammar: dict[str, ir.Prod]) -> _M
 
 
 def _took_a_limited_run(action: ir.ConsumeLimitedSpanAction, grammar: dict[str, ir.Prod]) -> _Moved:
-    """The answers up to `limit` characters of the set leave a parse with. The consume takes a character at least."""
+    """
+    The answers a parse holds after it takes up to `limit` characters of the set. A `limit` that is no literal integer
+    bounds the run at `spaces.TOP`. The consume takes a character at least.
+    """
     said = _LITERAL_VALUE(action.limit) if _IS_A_LITERAL(action.limit) else None
     limit = said if isinstance(said, int) else spaces.TOP
     return _consumed(_taken_spans(action.set, grammar), min(limit, spaces.TOP), grammar)
@@ -5202,14 +5239,14 @@ def _entry_and_exit_spaces(
 
     The pair is a single question. A production's entry is the states the sites calling it are in. The ways making those
     calls leave the parse in those states. The exits of the productions a way calls decide what the way leaves. Entry
-    therefore grows downward from the productions a parse enters by name, and exit grows upward from the ways that call
-    nothing. The pair feeds itself. Exit starts empty. Both grow until neither moves.
+    therefore grows downward from the productions a parse enters by name or by a match, and exit grows upward from the
+    ways that call nothing. The pair feeds itself. Exit starts empty. Both grow until neither moves.
 
     A body that offers no way is the characters a terminal takes. Such a body leaves its entry with a character
     consumed.
 
-    This reads a parse starting at the root. Entry starts at the productions a parse enters by name and the productions
-    a match enters. A production that neither those starts nor a call reaches has no entry.
+    This reads a parse starting at the root or at `l-recover`. Entry starts at the productions a parse enters by name
+    and the productions a match enters. A production that neither those starts nor a call reaches has no entry.
     """
     named = _entered_by_name(grammar) | _entered_by_matching(grammar)
     entry = {
@@ -5656,7 +5693,10 @@ def _asked_where_entered(grammar: dict[str, ir.Prod]) -> _Entered:
                 if has_caller_moved:
                     paths.add(frozenset())
                 else:
-                    paths |= {above | guards for above in known[caller] or nothing}
+                    # A path whose guards admit nothing together is a path no parse travels.
+                    paths |= {
+                        joined for above in known[caller] or nothing if _admitted_by(joined := above | guards, grammar)
+                    }
             return frozenset(paths) or nothing
 
         return ir.fixed_point(
@@ -6588,28 +6628,45 @@ _TURN_ASKED_ABOUT: ir.Question[frozenset[int] | None] = ir.Question(
 )
 
 
-def _flatten_ungated_call_trees(grammar: dict[str, ir.Prod], namer: _Namer) -> dict[str, ir.Prod]:
+@dataclasses.dataclass(frozen=True)
+class _FlatPath:
     """
-    Say a way that nothing has gated as the paths that it is, a gated way per path. `A = |actA ->B contA| |...|` with `B
-    = |gB actB fB contB|` becomes `A = |gB actA actB fB M| |...|`. `M` runs `contB` and then `contA`.
+    A path `_flatten_call_trees` writes as a way. `asked` holds the guards of the gates the path passed. `performed`
+    holds the actions the path performed before `leaf`. `leaf` is the way the path ends on. `pending` holds the
+    continuations left to run. The outermost continuation comes first.
+    """
+
+    asked: tuple[ir.Node, ...]
+    performed: tuple[ir.Node, ...]
+    leaf: ir.AlternativeState
+    pending: tuple[ir.RefCall, ...]
+
+
+def _flatten_call_trees(grammar: dict[str, ir.Prod], namer: _Namer) -> dict[str, ir.Prod]:
+    """
+    Write a way as a way per path out of it. The step takes a way that nothing has gated. `A = |actA ->B contA| |...|`
+    with `B = |gB actB fB contB|` becomes `A = |gB actA actB fB M| |...|`. `M` runs `contB` and then `contA`. The step
+    also takes a way with a gate and no action. `A = |gA ->B contA| |...|` becomes `A = |gA gB actB fB M| |...|`.
 
     This step rewrites a way rather than answering a question. It reshapes `ir.ChoiceState` and hands back a body of any
     other kind.
 
-    A way with no gate hands control on. That way hands control to a choice, and a way of that choice may lack a gate as
-    well. The walk leaves the way, goes through the calls and the continuations, and reaches a gate. The first question
-    past the way is the question that decides entry into the way. The count of calls down to that question does not
-    matter. A path written out here is that gate, what the parse performed on the way to it, and where the path goes
-    from there.
+    The walk leaves the way and goes through the calls and the continuations. The path gathers the guards of the gates
+    it passes. A path ends at the first way where it holds a guard and an action. The count of calls down to that way
+    does not matter. A path written out here is the guards it gathered, what the parse performed on the way, and where
+    the path goes from there.
 
-    The walk goes through the continuations as well as the calls. A way holding no call is not the end of a path. The
-    innermost thing still pending runs next, and the gate is in there. A path ends only where a way has a gate. An
-    ending anywhere else is a tree this step cannot flatten, and this step raises rather than passing over it. Such a
-    path ends with nothing pending, on a body that is not a choice, or back at a production already entered. This step
-    also raises on a way along the path that holds a recovery.
+    A way holding no call is not the end of a path. The innermost continuation still pending runs next. A path with a
+    guard and nothing pending ends there. Its way holds the guards and no action. The step raises on a path that ends
+    with no guard and nothing pending. The step raises on a path that reaches a body that is not a choice. The step
+    raises on a path that comes back to a production already entered. The step raises on a way along the path that holds
+    a recovery.
 
     This step keeps the order of the paths. The paths go into the site the way had, depth first and left to right. That
-    is the order the machine would have reached those gates in.
+    is the order the machine would have reached the ends of those paths in.
+
+    This step drops a path whose guards admit nothing together. `_gated_by` reads what they admit. `_peeks_merged`
+    merges the peeks of a gate the step writes. `_without_dead_ways` then drops the ways no parse gets past.
 
     The path's action goes behind the gate. That is a move and not a copy. `GUARD_CROSSES_ACTION` says whether the parse
     may ask a guard in front of an action rather than behind it. A way holding a path whose gate may not come up does
@@ -6629,7 +6686,12 @@ def _flatten_ungated_call_trees(grammar: dict[str, ir.Prod], namer: _Namer) -> d
     """
     minted: dict[str, ir.Prod] = {}
     named: dict[ir.Node, str] = {}
-    wanted = {id(way) for _name, way in _ungated_ways(grammar)}
+    wanted = {id(way) for _name, way in _ungated_ways(grammar)} | {
+        id(way)
+        for production in grammar.values()
+        for way in _ALTERNATIVES(production.body) or ()
+        if _is_gated_with_no_action(way) and _first_call_of_way(way) is not None
+    }
 
     def spine(calls: Sequence[ir.RefCall], owner: str) -> ir.RefCall | None:
         """calls run in turn. A call is the call a way continues to."""
@@ -6644,74 +6706,76 @@ def _flatten_ungated_call_trees(grammar: dict[str, ir.Prod], namer: _Namer) -> d
             minted[held] = ir.Prod(grammar[owner].number, held, (), body)
         return ir.RefCall(name=held, args=())
 
-    def paths(
-        owner: str, way: ir.AlternativeState
-    ) -> list[tuple[tuple[ir.Node, ...], ir.AlternativeState, tuple[ir.RefCall, ...]]]:
-        """The paths out of `way`, as `(what it performs before the gate, the gated way, what is left pending)`."""
-        found: list[tuple[tuple[ir.Node, ...], ir.AlternativeState, tuple[ir.RefCall, ...]]] = []
+    def paths(owner: str, way: ir.AlternativeState) -> list[_FlatPath]:
+        """The paths out of `way`, in the order the machine reaches their ends."""
+        found: list[_FlatPath] = []
 
         def walk(
             one: ir.AlternativeState,
             entered: frozenset[str],
+            asked: tuple[ir.Node, ...],
             performed: tuple[ir.Node, ...],
             pending: tuple[ir.RefCall, ...],
         ) -> None:
             if one.recover is not None:
-                raise ValueError(f"{owner}: a recovery rides a call a way that nothing has gated reaches")
-            if _does_ask_after_an_empty_turn(performed, one):
+                raise ValueError(f"{owner}: a recovery rides a way a path of a flattened way reaches")
+            if _does_ask_after_an_empty_turn(performed, one) or not _gated_by(asked, one, grammar):
                 return
-            if one.gate.guards:
-                found.append((performed, one, pending))
-                return
+            gathered = (*asked, *one.gate.guards)
             done = (*performed, *one.actions)
+            if gathered and done:
+                found.append(_FlatPath(gathered, performed, one, pending))
+                return
             left = (*pending, one.second) if one.first is not None and one.second is not None else pending
             call: ir.RefCall | None = one.first if one.first is not None else one.second
             if call is None:
                 if not left:
-                    raise ValueError(f"{owner}: a path reaches no gate at all and leaves nothing pending")
+                    if not gathered:
+                        raise ValueError(f"{owner}: a path reaches no gate at all and leaves nothing pending")
+                    found.append(_FlatPath(gathered, performed, one, pending))
+                    return
                 call, left = left[-1], left[:-1]
             if call.name in entered:
-                raise ValueError(f"{owner}: a path reaching {call.name} a second time before any gate")
+                raise ValueError(f"{owner}: a path reaching {call.name} a second time before any action")
             alternatives = _ALTERNATIVES(grammar[call.name].body)
             if alternatives is None:
                 raise ValueError(f"{owner}: a path reaches {call.name}. That production offers no way for a gate.")
             for opened in alternatives:
-                walk(opened, entered | {call.name}, done, left)
+                walk(opened, entered | {call.name}, gathered, done, left)
 
-        walk(way, frozenset({owner}), (), ())
+        walk(way, frozenset({owner}), (), (), ())
         return found
 
     def told(owner: str, way: ir.AlternativeState) -> tuple[ir.AlternativeState, ...]:
         if id(way) not in wanted:
             return (way,)
         walked = paths(owner, way)
-        # A way outside the ungated ways stays as written.
+        # A way whose paths the walk dropped stays as written.
         if not walked:
             return (way,)
         if not _may_cross_every(
-            (
-                (guard, action)
-                for performed, leaf, _pending in walked
-                for guard in leaf.gate.guards
-                for action in performed
-            ),
+            ((guard, action) for path in walked for guard in path.leaf.gate.guards for action in path.performed),
             grammar,
         ):
             return (way,)
 
-        def flattened(
-            performed: tuple[ir.Node, ...], leaf: ir.AlternativeState, pending: tuple[ir.RefCall, ...]
-        ) -> ir.AlternativeState:
+        def flattened(path: _FlatPath) -> ir.AlternativeState:
             """The way a path makes. It holds the gate, what the path performs, and the calls left to run."""
-            calls = [held for held in (leaf.second, *reversed(pending)) if held is not None]
-            first = leaf.first
+            calls = [held for held in (path.leaf.second, *reversed(path.pending)) if held is not None]
+            first = path.leaf.first
             if first is None and len(calls) > 1:
                 first, calls = calls[0], calls[1:]
-            return dataclasses.replace(
-                leaf, actions=(*performed, *leaf.actions), first=first, second=spine(calls, owner)
+            return _peeks_merged(
+                dataclasses.replace(
+                    path.leaf,
+                    gate=ir.GatePart(guards=tuple(dict.fromkeys(path.asked))),
+                    actions=(*path.performed, *path.leaf.actions),
+                    first=first,
+                    second=spine(calls, owner),
+                )
             )
 
-        return tuple(flattened(*held) for held in walked)
+        return tuple(flattened(path) for path in walked)
 
     written = {
         name: dataclasses.replace(
@@ -6719,7 +6783,63 @@ def _flatten_ungated_call_trees(grammar: dict[str, ir.Prod], namer: _Namer) -> d
         )
         for name, production in grammar.items()
     }
-    return {**written, **minted}
+    return _without_dead_ways({**written, **minted})
+
+
+def _without_dead_ways(grammar: dict[str, ir.Prod]) -> dict[str, ir.Prod]:
+    """
+    `grammar` less the ways no parse gets past. `_asked_where_entered` gives the paths into a production.
+    `is_way_passed` says whether a parse on a path gets past a way. The pass drops a way that no path gets past.
+
+    The parse gets past a way that its gate admits and that then takes a character. The parse also gets past such a way
+    with no call. Take a way that calls before it takes anything. The parse gets past that way where it gets past the
+    callee. A call back into a production the check is inside counts as passed. A drop changes the call sites. The paths
+    into the callees then change. The pass then runs again. The pass stops once a run drops nothing. A production left
+    with no way raises.
+    """
+    for _round in ir.rounds("drop-dead-ways"):
+        settled = _dead_ways_dropped_once(grammar)
+        for name, production in settled.items():
+            if _ALTERNATIVES(production.body) == ():
+                raise ValueError(f"{name}: no parse gets past a way of the production")
+        if settled == grammar:
+            return grammar
+        grammar = settled
+    raise AssertionError("`ir.rounds` raises where the rounds run out")
+
+
+def _dead_ways_dropped_once(grammar: dict[str, ir.Prod]) -> dict[str, ir.Prod]:
+    """A single pass of `_without_dead_ways`. The pass reads the paths `_asked_where_entered` gives `grammar`."""
+    entering = _asked_where_entered(grammar)
+    known: dict[tuple[str, frozenset[ir.Node]], bool] = {}
+
+    def is_passed(callee: str, path: frozenset[ir.Node], inside: frozenset[str]) -> bool:
+        """Whether a parse entering `callee` under `path` gets past some way of it."""
+        ways = _ALTERNATIVES(grammar[callee].body)
+        if callee in inside or ways is None:
+            return True
+        if (callee, path) not in known:
+            known[callee, path] = any(is_way_passed(way, path, inside | {callee}) for way in ways)
+        return known[callee, path]
+
+    def is_way_passed(way: ir.AlternativeState, path: frozenset[ir.Node], inside: frozenset[str]) -> bool:
+        """Whether a parse entering `way` under `path` gets past it."""
+        if not _gated_by(path, way, grammar):
+            return False
+        call = _first_call_of_way(way)
+        if call is None or call.name not in grammar or any(ir.IS_CONSUMING(action) for action in way.actions):
+            return True
+        return is_passed(call.name, path | frozenset(way.gate.guards), inside)
+
+    def kept(owner: str, way: ir.AlternativeState) -> tuple[ir.AlternativeState, ...]:
+        return (way,) if any(is_way_passed(way, path, frozenset({owner})) for path in entering[owner]) else ()
+
+    return {
+        name: dataclasses.replace(
+            production, body=_WAYS_SPLIT(production.body, lambda way, owner=name: kept(owner, way))
+        )
+        for name, production in grammar.items()
+    }
 
 
 def _atoms(held: Iterable[spaces.SubSpace]) -> list[spaces.SubSpace]:
@@ -6791,8 +6911,8 @@ def _gate_for(atom: spaces.SubSpace, wider: spaces.SubSpace, grammar: dict[str, 
     tries the refusal only where the atom leaves a character out. The function keeps the first that admits exactly the
     atom.
     """
-    admitted = next(iter({characters for characters in atom.admitted if characters}), None)
-    if admitted is None:
+    admitted = atom.characters_anywhere()
+    if not admitted:
         raise ValueError("an atom holding no state at all")
     # The gate asks about an axis only where the axis narrows the space. `n <= 0` implies `n <= len(match)`. A second
     # test of that would ask a settled question at run time.
@@ -6848,10 +6968,10 @@ def _taking(
     maximal run in a pair of places. The run is a `ConsumeSpanAction`, and `interpreter._try_span` runs it. The run
     takes at least a character and stops where its set stops.
 
-    This raises on any other take. `CONSUMING` lists a limited run as such a take. Peeling a character from under a
-    limit would leave the limit counting what it does not bound.
+    This raises on any other take. `CONSUMING` lists a limited run as such a take. Peeling a character from under the
+    `limit` of a `ConsumeLimitedSpanAction` would leave the limit counting what it does not bound.
     """
-    admitted = next(iter({one for one in atom.admitted if one}))
+    admitted = atom.characters_anywhere()
     at = next((index for index, action in enumerate(way.actions) if ir.IS_CONSUMING(action)), None)
     if at is None:
         return way
@@ -6897,12 +7017,10 @@ def _taking(
 def _does_reach_nothing(way: ir.AlternativeState, atom: spaces.SubSpace, grammar: dict[str, ir.Prod]) -> bool:
     """
     Whether `way` calls a production whose ways it cannot reach. The parse enters the way in `atom`, and the way takes
-    nothing before the call.
+    nothing at all.
 
-    The parse enters such a way and fails on any input.
-
-    This holds where the way takes nothing first. Past a take the parse is somewhere else, and the gate tested the
-    earlier position. The gate then has no say over the callee's entry.
+    The answer is `True` only where the way takes nothing. Past a take the parse is somewhere else, and the gate tested
+    the earlier position. The gate then has no say over the callee's entry.
     """
     if any(ir.IS_CONSUMING(action) for action in way.actions):
         return False
@@ -6931,7 +7049,8 @@ def _split_overlapping_ways(grammar: dict[str, ir.Prod], namer: _Namer) -> dict[
 
     The cutting skips the else of the choice.
 
-    `_taking` narrows the take of a piece to the characters of its atom.
+    `_taking` narrows the take of a piece to the characters of its atom. `_without_dead_ways` then drops the ways no
+    parse gets past.
     """
     minted: dict[str, ir.Prod] = {}
     _accepted, _splits, entering = _leaf_tables(grammar)
@@ -6939,7 +7058,7 @@ def _split_overlapping_ways(grammar: dict[str, ir.Prod], namer: _Namer) -> dict[
     def told(name: str, production: ir.Prod, production_ways: tuple[ir.AlternativeState, ...]) -> ir.Prod:
         ways = production_ways[:-1]
         held = [_entered_in(name, offered_way, grammar, entering) for offered_way in ways]
-        # A way cuts where its space overlaps the space of another way and the pair differ. A pair alike but for their
+        # A way cuts where its space overlaps the space of another way and the spaces differ. A pair alike but for their
         # gates does not cut.
         cutting = {
             at
@@ -6962,7 +7081,7 @@ def _split_overlapping_ways(grammar: dict[str, ir.Prod], namer: _Namer) -> dict[
                 cut = _taking(way, atom, name, grammar, namer, minted)
                 guards = _gate_for(atom, space, grammar)
                 piece = dataclasses.replace(cut, gate=ir.GatePart(guards=(*cut.gate.guards, *guards)))
-                # The list drops a piece equal to a way or a piece already in it.
+                # The loop skips a piece the list already holds.
                 if piece not in opened:
                     opened.append(piece)
         return dataclasses.replace(production, body=ir.ChoiceState(alternatives=(*opened, production_ways[-1])))
@@ -6975,7 +7094,7 @@ def _split_overlapping_ways(grammar: dict[str, ir.Prod], namer: _Namer) -> dict[
         )
         for name, production in grammar.items()
     }
-    return {**written, **minted}
+    return _without_dead_ways({**written, **minted})
 
 
 def _unheld(node: ir.Node) -> ir.Node:
@@ -8301,7 +8420,7 @@ _REFINE_COUNTED_RUNS = _Phase(
             settles=_EVERY_COUNTED_RUN_CAN_BE_FOLLOWED_BY_ITS_CHARACTER,
             lapses={
                 "every-conditional-way-is-gated": "the copy a site calls holds the ungated ways of its original. "
-                "`flatten-ungated-call-trees` settles those ways with the rest of the debt."
+                "`flatten-call-trees` settles those ways with the rest of the debt."
             },
         ),
     ),
@@ -8352,8 +8471,8 @@ _GUARDS_INTO_GATES = _Phase(
         ),
         # The step writes the peeks of a gate as a single peek. A pair of `LookGuard`s admits the intersection of their
         # sets. A `NegLookGuard` takes its set away from the set the gate admits. `_LOOKS_AHEAD` counts an
-        # `EndOfStreamGuard` as a peek. `IS_LOOKING_AHEAD` asks through `_LOOKS_AHEAD`. The step raises on a gate
-        # holding an `EndOfStreamGuard` beside another peek.
+        # `EndOfStreamGuard` as a peek. `IS_LOOKING_AHEAD` asks through `_LOOKS_AHEAD`. The step drops the
+        # `NegLookGuard`s of a gate holding an `EndOfStreamGuard`. It raises where that gate still holds another peek.
         _Step("merge-gate-peeks", _merge_gate_peeks, settles=_EVERY_GATE_LOOKS_AHEAD_AT_MOST_ONCE),
     ),
 )
@@ -8408,11 +8527,17 @@ _GATE_THE_WAYS = _Phase(
         # `GUARD_CROSSES_ACTION` decides whether a guard may come in front of the caller's actions. The caller then
         # calls a copy of the callee without the moved guards. A caller that took no guard keeps the original.
         _Step("hoist-guards-to-callers", _hoist_guards_to_callers, reduces=_EVERY_CONDITIONAL_WAY_IS_GATED),
-        # The step reaching down writes a way `_ungated_ways` lists as a gated way per path into the productions it
-        # runs. Such a way stays as written where `GUARD_CROSSES_ACTION` keeps a gate of its paths behind what the path
-        # performs. A path ends at the first gate it reaches. The step raises on a path that reaches a production a
-        # second time before any gate.
-        _Step("flatten-ungated-call-trees", _flatten_ungated_call_trees, settles=_EVERY_CONDITIONAL_WAY_IS_GATED),
+        # The step reaching down writes a way as a way per path into the productions it runs. The step takes a way
+        # `_ungated_ways` lists. The step also takes a gated way that makes a call and performs no action. Such a way
+        # stays as written where `GUARD_CROSSES_ACTION` keeps a gate of its paths behind what the path performs. A path
+        # ends at the first way where it holds a guard and an action. The step raises on a path that reaches a
+        # production a second time before the path ends.
+        _Step(
+            "flatten-call-trees",
+            _flatten_call_trees,
+            settles=_EVERY_CONDITIONAL_WAY_IS_GATED,
+            reduces=_EVERY_GATED_WAY_ACTS_FIRST,
+        ),
     ),
 )
 

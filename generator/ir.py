@@ -590,9 +590,9 @@ class LenValue(Node):
     """
     `(len)` is the length of its argument in characters.
 
-    The grammar applies `(len)` to `(match)`. An `Emitter` counts the characters the last consume took. `(len)` of
-    `(match)` gives that count. `interpreter._evaluated_length` takes that count off `Emitter.consumed_length` and
-    measures no text. On another expression, `(len)` gives the length of its value.
+    `interpreter._try_run_measured` writes the count of characters the last consume took into `Emitter.consumed_length`.
+    `(len)` of `(match)` gives that count. `interpreter._evaluated_length` takes that count off
+    `Emitter.consumed_length` and measures no text. On another expression, `(len)` gives the length of its value.
     """
 
     arg: Node
@@ -706,7 +706,10 @@ class FailTree(Node):
 
 @dataclass(frozen=True)
 class StartOfLineGuard(Node):
-    """`<start-of-line>` is a zero-width assertion that the parser is at the start of a line."""
+    """
+    `<start-of-line>` is a zero-width assertion that the parser is at the start of a line. The assertion fails at the
+    end of the input. `interpreter` runs it that way through `is_at_line_start`.
+    """
 
 
 @dataclass(frozen=True)
@@ -1439,11 +1442,10 @@ class PushMessageAction(Node):
     """
     A zero-width action that opens a committed region under `message`. A `(commit)` opens with this action. The parse
     must get through the input from here to the `PopMessageAction` that closes the region. A failure that unwinds past
-    this point with the region left open reports `message`. A failure that unwinds through a closed region backtracks
-    like any other.
+    this point with the region left open reports `message`, unless an inner region already set its own message. A
+    failure that unwinds through a closed region backtracks like any other.
 
-    A gate does not rise past such a push. Refusing entry to a region the grammar committed to must stay the error
-    `message` names.
+    A gate does not rise past such a push. A gate refusing entry to the region reports the error `message` names.
     """
 
     message: str
@@ -1589,8 +1591,9 @@ class PushBackTrackAction(Node):
     parse keeps the ways it takes inside the region. A failure past the close gives the region up. The parse does not
     choose among those ways again.
 
-    This action makes a repetition possessive. A run takes its turns. A continuation that fails fails the run entire.
-    The parse holds no shorter run to fall back to. A failure before the close backtracks like any other.
+    This action makes a repetition possessive. A run takes its turns. A continuation that fails gives up the turns after
+    the first. Ordinary backtracking then resumes in front of the region. A failure before the close backtracks like any
+    other.
     """
 
     pair: frozenset[int]
@@ -1675,8 +1678,8 @@ class CommitProvisionalAction(Node):
 @dataclass(frozen=True)
 class CutAction(Node):
     """
-    `(cut)` is a zero-width commit. The parse does not backtrack past a cut. A failure past the cut reports `message`. A
-    later cut that failed first keeps its own message.
+    `(cut)` is a zero-width commit. The parse does not backtrack past a cut. An alternation stops once `is_unwinding`
+    sees the failure. A failure past the cut reports `message`. A later cut that failed first keeps its own message.
 
     `message` is a key into `grammar/messages.yaml`, as `generator/check_messages.py` checks.
     """
@@ -1847,13 +1850,13 @@ ACTIONS = (
 )
 
 # A guard is a question the parse answers where it is, and the answer takes no character. A guard asks what the input
-# holds around the position, and how the count it holds compares. It leaves nothing behind and may decline. A reader
-# tells a guard from an action on those grounds. `interpreter._MATCHED` runs a guard as a test. A guard that holds runs
-# the continuation in place.
+# holds around the position, how the counts it holds compare, or what the parse has taken. It leaves nothing behind and
+# may decline. A reader tells a guard from an action on those grounds. `interpreter._MATCHED` runs a guard as a test. A
+# guard that holds runs the continuation in place.
 #
 # A `(cut)` is no guard. It takes nothing either. It commits the parse rather than asking anything, and belongs in
-# `ACTIONS`. `interpreter._try_cut` runs a cut. The names run in alphabetical order, save that `DidMatchFullSpanGuard`
-# comes before `DidConsumeSinceOpenGuard`.
+# `ACTIONS`. `interpreter._try_cut` runs a cut. `GUARDS` lists its kinds in alphabetical order, save that
+# `DidMatchFullSpanGuard` comes before `DidConsumeSinceOpenGuard`.
 GUARDS = (
     DidMatchFullSpanGuard,
     DidConsumeSinceOpenGuard,

@@ -292,11 +292,12 @@ exits with `agent_calls.FAILED`, and a person investigates the stop.
 
 ### The process
 
-The ledger and the queues hold the state of the settling, and `settling_state` names their files. An interruption kills
-the agent calls in flight. `converge_prose` records no result for a killed call. A finished task already sits in the
-completed tasks queue. A restart therefore repeats little work. `update_ledger_and_queue` keeps a started prose queue
-entry while the tree holds the entry's digest. The ledger and the unsettled prose queue must also lack that digest.
-`run_locked` holds a lock file in the directory of the queues, and that lock keeps another run from starting.
+The ledger and the queues hold the state of the settling, and `settling_state` names their files. An interruption ends
+`converge_prose.main`, and `agent_calls.killed` then kills the agent calls in flight. `converge_prose` records no result
+for a killed call. A finished task already sits in the completed tasks queue. A restart therefore repeats little work.
+`update_ledger_and_queue.updated` keeps a started prose queue entry while the tree holds the entry's digest. The ledger
+and the unsettled prose queue must also lack that digest. `run_locked` holds a lock file in the directory of the queues,
+and that lock keeps another run from starting.
 
 `collect_fragments` first reads the tree. `update_ledger_and_queue` then brings the ledger and the prose queue up to
 date.
@@ -403,8 +404,8 @@ comparator decided.
    `dead/` in the run's directory. A stop as a fault names that transcript. A stop over an agent lacking a tool or
    writing no init line names none. A dead seed call names none. A stop over a critic speaking for no fragment names its
    transcript under `kept/`. The work of a settling call stays in the queues `generator/settling_state.py` keeps, and a
-   later run takes it up. `claim_state.stale_claims` still names the fragment of a claims call, and a later run of
-   `converge_claims` reads it again.
+   later run takes it up. `claim_state.stale_claims` still names the fragment of a claims call that stopped the run, and
+   a later run of `converge_claims` reads that fragment again.
 
 1. In `converge_prose`, a critic answer that passes or rewrites no fragment of its batch is a dead call. A critic answer
    that gives a fragment of its batch no verdict stops the run as a fault. So does an answer naming a key outside the
@@ -444,7 +445,7 @@ A person investigates a stop with the status `FAILED`.
 The critic and the comparator read prose. The condense reads the proposals the critics raised. The claims agent reads
 prose too. The rest of the pass is mechanism. `converge_prose` starts an agent through `agent_calls` as
 `claude -p --agent`, writes a message to the agent's standard input, and reads a JSON answer. An agent holds the tools
-`write_agent_prompts.TOOLS` names for it. The message contains the prose the agent reads.
+`write_agent_prompts.TOOLS` names for it. The message contains what the agent reads.
 
 `.claude/agents/prose-critic.md` is the critic's system prompt, as https://code.claude.com/docs/en/sub-agents says of an
 agent definition. `write_agent_prompts` writes the answer schema, the conventions and the rejected proposals into that
@@ -595,9 +596,9 @@ to the keys a file names. The pass spends agent calls. `make pc` runs none of it
 
 ### The agent
 
-`.claude/agents/prose-claims.md` is the reader's system prompt. The reader holds the fetch tools and the
-StructuredOutput tool that `write_agent_prompts.TOOLS` names. `agent_calls` starts a call, counts what the call spent,
-and decides where a reply stops the run. `converge_prose` calls `agent_calls` too.
+`.claude/agents/prose-claims.md` defines the reader. The reader holds the fetch tools and the StructuredOutput tool that
+`write_agent_prompts.TOOLS` names. `agent_calls` starts a call, counts what the call spent, and decides where a reply
+stops the run. `converge_prose` calls `agent_calls` too.
 
 A call of `generator/converge_claims.py` takes a single fragment. The record that `.claude/mcp/fetch_fragments.py`
 writes holds a fetch against the call. A batch would lose which fragment asked.

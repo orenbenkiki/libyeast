@@ -16,9 +16,8 @@ The interpreter runs the grammar as written. The interpreter runs character-leve
 runs parameters and arithmetic over a parameter. The interpreter runs assertions and lookarounds. The interpreter runs
 annotations giving a token a code or markers.
 
-The interpreter also runs the canonical form. In the canonical form a run of characters lowers to consumes. A scope
-lowers to pairs. The canonical form holds the actions of a provisional run. `RecoverWrapper` marks where a failed
-`(cut)` stops unwinding.
+The interpreter also runs the canonical form. A scope lowers to pairs. The canonical form holds the actions of a
+provisional run. `RecoverWrapper` marks where a failed `(cut)` stops unwinding.
 
 Matching uses success continuations. `_try_match` tries the ways a node matches in greedy order. `_try_match` calls a
 continuation on a way that matches. The continuation reports whether the rest of the parse succeeded. An alternation
@@ -508,6 +507,10 @@ class Emitter:
         """
         return self.position + 1 < len(self.chars) and self.chars[self.position + 1] == wire.LINE_FEED
 
+    def is_at_line_start(self) -> bool:
+        """Whether the parse sits at the start of a line. The end of the input is not the start of a line."""
+        return self.is_sol and self.position < len(self.chars)
+
     def cut(self) -> None:
         """
         End the open token, and emit that token where it took anything. The text is the raw input bytes the token spans,
@@ -751,7 +754,7 @@ def _answers_now(emitter: Emitter, grammar: Mapping[str, ir.Prod]) -> dict[str, 
     column = emitter.mark.column
     consumed_length = emitter.consumed_length if emitter.consumed_length <= column else None
     return {
-        "is_at_line_start": emitter.is_sol,
+        "is_at_line_start": emitter.is_at_line_start(),
         "is_after_ns_char": is_after_ns_char,
         "did_match_full_span": emitter.did_fill_span,
         "did_consume_since_open": None if opened_at is None else emitter.position != opened_at,
@@ -1097,7 +1100,7 @@ def _is_forbidden_here(emitter: Emitter, grammar: Mapping[str, ir.Prod]) -> bool
     `l-bare-document` forbids `c-forbidden` throughout. That is a `---` line (`c-directives-end`) or a `...` line
     (`c-document-end`). This asks at a start of line, where such a marker appears.
     """
-    if not emitter.is_sol or not emitter.forbidden:
+    if not emitter.is_at_line_start() or not emitter.forbidden:
         return False
     patterns = emitter.forbidden
     emitter.forbidden = ()
@@ -1112,9 +1115,9 @@ def _fail(emitter: Emitter, message: str) -> None:
     Emit the error where the parse stopped, and close what it left open. The error states `message`, and is bare where
     `message` is empty.
 
-    During an unwind, `give_back` restores the scopes and keeps the position and the tokens. A `(wrap)` or an `(emit)`
-    opens a marker. `_fail` closes the markers that `pending` still holds. A `begin` marker then gets its `end` on any
-    path, as `wire.marker_fault` requires.
+    While a failure unwinds to a recovery, `give_back` restores the scopes and keeps the position and the tokens. A
+    `(wrap)` or an `(emit)` opens a marker. `_fail` closes the markers that `pending` still holds. A `begin` marker then
+    gets its `end` on any path, as `wire.marker_fault` requires.
 
     The error is inside what failed, and it comes before the closing markers. Both are zero-width and fall at the same
     position. The order tells them apart.
@@ -1927,8 +1930,7 @@ def _try_open_turn(
     """
     A turn that must take a character opens.
 
-    A guard that asks after the turn at the open's position finds that the turn has taken no character. A loop that
-    would repeat the turn forever ends there instead.
+    A guard sitting where the turn opens can ask about the turn. That guard finds that the turn has taken no character.
     """
     checkpoint = emitter.checkpoint()
     emitter.stack += (("consume", emitter.position, node.pair),)
@@ -2182,7 +2184,7 @@ def _try_token(node: ir.TokenWrapper, emitter: Emitter, grammar: Mapping[str, ir
 
 
 def _try_wrapped(node: ir.Wrapper, emitter: Emitter, grammar: Mapping[str, ir.Prod], k: _Continuation) -> bool:
-    """The item between its opening and closing markers."""
+    """Match the item between its opening and closing markers."""
     entry = emitter.checkpoint()
     emitter.marker(node.begin)
 
@@ -2196,7 +2198,7 @@ def _try_wrapped(node: ir.Wrapper, emitter: Emitter, grammar: Mapping[str, ir.Pr
 
     did_match = _try_match(node.item, emitter, grammar, try_close_wrap)
     if not did_match:
-        emitter.give_back(entry)  # A failure on its way to a recovery leaves `begin` for the recovery to close.
+        emitter.give_back(entry)
     return did_match
 
 
@@ -2254,18 +2256,17 @@ _IS_A_PERFORMED_STEP: ir.Question[bool] = ir.Question(
     },
 )
 
-# The step the machine takes per kind. This is the machine itself rather than a question asked about the grammar. It is
-# therefore a step to take rather than an `ir.Question` to consult. A call through a question's type costs C stack. A
-# direct call spends none, as https://docs.python.org/3/whatsnew/3.11.html#inlined-python-function-calls says. A C stack
-# holds a bounded nesting, and a parse of a real input reaches far past that bound.
+# The step the machine takes per kind. The table holds the machine itself rather than an `ir.Question` about the
+# grammar. A call through a question's type costs C stack. A direct call spends none, as
+# https://docs.python.org/3/whatsnew/3.11.html#inlined-python-function-calls says.
 _MATCHED: dict[type, Callable[..., bool]] = {
     ir.OneCharSet: _try_char,
     ir.CharSet: _try_set,
     ir.RangeSet: _try_range,
     ir.InvalidSet: _try_invalid,
     ir.EmptyTree: lambda node, emitter, grammar, k: k(),
-    # The twin of the empty match. A fail comes back wherever it appears. A choice holding a fail goes on to its next
-    # way. A run holding a fail does not match.
+    # A fail is the twin of the empty match. A fail comes back wherever it appears. A choice holding a fail goes on to
+    # its next way. A run holding a fail does not match.
     ir.FailTree: lambda node, emitter, grammar, k: False,
     ir.RefCall: _try_call,
     ir.SeqTree: _try_sequence,
@@ -2278,7 +2279,7 @@ _MATCHED: dict[type, Callable[..., bool]] = {
     ir.ConsumeLimitedSpanAction: _try_limited_span,
     ir.DidMatchFullSpanGuard: _try_did_fill_span,
     ir.ConsumeSpanAction: _try_span,
-    # A trimmed run takes the name `TrimStarTree`. The canonical form uses that name for the same match.
+    # A trimmed run takes the name `TrimStarTree`.
     ir.ConsumeTrimmedSpanAction: lambda node, emitter, grammar, k: _try_match(
         ir.TrimStarTree(node.full, node.trim), emitter, grammar, k
     ),
@@ -2299,7 +2300,7 @@ _MATCHED: dict[type, Callable[..., bool]] = {
         k() if _as_number(node.a, emitter, grammar) <= _as_number(node.b, emitter, grammar) else False
     ),
     ir.MaxWrapper: _try_window,
-    ir.StartOfLineGuard: lambda node, emitter, grammar, k: k() if emitter.is_sol else False,
+    ir.StartOfLineGuard: lambda node, emitter, grammar, k: k() if emitter.is_at_line_start() else False,
     ir.EndOfStreamGuard: lambda node, emitter, grammar, k: k() if emitter.position == len(emitter.chars) else False,
     ir.LookGuard: lambda node, emitter, grammar, k: k() if _try_probe(node.item, emitter, grammar) else False,
     ir.NegLookGuard: lambda node, emitter, grammar, k: k() if not _try_probe(node.item, emitter, grammar) else False,

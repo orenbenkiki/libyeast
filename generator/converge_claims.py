@@ -413,11 +413,11 @@ def _taken_over(state: _Claiming) -> None:
 
 def claims_message(one: collect_fragments.Fragment, by_key: dict[str, collect_fragments.Fragment], path: str) -> str:
     """
-    The message a claims call over `one` sends. `by_key` holds the fragments of the tree and those
-    `collect_fragments.code_only` gives. `path` names the file taking the keys the call fetched.
+    The message a claims call over `one` sends. `by_key` maps a key to its fragment. `path` names the file taking the
+    keys the call fetched.
 
-    The fetch server appends to `path`. A file an earlier call left there would name a fetch this call did not make.
-    This deletes that file first.
+    The fetch server in `.claude/mcp/fetch_fragments.py` appends to `path`. A file an earlier call left there would name
+    a fetch this call did not make. This deletes that file first.
 
     The message follows the fragment with the declarations `Fragment.references` names, and `path` takes the keys of
     those declarations. A reader cites such a declaration like a fetched one. A file the prose names stays out of the

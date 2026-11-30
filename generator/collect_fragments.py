@@ -368,12 +368,12 @@ CALLERS = "callers:"
 MENTIONS = "mentions:"
 
 
-# The environment name of the file taking a line per read of a claims reader. The fetch server appends to that file.
-# `converge_claims` names the file per call. `prose_answer` reads the file and checks the citations of an answer.
+# The environment name of the file in which the fetch server records what a claims reader read. `converge_claims` and
+# `converge_prose` name the file per call. `prose_answer` reads the file and checks the citations of an answer.
 CLAIM_RECORD = "YEAST_CLAIM_RECORD"
 
-# The environment name of the file holding a draft a claims reader reads instead of the tree. The file maps a key to the
-# prose per site. `converge_prose` names the file. `prose_answer` reads a claims answer against the draft.
+# The environment name of the file holding a draft. The file maps a key to the prose per site. `converge_prose` names
+# the file. `prose_answer` reads a claims answer against the draft.
 CLAIM_DRAFT = "YEAST_CLAIM_DRAFT"
 
 # The environment name holding the keys of a critic's batch. A line holds a key. `converge_prose` sets the variable for
@@ -931,14 +931,13 @@ def flattened(content: str) -> str:
     """
     `content` with the line wrapping taken out. A line continuing the line above joins it.
 
-    `make reformat` rewraps a comment to the column limit. `make reformat-py` and `make reformat-md` do the rewrap. A
-    digest of the flattened text holds still across that rewrap. A checker reads this text rather than the text as the
-    file holds it.
+    A digest of the flattened text holds still across a rewrap by `make reformat`. A `_PROSE` checker and a `_DOCUMENT`
+    checker read this text rather than the text as the file holds it.
 
     A blank line keeps its break. So does a line `_ALWAYS_OPENS` matches. So does a line `_OPENS_A_BLOCK` matches
-    outside an open code span. A line inside a fenced block keeps the layout the writer gave it. The indentation comes
-    off. Prose moved to another nesting level then keeps its digest. A bullet at depth `d` opens on `2 * d` spaces. A
-    nested bullet keeps that depth across a rewrap that changes its indent.
+    outside an open code span. A line inside a fenced block keeps the layout the writer gave it. `flattened` strips the
+    indentation from any other line. A bullet at depth `d` opens on `2 * d` spaces. A nested bullet keeps that depth
+    across a rewrap that changes its indent.
 
     Public. `checkers` reads prose through this. `prose_digest` takes the digest of the flattened text.
     """

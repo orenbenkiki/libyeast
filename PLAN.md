@@ -109,10 +109,10 @@ pipeline has reached. The work left is here.
 
    A gate the pipeline makes *relocates* a guard. `hoist-guards-to-gates` and `hoist-guards-to-callers` move guards up.
    `merge-gate-peeks` merges them. `split-consumes-into-gates` mints a gate from a set inside the way itself.
-   `flatten-ungated-call-trees` reaches down for the gates of the productions a way can run. `split-overlapping-ways`
-   cuts a way by the atoms its choice refines into. The pipeline mints no gate from the characters a way *accepts*. The
-   pipeline tells the ways of a choice apart by guard rather than by the characters a way takes. That is the gap to
-   close where a pair of gates admit the same character and the spaces behind them differ.
+   `flatten-call-trees` reaches down for the gates of the productions a way can run. `split-overlapping-ways` cuts a way
+   by the atoms its choice refines into. The pipeline mints no gate from the characters a way *accepts*. The pipeline
+   tells the ways of a choice apart by guard rather than by the characters a way takes. That is the gap to close where a
+   pair of gates admit the same character and the spaces behind them differ.
 
 1. **Settle `every-conflict-is-a-tail-call`.** The text after a call may decide a conflict the input cannot decide. Such
    a decision wants the call at the end of its way. A step putting a conflict in that position is still to come.
@@ -269,9 +269,6 @@ assertion holds a terminal to a pure char-set.
    - *Merging a pair of ways of a choice* that are equal once a step has ordered the actions. The step compares the ways
      with plain equality. The step is the within-production twin of the sweep's behavioural merge. That merge reaches
      whole productions and stops there.
-
-   - *Dropping a dead way* whose gate is disjoint from the characters a parse can enter its production on. *Reads the
-     root-down entry sets the meter computes.*
 
    - *Sinking a pop.* A pop holder is an ungated way whose actions are only the pop. The step moves the pop into a
      called production whose callers are pop holders without exception. The pop then leads that production's ways, and

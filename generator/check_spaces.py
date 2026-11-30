@@ -180,7 +180,7 @@ def _check_axes() -> list[str]:
     return errors
 
 
-# `_WIDER` holds a negative value and values past the range the space enumerates over. A place says an ordering. A wider
+# `_WIDER` reaches below and above the ranges `generator/spaces.py` enumerates over. A place says an ordering. A wider
 # range keeps the orderings a narrower range finds. A wider range that finds no new ordering shows the narrower range
 # saw the whole set.
 _WIDER = range(-2, 12)
@@ -198,7 +198,7 @@ def _check_guard_answers() -> list[str]:
     The check enumerates the states itself rather than re-deriving them. The check and `spaces` agree about the
     orderings without sharing a computation.
 
-    The check also asserts the facts that bound the quantities. A line start is column `0`. A consumed length falls
+    The check also assumes the facts that bound the quantities. A line start is column `0`. A consumed length falls
     within its line. A parse at a line start is not after an `ns-char`. A full span leaves the parse mid-line. A check
     that dropped those facts would call the places they exclude a hole.
     """
@@ -208,7 +208,9 @@ def _check_guard_answers() -> list[str]:
             for did_match_full_span in ((False,) if is_at_line_start else (False, True)):
                 for did_consume_since_open in (False, True):
                     for n in _WIDER:
-                        for column in (0,) if is_at_line_start else range(1, _WIDER.stop):
+                        # Column `0` off a line start is the end of the input right after a break.
+                        is_after_a_break = not (is_at_line_start or is_after_ns_char or did_match_full_span)
+                        for column in (0,) if is_at_line_start else range(0 if is_after_a_break else 1, _WIDER.stop):
                             for consumed_length in range(0, column + 1):
                                 for floor in range(0, _WIDER.stop):
                                     reached.add(

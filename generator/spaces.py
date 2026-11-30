@@ -156,9 +156,10 @@ def _every_ordering(is_at_line_start: bool) -> list[tuple[bool, ...]]:
     The facts below bound the orderings. They hold true of a parse rather than of the grammar's current shape.
 
     - **A column is where the parse is in its line, and a line start is column `0`.** Anywhere else the column is at
-      least `1`. A take keeps both facts. `interpreter.Emitter.try_consume` moves the column. A break goes to column `0`
-      and a line start. Any other character takes a column and leaves the line start behind. A byte-order mark the
-      grammar asks for moves neither column nor line start.
+      least `1`. `_all_guard_answers` names the exception. A take keeps
+      both facts. `interpreter.Emitter.try_consume` moves the column. A break goes to column `0` and a line start. Any
+      other character takes a column and leaves the line start behind. A byte-order mark the grammar asks for moves
+      neither column nor line start.
     - **The indentation does not fall below `-1`.** `l-bare-document` enters the root at `-1` and has pushed nothing
       there. The grammar does compute lower. Under `block-out`, `seq-spaces` puts a block sequence at `n - 1`.
       `interpreter._indent` clamps the value it hands back at `-1`. A parse then reaches no state outside these
@@ -182,10 +183,13 @@ def _all_guard_answers() -> tuple[GuardAnswers, ...]:
       behind a line start. `Emitter` opens the input at a line start. `nb-char` leaves out a break and a byte-order
       mark. `ns-char` is `nb-char` without `s-white`.
     - **A run that took its whole limit leaves the parse mid-line.** A limited run takes no break, as
-      `check_spaces._check_grammar` checks. A consume, `try_consume`, takes a single character. A
-      parse that took such a run therefore ends past the run, on the line the run started.
+      `check_spaces._check_grammar` checks. A consume, `try_consume`, takes a single character. A parse that took such a
+      run therefore ends past the run, on the line the run started.
+    - **The end of the input is not a line start.** A break that ends the input leaves the parse at column `0` and off a
+      line start. `interpreter.Emitter.is_at_line_start` answers false there. Such a parse gets answers that no parse
+      away from the end gets. Those answers come last.
     """
-    return tuple(
+    away_from_the_end = (
         GuardAnswers(is_at_line_start, is_after_ns_char, did_match_full_span, did_consume_since_open, *compared)
         for is_at_line_start in (False, True)
         for is_after_ns_char in ((False,) if is_at_line_start else (False, True))
@@ -193,6 +197,12 @@ def _all_guard_answers() -> tuple[GuardAnswers, ...]:
         for did_consume_since_open in (False, True)
         for compared in _every_ordering(is_at_line_start)
     )
+    at_the_end = (
+        GuardAnswers(False, False, False, did_consume_since_open, *compared)
+        for did_consume_since_open in (False, True)
+        for compared in _every_ordering(True)
+    )
+    return tuple(dict.fromkeys((*away_from_the_end, *at_the_end)))
 
 
 ALL_GUARD_ANSWERS = _all_guard_answers()
@@ -229,16 +239,35 @@ _AT = {guard_answers: at for at, guard_answers in enumerate(ALL_GUARD_ANSWERS)}
 
 HELD = frozenset(ALL_GUARD_ANSWERS)  # the answers a parse ever gets.
 
+# The answers a parse at a line start gets where the input ends there instead.
+_AT_THE_END_OF = {
+    guard_answers: dataclasses.replace(guard_answers, is_at_line_start=False)
+    for guard_answers in ALL_GUARD_ANSWERS
+    if guard_answers.is_at_line_start
+}
+
+# The orderings a parse off a line start holds away from the end of the input, at column `1` or more.
+_ORDERINGS_OFF_A_LINE_START = frozenset(_every_ordering(False))
+
+# The answers only a parse at the end of the input gets.
+_ONLY_AT_THE_END = frozenset(
+    guard_answers
+    for guard_answers in ALL_GUARD_ANSWERS
+    if not guard_answers.is_at_line_start
+    and tuple(getattr(guard_answers, axis) for axis in COMPARISON_AXES) not in _ORDERINGS_OFF_A_LINE_START
+)
+
 
 @dataclasses.dataclass(frozen=True)
 class _Characters:
     """
     The characters a `SubSpace` admits under a `GuardAnswers`, and whether it admits the end of the stream.
 
-    `_KNOWN` holds these and `held` hands them out. A pair of them holding the same characters is a single object.
+    `held` builds a `_Characters` and keeps it in `_KNOWN`. A pair of `_Characters` holding the same characters and the
+    same `is_at_end` is a single object.
 
-    `held` builds them. `is` then decides equality without walking either span. `_INTERSECTED` remembers the
-    intersection between a pair of them.
+    `is` then decides equality without walking either span. `_INTERSECTED` remembers the intersection of a pair of
+    `_Characters`.
     """
 
     spans: tuple[tuple[int, int], ...] = ()
@@ -270,6 +299,19 @@ def held(spans: Iterable[tuple[int, int]] = (), is_at_end: bool = False) -> _Cha
 
 _NONE = held()
 _ANYTHING = held(ALL_CHARACTERS, True)  # `_ANYTHING` admits the characters and the end of the stream.
+_THE_END = held((), True)  # `_THE_END` admits the end of the stream and no character.
+
+# The characters a parse can sit in front of under an answer, in the order specified by `ALL_GUARD_ANSWERS`. A line
+# start holds a character. An answer in `_ONLY_AT_THE_END` holds the end of the stream. Any other answer holds a
+# character or the end of the stream.
+_POSSIBLE = tuple(
+    (
+        held(ALL_CHARACTERS)
+        if guard_answers.is_at_line_start
+        else _THE_END if guard_answers in _ONLY_AT_THE_END else _ANYTHING
+    )
+    for guard_answers in ALL_GUARD_ANSWERS
+)
 
 
 def _intersected(one: _Characters, other: _Characters) -> _Characters:
@@ -321,11 +363,11 @@ class SubSpace:
     """
     A set of the states a parse can decide in. The set names what it admits under a `GuardAnswers`.
 
-    The build step keeps the set canonical. A tuple holds a single answer per `GuardAnswers`, in the order specified by
-    `ALL_GUARD_ANSWERS`. A `_Characters` holds the spans of an answer.
+    The tuple `admitted` holds a single `_Characters` per `GuardAnswers`, in the order of `ALL_GUARD_ANSWERS`. A
+    `_Characters` holds the spans of an answer.
 
-    A pair of subspaces holding the same states are therefore equal. An answer is the same object wherever it says the
-    same thing. `NOWHERE` is the empty subspace.
+    A pair of subspaces holding the same states are therefore equal. A `_Characters` is the same object wherever it
+    holds the same characters. `NOWHERE` is the empty subspace.
     """
 
     admitted: tuple[_Characters, ...] = ()
@@ -361,21 +403,40 @@ class SubSpace:
         """Whether the states `other` holds are ones this subspace holds."""
         return self | other == self
 
+    def characters_anywhere(self) -> _Characters:
+        """The characters this subspace admits under some answer, as a `_Characters`, empty where it admits none."""
+        joined = _NONE
+        for admitted in self.admitted:
+            joined = _joined(joined, admitted)
+        return joined
+
     def under(self, guard_answers: GuardAnswers) -> _Characters:
         """The characters this subspace admits under `guard_answers`, as a `_Characters`, empty where it admits none."""
         return self.admitted[_AT[guard_answers]]
 
 
+def _possible(admitted: Iterable[_Characters]) -> SubSpace:
+    """
+    The subspace admitting `admitted`, less what `_POSSIBLE` rules out. `|`, `&` and `-` keep a result inside
+    `_POSSIBLE`.
+    """
+    return SubSpace(tuple(map(_intersected, admitted, _POSSIBLE)))
+
+
 NOWHERE = SubSpace()  # the empty subspace.
-COMPLETE = SubSpace((_ANYTHING,) * len(ALL_GUARD_ANSWERS))  # `_ANYTHING` under the answers a guard gets.
+# `_ANYTHING` under the answers a guard gets. `_possible` drops the states `_POSSIBLE` rules out.
+COMPLETE = _possible((_ANYTHING,) * len(ALL_GUARD_ANSWERS))
 # The states that admit a character. These are the states but the end of the stream. The end of the stream takes
 # nothing. A way that must take is a way no parse enters from there.
 ANY_CHARACTER = SubSpace((held(ALL_CHARACTERS),) * len(ALL_GUARD_ANSWERS))
 
 
 def characters(spans: Iterable[tuple[int, int]] = (), is_at_end: bool = False) -> SubSpace:
-    """The subspace admitting `spans` under any guard answer, and the end of the stream where `is_at_end`."""
-    return SubSpace((held(spans, is_at_end),) * len(ALL_GUARD_ANSWERS))
+    """
+    The subspace admits `spans`. The subspace also admits the end of the stream where `is_at_end` is true. `_possible`
+    intersects that subspace with `_POSSIBLE`.
+    """
+    return _possible((held(spans, is_at_end),) * len(ALL_GUARD_ANSWERS))
 
 
 def not_characters(spans: Iterable[tuple[int, int]]) -> SubSpace:
@@ -388,8 +449,11 @@ def not_characters(spans: Iterable[tuple[int, int]]) -> SubSpace:
     return characters(chars.subtracted_spans(list(ALL_CHARACTERS), list(spans)), is_at_end=True)
 
 
-# the quantity tuples a `GuardAnswers` holds, worked out once and kept.
+# `_holding` fills this cache once. A key pairs the line-start answer with the comparison answers. A value lists
+# quantity tuples away from the end of the input.
 _HOLDING: dict[tuple[bool, tuple[bool, ...]], list[_Quantities]] = {}
+# the quantity tuples at column `0`, by the comparisons they answer. `_all_guard_answers` says which parse holds them.
+_HOLDING_AT_THE_END: dict[tuple[bool, ...], list[_Quantities]] = {}
 
 
 def _holding(guard_answers: GuardAnswers) -> Sequence[_Quantities]:
@@ -401,8 +465,14 @@ def _holding(guard_answers: GuardAnswers) -> Sequence[_Quantities]:
         for at_line_start in (False, True):
             for quantities in _quantified(at_line_start):
                 _HOLDING.setdefault((at_line_start, comparisons(quantities)), []).append(quantities)
+        for quantities in _quantified(True):
+            _HOLDING_AT_THE_END.setdefault(comparisons(quantities), []).append(quantities)
     compared = tuple(getattr(guard_answers, axis) for axis in COMPARISON_AXES)
-    return _HOLDING.get((guard_answers.is_at_line_start, compared), ())
+    away_from_the_end = list(_HOLDING.get((guard_answers.is_at_line_start, compared), ()))
+    is_after_a_break = not (
+        guard_answers.is_at_line_start or guard_answers.is_after_ns_char or guard_answers.did_match_full_span
+    )
+    return away_from_the_end + _HOLDING_AT_THE_END.get(compared, []) if is_after_a_break else away_from_the_end
 
 
 TOP = _RANKS - 1  # the value a quantity saturates at. The comparisons stop changing above it, as `check_spaces` holds.
@@ -466,6 +536,8 @@ def after(space: SubSpace, reached: Mapping[GuardAnswers, Iterable[GuardAnswers]
 
     `does_take` says whether the action consumed a character. That decides the characters the result admits. Past a take
     the result admits any character and the end of the stream. An action taking nothing leaves the question unchanged.
+
+    `_AT_THE_END_OF` names the answers of a parse the action leaves at a line start where the input ends.
     """
     held_by: dict[GuardAnswers, _Characters] = {}
     for guard_answers in ALL_GUARD_ANSWERS:
@@ -475,7 +547,10 @@ def after(space: SubSpace, reached: Mapping[GuardAnswers, Iterable[GuardAnswers]
         handed_on = _ANYTHING if does_take else admitted
         for landed in reached[guard_answers]:
             held_by[landed] = _joined(held_by.get(landed, _NONE), handed_on)
-    return SubSpace(tuple(held_by.get(answers, _NONE) for answers in ALL_GUARD_ANSWERS))
+            if handed_on.is_at_end and landed in _AT_THE_END_OF:
+                ended = _AT_THE_END_OF[landed]
+                held_by[ended] = _joined(held_by.get(ended, _NONE), _THE_END)
+    return _possible(held_by.get(answers, _NONE) for answers in ALL_GUARD_ANSWERS)
 
 
 def guard_answers_in(wanted_answers: Iterable[GuardAnswers]) -> SubSpace:
@@ -490,7 +565,7 @@ def guard_answers_in(wanted_answers: Iterable[GuardAnswers]) -> SubSpace:
     the subspace.
     """
     wanted = set(wanted_answers)
-    return SubSpace(tuple(_ANYTHING if guard_answers in wanted else _NONE for guard_answers in ALL_GUARD_ANSWERS))
+    return _possible(_ANYTHING if guard_answers in wanted else _NONE for guard_answers in ALL_GUARD_ANSWERS)
 
 
 def where(**asked: bool) -> SubSpace:
@@ -503,13 +578,11 @@ def where(**asked: bool) -> SubSpace:
     for axis in asked:
         if axis not in AXES:
             raise ValueError(f"no axis named {axis}: the axes are {', '.join(AXES)}")
-    return SubSpace(
-        tuple(
-            (
-                _ANYTHING
-                if all(getattr(guard_answers, asked_axis) == wanted for asked_axis, wanted in asked.items())
-                else _NONE
-            )
-            for guard_answers in ALL_GUARD_ANSWERS
+    return _possible(
+        (
+            _ANYTHING
+            if all(getattr(guard_answers, asked_axis) == wanted for asked_axis, wanted in asked.items())
+            else _NONE
         )
+        for guard_answers in ALL_GUARD_ANSWERS
     )

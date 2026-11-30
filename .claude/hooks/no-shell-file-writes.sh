@@ -89,8 +89,8 @@ declared() {
     *generator/regen_fixture.py) return 0 ;;
     # `scripts/coverage_badge.py` writes the coverage badge. The `Makefile` writes that badge into a build directory.
     *scripts/coverage_badge.py) return 0 ;;
-    # `scripts/wrap_long_comments.py` wraps the `#` comments of a Python file, a shell script or the `Makefile` at the
-    # column limit. `make reformat` runs it through `make reformat-py`, `make reformat-sh` and `make reformat-make`.
+    # `scripts/wrap_long_comments.py` wraps comments at the column limit. The reformat targets of the `Makefile` hand
+    # their files to the script, apart from the C and Markdown targets. `make reformat` runs the script.
     *scripts/wrap_long_comments.py) return 0 ;;
     *) return 1 ;;
     esac

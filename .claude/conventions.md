@@ -357,6 +357,8 @@ The prose checkers read a comment beside code and a document alike.
   twice. The copy left behind goes quietly false. A pair of places may want the same detail. The first place of such a
   pair says the detail, and the second cites the first. Parallel wording for parallel things is no repeat. *Not
   mechanised.*
+- **a-sentence-is-written-once-per-fragment** - a fragment does not repeat a sentence word for word across its sites. A
+  writer edits a site and leaves its copy alone. The copy goes quietly false. *Not mechanised.*
 - **a-file-says-what-it-is** - a file the project writes has a description of itself. A Python module says that in a
   docstring. Another file says it in a comment block. A file a script generates says so, and names the script.
   *Mechanised by `pylint` `C0114` for Python, and by `collect_fragments`. That module faults a file fragment holding no

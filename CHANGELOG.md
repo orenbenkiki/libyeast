@@ -1692,17 +1692,17 @@
   In that shape, a turn's close sits behind its own open. In front of that open, the close finds nothing to take off the
   stack.
 
-- **A way nothing has gated becomes the paths it holds.** `flatten-ungated-call-trees` walks such a way through the
-  calls *and* the continuations. A path reaches a gate. A path runs out at no point, circles at no point, and ends on a
-  body that is a choice. A way holding no call is not the end of a path. The innermost pending continuation runs next,
-  and that continuation holds the gate. A walk that stopped at the missing call reported such ways as paths reaching
-  nothing. A path becomes a way. The way holds the gate the path found. The way also holds the actions the path
-  performed in front of that gate, and the call at that gate. A chain of states follows the call and runs the remainder
-  of the path. A path ends on a leaf, and the chain runs that leaf's own continuation first. The pending continuations
-  run after the leaf's continuation. The innermost pending continuation runs first. A leaf that only continues gives the
-  free slot to the head of that chain rather than to a state deeper. The first call a way makes asks a question about a
-  limited run. By a state further on, earlier calls have taken part of that run. `every-conditional-way-is-gated`
-  **falls** over the whole grammar.
+- **A way nothing has gated becomes the paths it holds.** `flatten-call-trees` walks such a way through the calls *and*
+  the continuations. A path reaches a gate. A path runs out at no point, circles at no point, and ends on a body that is
+  a choice. A way holding no call is not the end of a path. The innermost pending continuation runs next, and that
+  continuation holds the gate. A walk that stopped at the missing call reported such ways as paths reaching nothing. A
+  path becomes a way. The way holds the gate the path found. The way also holds the actions the path performed in front
+  of that gate, and the call at that gate. A chain of states follows the call and runs the remainder of the path. A path
+  ends on a leaf, and the chain runs that leaf's own continuation first. The pending continuations run after the leaf's
+  continuation. The innermost pending continuation runs first. A leaf that only continues gives the free slot to the
+  head of that chain rather than to a state deeper. The first call a way makes asks a question about a limited run. By a
+  state further on, earlier calls have taken part of that run. `every-conditional-way-is-gated` **falls** over the whole
+  grammar.
 
   A path left over reaches a refused crossing in a pair of ways. A path may reach a gate asking a lookaround behind a
   `SetForbiddenAction`. A path may instead reach a turn's close behind that turn's open. A path's gate holds a single
@@ -2061,6 +2061,9 @@
   character would turn the refined failure into an error. A run inside a `(max)` window could cross the window's
   ceiling. A site where either can happen keeps the counted run.
 
+- `every-gated-way-acts-first` checks that a way with a gate performs an action before anything else.
+  `flatten-call-trees` reduces it.
+
 ### Changed
 
 - The gates `verify-prose`, `verify-claims`, `verify-hooks` and `verify-normalize` run faster, and `make -j pc` runs the
@@ -2185,7 +2188,26 @@
 - The hooks that checked an edit apart from the roster run through `checkers._CHECKERS`. `check_prose` runs those
   checkers over the tracked files.
 
+- `flatten-call-trees` also takes a way with a gate and no action. A path ends at the first way where the path holds a
+  guard and an action. The gate of the path holds the guards of the gates it passed. The step drops a path whose guards
+  admit nothing together. The step merges the peeks of a gate it writes. `merge-gate-peeks` drops the `NegLookGuard`s of
+  a gate that asks for the end of the input.
+
+- `<start-of-line>` fails at the end of the input. `interpreter.Emitter.is_at_line_start` answers the guard. A break
+  that ends the input leaves the parse off a line start, at column `0`. `spaces` holds that state, and holds no line
+  start at the end of the input. The fixtures `s-separate-in-line.empty.invalid`,
+  `s-separate.n=4.c=flow-key.empty.invalid` and `s-separate.n=4.c=flow-out.empty.invalid` expect a failure on empty
+  input.
+
+- `make reformat` runs `make regen` first. The formatters then format the generated files too.
+
+- `flatten-call-trees` and `split-overlapping-ways` drop a way no parse gets past. `_without_dead_ways` drops it.
+  `_asked_where_entered` drops a path whose guards admit nothing together.
+
 ### Fixed
+
+- `converge_prose` recorded the reply of an agent a stop signal ended, and a later run read that reply as a dead call.
+  Such a reply stops the run and records no result. The next run makes the call again.
 
 - `every-option-is-reachable` read a way apart from what runs after it. A way that did not fail counted as keeping the
   parse. A failure further on still comes back into the choice. A gate counted as refusing the states it admits. The

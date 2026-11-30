@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """
-Settle the prose of the tree between the critic and the comparator.
+Settle the prose of the tree between the critic, the comparator and the claims reader.
 
 `DESIGN.md` describes the pass under `Settling the prose`. `settling_state` names the files that hold its state. A run
 takes the run lock, reads the tree, and calls `update_ledger_and_queue.updated`. The run then goes through passes. A
@@ -134,7 +134,8 @@ class _Overran(Exception):
 @dataclasses.dataclass
 class _Settling:
     """
-    The state a pass reads and writes. The loop holds this state. A running task reads `caller` and `into`. A running
+    The state a pass reads and writes. The loop holds this state. A running task reads `caller` and `into`. A task that
+    an agent's stop signal ended also logs through `_stop`, and that log reads the fields `_counted` reads. A running
     critic task also reads `queue` and `by_digest`. The task counts its call in `caller.calls` through
     `agent_calls.spoken`. The task assigns no field of `_Settling`.
 
@@ -870,9 +871,9 @@ async def _calling(  # pylint: disable=broad-exception-caught
     """
     Run a task, and append its result to the completed tasks queue.
 
-    A call that raises gives a dead result. A stopped run kills a call in flight. Such a call gives no result, and a
-    later run makes the call again. The queues still hold the work of that call. A later run starts with an empty
-    `_Settling.busy`, and `_try_planning` makes the task again.
+    A call that raises gives a dead result. A stopped run kills a call in flight. Such a call gives no result. An agent
+    a stop signal ended stops the run, and gives no result either. A later run starts with an empty `_Settling.busy`,
+    and `_try_planning` makes the task again.
     """
     environment = None
     if task.kind == "claims":
@@ -886,7 +887,9 @@ async def _calling(  # pylint: disable=broad-exception-caught
     except Exception as caught:  # failure-is-reported: The error reply below holds the exception.
         said = None
         reply = {"is_error": True, "result": f"the call raised {type(caught).__name__}: {caught}"}
-    if state.caller.is_killing:
+    if reply.get(agent_calls.KILLED):
+        _stop(state, str(reply["result"]), True)
+    if state.caller.is_killing or reply.get(agent_calls.KILLED):
         return
     is_stopping = agent_calls.does_the_reply_stop_the_run(reply)
     stopped = str(reply.get("result") or reply.get("api_error_status")) if is_stopping else ""
@@ -1003,7 +1006,7 @@ async def _seed(state: _Settling) -> None:
     """
     Write the cached prefix of the critic and of the comparator before a batch goes out.
 
-    The critic's seed holds the fragment of the tree with the least key. A seed call stops at its first assistant
+    The critic's seed holds the fragment in `by_digest` with the least key. A seed call stops at its first assistant
     message, and gives no verdict.
     """
     state.seeds += 1

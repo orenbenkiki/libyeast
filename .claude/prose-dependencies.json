@@ -1436,8 +1436,7 @@
         "C:decoder_tables.h:YS_SET_BIT_NB_UNPARSED": "56fd2c0a97b8ac28",
         "Grammar:yeast-spec-1.2.yaml:nb-char": "baac87f5425bd04f",
         "Grammar:yeast-spec-1.2.yaml:nb-unparsed": "8460eeb29cb4211a",
-        "Grammar:yeast-spec-1.2.yaml:ns-char": "d686248b72710d53",
-        "mentions:nb-unparsed": "df2323fc8928047e"
+        "Grammar:yeast-spec-1.2.yaml:ns-char": "d686248b72710d53"
       }
     },
     "C:test_decoder.c:test_consume_set": {
@@ -2867,7 +2866,7 @@
       }
     },
     "Make:Makefile": {
-      "own": "a4c87f368bdd8436:2f1ab9b776fbd8a3",
+      "own": "a4c87f368bdd8436:a249933b5e20d125",
       "rounds": 1,
       "read": {}
     },
@@ -2875,13 +2874,14 @@
       "own": "415883083846bec4:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3",
+        "Make:Makefile": "a249933b5e20d125",
         "Make:Makefile:.stamps/verify-fragments, verify-fragments": "b4c7be60c9de0f37",
         "Python:claim_state.py:claims_purged": "ede85fc91e79888f",
         "Python:claim_state.py:claims_written": "2f4923eae6ffab17",
         "Python:settling_state.py:LEDGER": "046cf030b585ddd4",
         "Python:update_ledger_and_queue.py:main": "d1f5d92514266fa1",
-        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee"
+        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee",
+        "mentions:TODO_X": "e8f542430c7ff922"
       }
     },
     "Make:Makefile:#9ebce096": {
@@ -2901,17 +2901,15 @@
       "own": "e03b3ba3d31f8342:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3"
+        "Make:Makefile": "a249933b5e20d125"
       }
     },
     "Make:Makefile:.stamps": {
       "own": "5637dbd299f96ad3:5b128f15eeff950f",
       "rounds": 1,
       "read": {
-        "Make:Makefile:.stamps/gh-pages-coverage, gh-pages-coverage": "ab20b82be7453879",
         "Make:Makefile:.stamps/verify-ascii, verify-ascii": "3b1d1c5cfe6b1092",
-        "Make:Makefile:.stamps/vet-lint, vet-lint": "d0fb55dd7872a4be",
-        "mentions:.stamps": "5073c702d54dac0f"
+        "mentions:.stamps": "3c172457a2cf5ad5"
       }
     },
     "Make:Makefile:.stamps/gh-pages-coverage, gh-pages-coverage": {
@@ -3141,13 +3139,11 @@
       "own": "5936a4d271bb6e00:0fbd6a38f3e38093",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:SubSpace": "85679b12431753d7",
-        "Python:check_spaces.py:_check_operations": "5ffe4503bec23270",
-        "Python:check_spaces.py:_END_OF_STREAM": "0bda4d5dd20e09ee",
         "Python:check_spaces.py:_ALPHABET": "c04fb20fd811531a",
-        "Python:check_spaces.py:_cases": "a7603bf89aa13da7",
+        "Python:check_spaces.py:_END_OF_STREAM": "0bda4d5dd20e09ee",
+        "Python:check_spaces.py:_check_operations": "5ffe4503bec23270",
         "Python:check_spaces.py:_states_of": "6332731ae8532e6a",
-        "Python:check_spaces.py:_check_guard_answers": "73b4d7cf33f3a17c"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17"
       }
     },
     "Make:Makefile:.stamps/verify-spec, verify-spec": {
@@ -3176,7 +3172,7 @@
       "rounds": 1,
       "read": {
         "Python:check_wire.py": "ab62b755af090f08",
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:wire.py:CODE_CHAR": "1d68af9a40e94783",
         "Python:wire.py:ERROR": "299c541c1ea1cba4"
       }
@@ -3320,7 +3316,7 @@
       "own": "e5099710ea94ba4c:1ed9221bb17af12d",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3"
+        "Make:Makefile": "a249933b5e20d125"
       }
     },
     "Make:Makefile:BLACK": {
@@ -3464,7 +3460,7 @@
       "own": "1520f4adecbe1c3d:3df7996ebf659850",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3",
+        "Make:Makefile": "a249933b5e20d125",
         "Make:Makefile:DEPS_GUARD": "7aa10049203931dd",
         "Make:Makefile:install-deps": "0df3ea35d1a2ab73"
       }
@@ -3523,7 +3519,7 @@
       "rounds": 1,
       "read": {
         "CMake:CMakeLists.txt": "93d499690ecb7629",
-        "Make:Makefile": "2f1ab9b776fbd8a3"
+        "Make:Makefile": "a249933b5e20d125"
       }
     },
     "Make:Makefile:GEN_SRC": {
@@ -3561,7 +3557,7 @@
       "own": "04caaa9c7e54fdeb:d1bae6a2ebd80c24",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3"
+        "Make:Makefile": "a249933b5e20d125"
       }
     },
     "Make:Makefile:LIB_SRC": {
@@ -3604,8 +3600,8 @@
       "read": {
         "Python:interpreter.py:_try_error": "b7a9d102a06d5c62",
         "Python:interpreter.py:_try_recover": "9f7b7967860b48b1",
-        "YAML:messages.yaml": "500859fe7d433b1f",
-        "mentions:MESSAGES": "d54f79b65fae155c"
+        "Python:interpreter.py:run": "391326f1aa2ceff9",
+        "mentions:MESSAGES": "041895b383bede50"
       }
     },
     "Make:Makefile:MYPY": {
@@ -3696,6 +3692,17 @@
         "Make:Makefile:FIND_PRUNE": "7687e95f7463daf3"
       }
     },
+    "Make:Makefile:REFORMATS": {
+      "own": "568a9f36348f4857:ba7bb3f663e45200",
+      "rounds": 1,
+      "read": {
+        "Make:Makefile": "a249933b5e20d125",
+        "Make:Makefile:reformat-md": "c203aba8ac34041e",
+        "Make:Makefile:reformat-py": "3ace1d4ccb026243",
+        "Make:Makefile:regen": "a34475b6fb60b63b",
+        "mentions:REFORMATS": "605fb039d4d1d1b9"
+      }
+    },
     "Make:Makefile:RUFF": {
       "own": "b531dd3586de3613:e4cfafdf87013e33",
       "rounds": 2,
@@ -3712,7 +3719,7 @@
         "Make:Makefile:.stamps/verify-claims, verify-claims": "634aa3af5fdcd345",
         "Make:Makefile:.stamps/verify-fragments, verify-fragments": "b4c7be60c9de0f37",
         "Make:Makefile:.stamps/verify-prose, verify-prose": "aff7b07f1aedb120",
-        "mentions:SCAN_FILES": "f4883bbb7a5b589b"
+        "mentions:SCAN_FILES": "080971c196c31db1"
       }
     },
     "Make:Makefile:SCRIPT_SRC": {
@@ -3751,14 +3758,14 @@
       "own": "ed234e2d4349d9bd:f965f4270d2e0455",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3"
+        "Make:Makefile": "a249933b5e20d125"
       }
     },
     "Make:Makefile:TODO_X": {
       "own": "5d6b494f0dcdb10b:242ba706cf07c1cf",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3"
+        "Make:Makefile": "a249933b5e20d125"
       }
     },
     "Make:Makefile:UNIT_TEST": {
@@ -3820,7 +3827,18 @@
       "rounds": 1,
       "read": {
         "C:test_c.c:test_emitter_reconstructs_fixtures": "ecdc5bdf8ef6c5c0",
-        "Make:Makefile": "2f1ab9b776fbd8a3"
+        "Make:Makefile:.stamps/verify-fixtures, verify-fixtures": "b85822b9662a283d",
+        "Make:Makefile:.stamps/verify-grammar-base, verify-grammar-base": "c7f7169c92f59b5e",
+        "Make:Makefile:.stamps/verify-grammar-base-coverage, verify-grammar-base-coverage": "13e117ebb71d1d07",
+        "Make:Makefile:ASAN_TEST_ENV": "1ed9221bb17af12d",
+        "Make:Makefile:BUILD_DEPS": "adf8d64b56c0bdcb",
+        "Make:Makefile:GCOV_EXE": "67b5e9f6e5480a31",
+        "Make:Makefile:LEAK_CHECK": "d1bae6a2ebd80c24",
+        "Make:Makefile:TIDY_EXTRA": "f965f4270d2e0455",
+        "Make:Makefile:build-debug/.cfg, build-debug/.build": "984f1086a9359b0c",
+        "Make:Makefile:build-debug/.test": "976fe77acf1867d9",
+        "Make:Makefile:build-release/.test": "3332395f3efa12af",
+        "mentions:FIXTURES": "cfbd72324f404164"
       }
     },
     "Make:Makefile:build-docs/.docs": {
@@ -3887,9 +3905,7 @@
       "own": "7c95d918ab988297:648628fecf89f193",
       "rounds": 1,
       "read": {
-        "Make:Makefile:pc": "48ab50636fd091c9",
-        "Make:Makefile:verify": "9bcc539e7cc16a4d",
-        "Make:Makefile:vet": "081ab101205948ca",
+        "Make:Makefile": "a249933b5e20d125",
         "Python:agent_calls.py:FAILED": "732f88745cf51cee",
         "Python:agent_calls.py:RESUMABLE": "d4a12e149d23dcc9",
         "Python:claim_state.py:claims_written": "2f4923eae6ffab17",
@@ -3898,14 +3914,14 @@
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
         "Python:converge_claims.py:_re_read": "d140187e16bd155a",
         "Python:converge_claims.py:main": "99c71f7e62fceb76",
-        "mentions:examine-claims": "578ccfd55359da91"
+        "mentions:examine-claims": "e863f4db04dff151"
       }
     },
     "Make:Makefile:examine-prose": {
       "own": "db42dec93d5ea786:724ea945b46ef2d0",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3",
+        "Make:Makefile": "a249933b5e20d125",
         "Make:Makefile:.stamps/verify-prose, verify-prose": "aff7b07f1aedb120",
         "Make:Makefile:PROSE_DIR": "c8b0f5338b105d4d",
         "Python:agent_calls.py:RESUMABLE": "d4a12e149d23dcc9",
@@ -3913,7 +3929,8 @@
         "Python:check_prose.py:main": "5321485a91776103",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
         "Python:settling_state.py:LEDGER": "046cf030b585ddd4",
-        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee"
+        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee",
+        "mentions:examine-prose": "481da297b3156f43"
       }
     },
     "Make:Makefile:gh-pages-docs": {
@@ -3964,18 +3981,11 @@
       }
     },
     "Make:Makefile:reformat": {
-      "own": "50c1a73a743ba766:dca2124a61c077d0",
+      "own": "50c1a73a743ba766:10cec1615aa903ee",
       "rounds": 1,
       "read": {
-        "Make:Makefile:reformat": "dca2124a61c077d0",
-        "Make:Makefile:reformat-c": "2099fe4c83c8ee68",
-        "Make:Makefile:reformat-cmake": "efd0f64da136fe22",
-        "Make:Makefile:reformat-js": "8acdfa837fd4f66f",
-        "Make:Makefile:reformat-make": "379e23e50b268b22",
-        "Make:Makefile:reformat-md": "c203aba8ac34041e",
-        "Make:Makefile:reformat-py": "3ace1d4ccb026243",
-        "Make:Makefile:reformat-sh": "04c6d030c614ea3b",
-        "Make:Makefile:reformat-yaml": "9a4b17647063b79f"
+        "Make:Makefile": "a249933b5e20d125",
+        "mentions:REFORMATS": "605fb039d4d1d1b9"
       }
     },
     "Make:Makefile:reformat-c": {
@@ -3990,7 +4000,6 @@
         "Make:Makefile:.stamps/vet-format-py, vet-format-py": "5094464cb714bd6b",
         "Make:Makefile:.stamps/vet-format-sh, vet-format-sh": "bccb61c7b39828bf",
         "Make:Makefile:.stamps/vet-format-yaml, vet-format-yaml": "c29e0537d5038d19",
-        "Make:Makefile:reformat": "dca2124a61c077d0",
         "Make:Makefile:reformat-c": "2099fe4c83c8ee68",
         "Make:Makefile:reformat-cmake": "efd0f64da136fe22",
         "Make:Makefile:reformat-js": "8acdfa837fd4f66f",
@@ -4093,7 +4102,7 @@
       "own": "682bdffe8a1655cc:081ab101205948ca",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3",
+        "Make:Makefile": "a249933b5e20d125",
         "Make:Makefile:.stamps/vet-comments, vet-comments": "78508e8c767828ff",
         "Make:Makefile:.stamps/vet-lint, vet-lint": "d0fb55dd7872a4be",
         "Make:Makefile:.stamps/vet-mypy, vet-mypy": "2e1bf72ac0ccc45c",
@@ -4101,7 +4110,7 @@
         "Make:Makefile:.stamps/vet-version, vet-version": "19e874baec5e3cd7",
         "Make:Makefile:vet-format": "edbc3c9eed5452e8",
         "Make:Makefile:vet-packaging": "b57de9df5e78f932",
-        "mentions:TODO_X": "3ecca71a1895e20c"
+        "mentions:TODO_X": "e8f542430c7ff922"
       }
     },
     "Make:Makefile:vet-format": {
@@ -4169,9 +4178,10 @@
         "Python:apply_prose.py:_original": "5efabd26ea296aa7",
         "Python:apply_prose.py:does_hold": "54e9961c98dcbd43",
         "Python:collect_fragments.py:Fragment": "004e248c7500c089",
+        "Python:collect_fragments.py:_Site": "3443365c892390a2",
         "Python:collect_fragments.py:_a_fragment": "60f94d1fddf71380",
         "Python:collect_fragments.py:_a_prose": "c8880bb5450c81a6",
-        "callers:collect_fragments.flattened": "b2c47ad04554f2dd"
+        "mentions:Fragment": "ba0b95c949fe8a31"
       }
     },
     "Markdown:DESIGN.md:C Parser Overview #4164a4f1": {
@@ -4337,25 +4347,6 @@
         "Python:check_normalize.py:_pinned": "91b994027b0e0f08"
       }
     },
-    "Markdown:DESIGN.md:Failures #0ea343cc": {
-      "own": "0ea343cc134bd991:e3b0c44298fc1c14",
-      "rounds": 1,
-      "read": {
-        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
-        "Python:agent_calls.py:_kept": "cc07234b2426b702",
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b",
-        "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
-        "Python:agent_calls.py:try_stopping": "efcb977ad27b18f0",
-        "Python:claim_state.py:stale_claims": "509b6e21b4bd684d",
-        "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_claims.py:_taken_over": "340dcf025d4c36c7",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
-        "Python:converge_prose.py:_died": "ffaa8877ae3a8c6e",
-        "Python:converge_prose.py:_read": "d27a832c0ea36120",
-        "Python:converge_prose.py:_seed": "40a12efd28248c78"
-      }
-    },
     "Markdown:DESIGN.md:Failures #1361e7af": {
       "own": "1361e7af9277c0ca:e3b0c44298fc1c14",
       "rounds": 1,
@@ -4414,6 +4405,27 @@
         "Python:converge_prose.py:main": "b71375dbb64a8182",
         "callers:converge_prose._try_pass": "0579afdbb460f4e3",
         "mentions:_A_PASS_BUDGET": "c51351d83ca10988"
+      }
+    },
+    "Markdown:DESIGN.md:Failures #5f197067": {
+      "own": "5f1970673ee54200:e3b0c44298fc1c14",
+      "rounds": 1,
+      "read": {
+        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
+        "Python:agent_calls.py:_kept": "cc07234b2426b702",
+        "Python:agent_calls.py:_replied": "897588ccbd389a31",
+        "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
+        "Python:claim_state.py:stale_claims": "509b6e21b4bd684d",
+        "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_died": "ffaa8877ae3a8c6e",
+        "Python:converge_prose.py:_read": "d27a832c0ea36120",
+        "Python:converge_prose.py:_seed": "40a12efd28248c78",
+        "Python:settling_state.py:prose_queue": "a57112a95b904aca",
+        "Python:settling_state.py:prose_queue_rewritten": "98c3b7c247eab791",
+        "Python:settling_state.py:prose_state_written": "82cf2dcf879a1a71",
+        "callers:does_the_reply_stop_the_run": "8af6096ea28e9def"
       }
     },
     "Markdown:DESIGN.md:Failures #7814d380": {
@@ -4652,17 +4664,14 @@
         "Python:collect_fragments.py:is_a_question": "baa56c7e327dc3d8"
       }
     },
-    "Markdown:DESIGN.md:The agent #998ca455": {
-      "own": "998ca45597532def:e3b0c44298fc1c14",
+    "Markdown:DESIGN.md:The agent #41ddb331": {
+      "own": "41ddb33124ede25e:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
         "Markdown:prose-claims.md": "ff1429ca4abccde6",
-        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b",
-        "Python:agent_calls.py:_spent": "302856541d262d86",
         "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
         "Python:agent_calls.py:spoken": "3276da09d5ba2b5f",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced",
         "callers:agent_calls": "e3b0c44298fc1c14"
       }
@@ -4675,20 +4684,6 @@
         "Python:converge_claims.py:_record_path": "ab23ab1621a1ea10",
         "Python:converge_claims.py:claims_message": "0c88b4e06377f1cf",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139"
-      }
-    },
-    "Markdown:DESIGN.md:The agents #48fe4c3f": {
-      "own": "48fe4c3ffc8602e1:e3b0c44298fc1c14",
-      "rounds": 1,
-      "read": {
-        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
-        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
-        "Python:converge_prose.py:_message": "9970c3b2a24361ce",
-        "Python:converge_prose.py:_proposed": "bda77650ed80c5df",
-        "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced"
       }
     },
     "Markdown:DESIGN.md:The agents #78aff04b": {
@@ -4704,6 +4699,20 @@
         "Python:write_agent_prompts.py:_SCHEMAS": "480e660d83d202e0",
         "Python:write_agent_prompts.py:_rendered": "e0c521da35a813af",
         "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a"
+      }
+    },
+    "Markdown:DESIGN.md:The agents #a1b06254": {
+      "own": "a1b0625411a7b005:e3b0c44298fc1c14",
+      "rounds": 1,
+      "read": {
+        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
+        "Python:agent_calls.py:_replied": "897588ccbd389a31",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
+        "Python:converge_prose.py:_condensed": "b2e62181c5e47079",
+        "Python:converge_prose.py:_message": "9970c3b2a24361ce",
+        "Python:converge_prose.py:_proposed": "bda77650ed80c5df",
+        "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced"
       }
     },
     "Markdown:DESIGN.md:The agents #c4dfa665": {
@@ -4755,11 +4764,12 @@
         "Python:collect_fragments.py:CRITIC_BATCH": "39f9c84120f62b28",
         "Python:converge_prose.py:_ask": "b929d4aed9f7a406",
         "Python:converge_prose.py:_asked": "3fbbc1651793c4f3",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:_message": "9970c3b2a24361ce",
         "Python:write_agent_prompts.py:_AGENTS": "f086d137154e8436",
         "Python:write_agent_prompts.py:_rendered": "e0c521da35a813af",
-        "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a"
+        "Python:write_agent_prompts.py:_said_by": "5035534e44924c9a",
+        "mentions:CRITIC_BATCH": "2e33f408b1b78a0e"
       }
     },
     "Markdown:DESIGN.md:The answer #4e05508f": {
@@ -4929,7 +4939,7 @@
         "Python:converge_prose.py:_stop": "07034d779edff2d3",
         "Python:converge_prose.py:_written_into_tree": "2aa226da69480efe",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
-        "callers:converge_prose._stop": "2ebe12bb84f5df5c"
+        "callers:converge_prose._stop": "bf75c82a06c11ca2"
       }
     },
     "Markdown:DESIGN.md:The checkers #fda43cba": {
@@ -4988,6 +4998,31 @@
         "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee"
       }
     },
+    "Markdown:DESIGN.md:The process #3ef57492": {
+      "own": "3ef574920eb7b93c:e3b0c44298fc1c14",
+      "rounds": 1,
+      "read": {
+        "Python:agent_calls.py:killed": "e98fdcf1bca38469",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:main": "b71375dbb64a8182",
+        "Python:settling_state.py:LEDGER": "046cf030b585ddd4",
+        "Python:settling_state.py:PENDING": "8c91601a27c1f08e",
+        "Python:settling_state.py:REVIEW": "fe62a9c16edd32ee",
+        "Python:settling_state.py:SUGGESTED": "3a8e2cc3e80934a4",
+        "Python:settling_state.py:WHY": "9506d9fae37b8fde",
+        "Python:settling_state.py:_COMPLETED_LOCK": "c25aa9f84500e564",
+        "Python:settling_state.py:_COMPLETED_TASKS": "877c424d7fdf4fb4",
+        "Python:settling_state.py:_PROSE_QUEUE": "528249ad1da85eda",
+        "Python:settling_state.py:_RUN_LOCK": "20a4c06cd96ff1a9",
+        "Python:settling_state.py:_UNSETTLED": "6f944798f561592d",
+        "Python:settling_state.py:_WRITES": "0a027fe126d57c19",
+        "Python:settling_state.py:completed": "64e7b4bf4989d42d",
+        "Python:settling_state.py:prose_queue": "a57112a95b904aca",
+        "Python:settling_state.py:run_locked": "97dcab8acf6a2a7f",
+        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee",
+        "callers:settling_state.completed": "fb84b31ea3a7594b"
+      }
+    },
     "Markdown:DESIGN.md:The process #6903b1da": {
       "own": "6903b1da254a523c:e3b0c44298fc1c14",
       "rounds": 0,
@@ -5020,28 +5055,6 @@
         "Python:converge_claims.py:_next_keys": "c303487334952528",
         "Python:converge_claims.py:_re_read": "d140187e16bd155a",
         "Python:converge_claims.py:_written_into_tree": "a1fe3f08cc2a029b"
-      }
-    },
-    "Markdown:DESIGN.md:The process #d6438c35": {
-      "own": "d6438c355acbb10f:e3b0c44298fc1c14",
-      "rounds": 1,
-      "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "Python:settling_state.py:LEDGER": "046cf030b585ddd4",
-        "Python:settling_state.py:PENDING": "8c91601a27c1f08e",
-        "Python:settling_state.py:REVIEW": "fe62a9c16edd32ee",
-        "Python:settling_state.py:SUGGESTED": "3a8e2cc3e80934a4",
-        "Python:settling_state.py:WHY": "9506d9fae37b8fde",
-        "Python:settling_state.py:_COMPLETED_LOCK": "c25aa9f84500e564",
-        "Python:settling_state.py:_COMPLETED_TASKS": "877c424d7fdf4fb4",
-        "Python:settling_state.py:_PROSE_QUEUE": "528249ad1da85eda",
-        "Python:settling_state.py:_RUN_LOCK": "20a4c06cd96ff1a9",
-        "Python:settling_state.py:_UNSETTLED": "6f944798f561592d",
-        "Python:settling_state.py:_WRITES": "0a027fe126d57c19",
-        "Python:settling_state.py:completed": "64e7b4bf4989d42d",
-        "Python:settling_state.py:completed_taken": "44dc5cc81173e7df",
-        "Python:settling_state.py:run_locked": "97dcab8acf6a2a7f",
-        "Python:update_ledger_and_queue.py:updated": "cdd57eb042d114ee"
       }
     },
     "Markdown:DESIGN.md:The process #dd4fae46": {
@@ -5094,12 +5107,13 @@
       "own": "1988b9494f031abe:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:settling_state.py:TaskResult": "5c25a3790324adf6",
         "Python:settling_state.py:_COMPLETED_TASKS": "877c424d7fdf4fb4",
         "Python:settling_state.py:_completed_locked": "a92b672ae8281414",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d",
-        "callers:completed": "77f4116bee44a6de"
+        "callers:completed": "fb84b31ea3a7594b",
+        "mentions:_COMPLETED_TASKS": "a8ba09b28916944c"
       }
     },
     "Markdown:DESIGN.md:The queues #2e029b19": {
@@ -5210,7 +5224,7 @@
         "Python:fetch_fragments.py:_fetched": "5cab617938d2b2fb",
         "Python:fetch_fragments.py:_mentioning": "cfcb271efd901004",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139",
-        "mentions:CLAIM_RECORD": "ab6f1ae6ef97291e"
+        "mentions:CLAIM_RECORD": "e674f0122b869350"
       }
     },
     "Markdown:DESIGN.md:The tools #6a3f878c": {
@@ -5268,12 +5282,12 @@
       "own": "19c344849e44db90:e3b0c44298fc1c14",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:_try_pass": "328ef72b9f976ab8",
         "Python:settling_state.py:_completed_locked": "a92b672ae8281414",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d",
         "Python:settling_state.py:completed_taken": "44dc5cc81173e7df",
-        "callers:completed": "77f4116bee44a6de",
+        "callers:completed": "fb84b31ea3a7594b",
         "callers:completed_taken": "5f6270acb54c0edf"
       }
     },
@@ -5797,12 +5811,14 @@
       }
     },
     "Python:agent_calls.py": {
-      "own": "889c402066475d81:b2ef05c1dcc32a03",
-      "rounds": 1,
+      "own": "0e150f2e41d8ffc3:9ebe275f2036d6a2",
+      "rounds": 2,
       "read": {
         "Python:agent_calls.py:Caller": "e2822d0862df5424",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced"
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_seed": "40a12efd28248c78",
+        "Python:write_agent_prompts.py:TOOLS": "a856b39b370c5ced",
+        "callers:spoken": "249a37c6e78d591f"
       }
     },
     "Python:agent_calls.py:Caller": {
@@ -5815,10 +5831,11 @@
         "Python:agent_calls.py:_journal": "76ecf2d8c2d114bc",
         "Python:agent_calls.py:_records_of": "a2e42d419c785646",
         "Python:agent_calls.py:killed": "e98fdcf1bca38469",
+        "Python:agent_calls.py:spoken": "3276da09d5ba2b5f",
         "Python:agent_calls.py:try_stopping": "efcb977ad27b18f0",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
-        "mentions:Caller": "23f2c8aca9344ce2"
+        "mentions:Caller": "cb4ca75222e77737"
       }
     },
     "Python:agent_calls.py:FAILED": {
@@ -5829,6 +5846,15 @@
         "Python:converge_prose.py:main": "b71375dbb64a8182",
         "callers:FAILED": "e3b0c44298fc1c14",
         "mentions:FAILED": "56c9f424ab50f1c4"
+      }
+    },
+    "Python:agent_calls.py:KILLED": {
+      "own": "d4355870b61b2843:e453ecd3a3bccbbc",
+      "rounds": 1,
+      "read": {
+        "Python:agent_calls.py:_replied": "897588ccbd389a31",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "mentions:KILLED": "2517f54af47df757"
       }
     },
     "Python:agent_calls.py:RESUMABLE": {
@@ -5886,9 +5912,9 @@
       "read": {
         "Python:agent_calls.py:does_the_reply_stop_the_run": "4e18bf75d1454c78",
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "callers:does_the_reply_stop_the_run": "41a5c4e0aaec4a97",
+        "callers:does_the_reply_stop_the_run": "8af6096ea28e9def",
         "mentions:_A_WALL": "96a569d063985a1f"
       }
     },
@@ -5922,7 +5948,7 @@
       "own": "2f392e2f4acf50ea:1c819d7eb2f096a7",
       "rounds": 1,
       "read": {
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b"
+        "Python:agent_calls.py:_replied": "897588ccbd389a31"
       }
     },
     "Python:agent_calls.py:_SETTING_SOURCES": {
@@ -5944,6 +5970,13 @@
         "mentions:_SPENT": "b5b936301d6fa32f"
       }
     },
+    "Python:agent_calls.py:_STOP_EXITS": {
+      "own": "2cf9841f5e9d3a3f:f6ca7d34db5e0479",
+      "rounds": 1,
+      "read": {
+        "Python:agent_calls.py:_STOP_SIGNALS": "15e4bddf60373e5b"
+      }
+    },
     "Python:agent_calls.py:_STOP_SIGNALS": {
       "own": "edb43122d0afa727:15e4bddf60373e5b",
       "rounds": 0,
@@ -5956,7 +5989,7 @@
       "read": {
         "Python:agent_calls.py:_KEPT": "e59913056b115bab",
         "Python:agent_calls.py:_kept": "cc07234b2426b702",
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b"
+        "Python:agent_calls.py:_replied": "897588ccbd389a31"
       }
     },
     "Python:agent_calls.py:_journal": {
@@ -5986,7 +6019,7 @@
       }
     },
     "Python:agent_calls.py:_replied": {
-      "own": "087b1e257fc15e15:f117c7d97c76f66b",
+      "own": "087b1e257fc15e15:897588ccbd389a31",
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:killed": "e98fdcf1bca38469",
@@ -6019,17 +6052,19 @@
       "read": {
         "Python:agent_calls.py:_A_WALL": "97189c569ff4cd6f",
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "callers:does_the_reply_stop_the_run": "41a5c4e0aaec4a97"
+        "callers:does_the_reply_stop_the_run": "8af6096ea28e9def"
       }
     },
     "Python:agent_calls.py:killed": {
       "own": "1aa1fa7c5c0b1177:e98fdcf1bca38469",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "callers:killed": "ac8f250a6ad03fb0"
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "callers:killed": "0abb05da371a30ef",
+        "mentions:Caller": "cb4ca75222e77737",
+        "mentions:KILLED": "2517f54af47df757"
       }
     },
     "Python:agent_calls.py:last_refusal": {
@@ -6042,16 +6077,16 @@
       }
     },
     "Python:agent_calls.py:spoken": {
-      "own": "ee8a3f67b69919ed:3276da09d5ba2b5f",
+      "own": "e450200f9de8027c:3276da09d5ba2b5f",
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:_called": "29d3ed86368baa0c",
         "Python:agent_calls.py:_journal": "76ecf2d8c2d114bc",
         "Python:agent_calls.py:_kept": "cc07234b2426b702",
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b",
+        "Python:agent_calls.py:_replied": "897588ccbd389a31",
         "Python:agent_calls.py:_spent": "302856541d262d86",
         "Python:converge_prose.py:_seed": "40a12efd28248c78",
-        "callers:spoken": "0282f69f24902374"
+        "callers:spoken": "249a37c6e78d591f"
       }
     },
     "Python:agent_calls.py:stops_on_signals": {
@@ -6077,7 +6112,7 @@
       "read": {
         "Python:converge_claims.py:_stop": "9167c2cb6666d90b",
         "Python:converge_prose.py:_stop": "07034d779edff2d3",
-        "callers:try_stopping": "937e132f970ff004"
+        "callers:try_stopping": "f30eac273bc409df"
       }
     },
     "Python:altitude.py": {
@@ -6339,16 +6374,10 @@
       "own": "35eb3023954949c6:bd3986fcb052387a",
       "rounds": 1,
       "read": {
-        "Make:Makefile:reformat": "dca2124a61c077d0",
-        "Make:Makefile:reformat-cmake": "efd0f64da136fe22",
-        "Make:Makefile:reformat-js": "8acdfa837fd4f66f",
-        "Make:Makefile:reformat-make": "379e23e50b268b22",
-        "Make:Makefile:reformat-py": "3ace1d4ccb026243",
-        "Make:Makefile:reformat-sh": "04c6d030c614ea3b",
-        "Make:Makefile:reformat-yaml": "9a4b17647063b79f",
+        "Make:Makefile": "a249933b5e20d125",
         "Python:apply_prose.py:_shaped": "a2b650a5452e4fa4",
         "Python:wrap_long_comments.py:_offenders": "13fd14d79ec0d2ed",
-        "callers:collect_fragments.comment_reflowed": "a56d1e05664c600d"
+        "mentions:comment_reflowed": "a56d1e05664c600d"
       }
     },
     "Python:apply_prose.py:_checkers": {
@@ -6680,15 +6709,13 @@
       "rounds": 1,
       "read": {
         "Python:chars.py:_DENOTES": "4633c2a79e3d8460",
-        "Python:chars.py:_takes_no_single_character": "1a404e4ee1c9c951",
         "Python:interpreter.py:_try_counted_run": "5ea16565473dff8b",
         "Python:interpreter.py:_try_longest_run": "fad2628a7ed5d91f",
-        "Python:interpreter.py:_try_optional": "58088208b8af67cb",
-        "Python:interpreter.py:_try_sequence": "c2888f9acfc807ef",
+        "Python:ir.py:OptTree": "dcf32f63ebc13da9",
         "Python:ir.py:Question": "3b36f7e97042a0ba",
         "Python:ir.py:Question.unused": "180cedb21c8e3fac",
         "Python:ir.py:REPETITIONS": "c5f974ddcd43411c",
-        "mentions:OptTree": "fd45b964d4960d71"
+        "Python:ir.py:SeqTree": "5986a12ce42fcf8c"
       }
     },
     "Python:chars.py:_TAKES_NONE": {
@@ -8124,7 +8151,7 @@
       "own": "fd8050ab51ab1fb7:749b7f73c915694a",
       "rounds": 1,
       "read": {
-        "Make:Makefile": "2f1ab9b776fbd8a3",
+        "Make:Makefile": "a249933b5e20d125",
         "Python:check_documents.py:_NAMES_FROM_ELSEWHERE": "7274a55f78ea5e53",
         "Python:check_documents.py:_NAMES_STILL_OWED": "aa5f58529e36af84",
         "Python:check_documents.py:_is_known": "f00c447733ad2955",
@@ -8439,7 +8466,7 @@
       "rounds": 1,
       "read": {
         "Python:check_dead_code.py:_KEPT_THOUGH_DEAD": "72d4e0179f1579ea",
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_try_alternation": "61dc7b5c5575ebb9",
         "Python:interpreter.py:_try_difference": "c5fed98af8ce3bff",
         "Python:interpreter.py:_try_repeat": "3a6b42089d63baf7",
@@ -8467,39 +8494,39 @@
       "own": "c844092dffd602bf:86833d2fd377cf76",
       "rounds": 1,
       "read": {
-        "Python:check_grammar_coverage.py:_exercised": "8f486a6c6c415b5e",
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_evaluated_call": "4e84f7f37bfe4a68",
         "Python:interpreter.py:_try_call": "fe2f509343067525",
         "Python:interpreter.py:_try_way": "d5ec52d94040dc84",
         "Python:interpreter.py:run": "391326f1aa2ceff9",
-        "mentions:Coverage": "d0fbe8dd5183002d"
+        "mentions:Coverage": "5f06ce2cf79e7a4f"
       }
     },
     "Python:check_emitter.py:_TRANSIENT": {
       "own": "2cda638e5373e13d:21165b367a76f1c0",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
-        "Python:interpreter.py:_try_call": "fe2f509343067525"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
+        "Python:interpreter.py:_try_alternation": "61dc7b5c5575ebb9",
+        "Python:interpreter.py:_try_call": "fe2f509343067525",
+        "callers:Emitter.rewind": "41e7db0601fc465c"
       }
     },
     "Python:check_emitter.py:_dirty": {
       "own": "d80041e0c55f3035:3ba377dad7569010",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:Emitter.try_consume": "6b00db6b9b9560ba",
         "Python:interpreter.py:_try_token": "3befd96e3ee79539"
       }
     },
     "Python:check_emitter.py:_fields_are_accounted": {
       "own": "1b034b795293209e:7751eff769067073",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
         "Python:check_emitter.py:_RESTORED": "86833d2fd377cf76",
-        "Python:check_emitter.py:_state": "d2997370754fe7e1",
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd"
+        "Python:check_emitter.py:_state": "d2997370754fe7e1"
       }
     },
     "Python:check_emitter.py:_held": {
@@ -9640,12 +9667,13 @@
       }
     },
     "Python:check_spaces.py": {
-      "own": "86c4f3a6188a9dc2:56e0700480e67ee6",
+      "own": "86c4f3a6188a9dc2:fb9a8febd8f307cd",
       "rounds": 1,
       "read": {
         "Python:gate.py:report": "0f65c8c7ca5f0d83",
-        "Python:spaces.py:SubSpace": "85679b12431753d7",
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17",
         "Python:spaces.py:_RANKS": "6af756a38f1af2ec",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
         "Python:spaces.py:_quantified": "c14deb87ba2383c7"
       }
     },
@@ -9687,36 +9715,36 @@
       }
     },
     "Python:check_spaces.py:_WIDER": {
-      "own": "aefbcf9aac1288b1:22d7ae30a7de047a",
-      "rounds": 1,
+      "own": "dc53003f5c065842:22d7ae30a7de047a",
+      "rounds": 3,
       "read": {
-        "Python:check_spaces.py:_check_guard_answers": "73b4d7cf33f3a17c",
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88",
+        "Python:check_spaces.py:_check_guard_answers": "e2de7b366fa9ac3c",
+        "Python:spaces.py:_RANKS": "6af756a38f1af2ec",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
+        "Python:spaces.py:_every_ordering": "2e8d894b753a359a",
         "Python:spaces.py:_quantified": "c14deb87ba2383c7",
-        "mentions:_WIDER": "27bb5cfb8281df24"
+        "mentions:_WIDER": "aa4f92dacb113767"
       }
     },
     "Python:check_spaces.py:_cases": {
       "own": "64dd548ccaabc3a2:a7603bf89aa13da7",
       "rounds": 1,
       "read": {
-        "Python:check_spaces.py": "56e0700480e67ee6",
-        "callers:_cases": "cfe6bf119f59d6e9"
+        "Python:check_spaces.py": "fb9a8febd8f307cd",
+        "callers:_cases": "ef4b7e153465363c"
       }
     },
     "Python:check_spaces.py:_check_axes": {
       "own": "4c01f7a06f2bcc53:90ec585991fe4f77",
       "rounds": 1,
-      "read": {
-        "Python:spaces.py:where": "1b3d28e9f4683702"
-      }
+      "read": {}
     },
     "Python:check_spaces.py:_check_canonical": {
       "own": "379c9e6755e3af81:6c3a44bd814e0140",
       "rounds": 1,
       "read": {
         "Python:chars.py:merged_spans": "2214d30e981bb4b0",
-        "Python:spaces.py:SubSpace": "85679b12431753d7"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17"
       }
     },
     "Python:check_spaces.py:_check_grammar": {
@@ -9727,16 +9755,16 @@
         "Grammar:yeast-spec-1.2.yaml:c-byte-order-mark": "6d55775390dc0c6c",
         "Python:check_spaces.py:_COUNTED": "bbc65acef692c65b",
         "Python:check_spaces.py:_TAKEN_NONE_OR_MORE_TIMES": "2b340701bb0076fb",
-        "Python:check_spaces.py:_check_guard_answers": "73b4d7cf33f3a17c",
+        "Python:check_spaces.py:_check_guard_answers": "e2de7b366fa9ac3c",
         "Python:check_spaces.py:_lengths_read": "c3b0ab7ab3c01cee"
       }
     },
     "Python:check_spaces.py:_check_guard_answers": {
-      "own": "82d6b315d2432e3c:73b4d7cf33f3a17c",
-      "rounds": 1,
+      "own": "eec528317803fac1:e2de7b366fa9ac3c",
+      "rounds": 2,
       "read": {
-        "Python:spaces.py:SubSpace": "85679b12431753d7",
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f"
       }
     },
     "Python:check_spaces.py:_check_laws": {
@@ -9745,7 +9773,8 @@
       "read": {
         "Python:check_spaces.py:_ALPHABET": "c04fb20fd811531a",
         "Python:check_spaces.py:_states_of": "6332731ae8532e6a",
-        "callers:_check_laws": "cfe6bf119f59d6e9"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17",
+        "callers:_check_laws": "ef4b7e153465363c"
       }
     },
     "Python:check_spaces.py:_check_operations": {
@@ -10388,27 +10417,25 @@
       }
     },
     "Python:collect_fragments.py:CLAIM_DRAFT": {
-      "own": "0d379647fb70fefe:641445c7a2315cce",
+      "own": "ab90a00a554e6323:641445c7a2315cce",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "Python:prose_answer.py:_drafts": "083b0a90aa7158ff",
-        "Python:prose_answer.py:_judged": "54a1ec44717b76d5",
-        "callers:_drafts": "dc8117fc34648592",
-        "mentions:CLAIM_DRAFT": "7185cf7a32218e8d"
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "mentions:CLAIM_DRAFT": "2ad6f188fd59eed5"
       }
     },
     "Python:collect_fragments.py:CLAIM_RECORD": {
-      "own": "30a3cc9f160d13f9:7af06fdecfeae977",
+      "own": "89979f5afb942ae7:7af06fdecfeae977",
       "rounds": 1,
       "read": {
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139",
         "Python:prose_answer.py:_reads": "2bf3bd2b3694b9b4",
         "Python:prose_answer.py:_unpointed": "b98ad42c82ba2620",
         "Python:prose_answer.py:_unread_names": "d3e42987a0405844",
         "callers:_reads": "4e00bce0e4d38791",
-        "mentions:CLAIM_RECORD": "ab6f1ae6ef97291e"
+        "mentions:CLAIM_RECORD": "e674f0122b869350"
       }
     },
     "Python:collect_fragments.py:COPIED_BELOW": {
@@ -10424,11 +10451,11 @@
       "own": "49a8344c9e66f805:39f9c84120f62b28",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:prose_answer.py": "c7d138c4ae748636",
         "Python:prose_answer.py:_batch": "5bad1cdd8020681f",
-        "callers:_batch": "8b9e24c8a6bb4a33",
-        "mentions:CRITIC_BATCH": "e5908f7e19265fb5"
+        "callers:Python:prose_answer.py:_batch": "8b9e24c8a6bb4a33",
+        "mentions:CRITIC_BATCH": "2e33f408b1b78a0e"
       }
     },
     "Python:collect_fragments.py:Fragment": {
@@ -10698,7 +10725,7 @@
       "own": "a961c3e7222f41da:631f0639c8a679bb",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_GATE_THE_WAYS": "57d0306d7df2798c",
+        "Python:normalize.py:_SPECIALIZE": "c564ca071fc6d6ff",
         "mentions:_A_PHASE": "82d2c9b0ddb330a5"
       }
     },
@@ -11954,19 +11981,19 @@
       }
     },
     "Python:collect_fragments.py:flattened": {
-      "own": "76f5da42649da42e:d3e34c116c893ea6",
+      "own": "a66af1743b524928:d3e34c116c893ea6",
       "rounds": 1,
       "read": {
-        "Make:Makefile:reformat": "dca2124a61c077d0",
-        "Make:Makefile:reformat-md": "c203aba8ac34041e",
-        "Make:Makefile:reformat-py": "3ace1d4ccb026243",
+        "Make:Makefile:reformat": "10cec1615aa903ee",
         "Python:check_hooks.py:_flattening_faults": "9680a0536e80f19c",
+        "Python:checkers.py:_DOCUMENT": "84fc223d2ee200f7",
+        "Python:checkers.py:_PROSE": "09adc483c92c5f8c",
         "Python:checkers.py:_prose_refusals": "fc4642cca24ca372",
         "Python:checkers.py:refusals_for_edit": "7a9947ab48677845",
         "Python:collect_fragments.py:_ALWAYS_OPENS": "896eacd26d6228f1",
         "Python:collect_fragments.py:_OPENS_A_BLOCK": "b16f8b6d827cef56",
         "Python:collect_fragments.py:prose_digest": "214bb6ca59426777",
-        "callers:flattened": "20388a82ccc02902"
+        "callers:flattened": "f1bdd1f44836ac33"
       }
     },
     "Python:collect_fragments.py:fragments": {
@@ -12682,19 +12709,16 @@
       }
     },
     "Python:converge_claims.py:claims_message": {
-      "own": "62ea2c56573316dd:0c88b4e06377f1cf",
+      "own": "961ac09ffb1a4c6a:0c88b4e06377f1cf",
       "rounds": 1,
       "read": {
+        "Markdown:prose-claims.md:#4c81aaf6": "e3b0c44298fc1c14",
         "Python:collect_fragments.py:Fragment": "004e248c7500c089",
-        "Python:collect_fragments.py:code_only": "b9650328d5f467aa",
+        "Python:collect_fragments.py:is_a_file": "69a4120a0eed6222",
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "Python:converge_claims.py:main": "99c71f7e62fceb76",
         "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
-        "Python:converge_prose.py:main": "b71375dbb64a8182",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139",
-        "callers:claims_message": "7f291e9156c87d25",
-        "mentions:CLAIM_RECORD": "ab6f1ae6ef97291e",
-        "mentions:code_only": "834503300a1d8369"
+        "callers:claims_message": "7f291e9156c87d25"
       }
     },
     "Python:converge_claims.py:fetched_by": {
@@ -12739,12 +12763,10 @@
       }
     },
     "Python:converge_prose.py": {
-      "own": "57fc758f3bb14e94:56adefade245cd12",
+      "own": "8e1cc07f6c483e30:f32a8e7f2ec69427",
       "rounds": 1,
       "read": {
-        "Markdown:DESIGN.md:The process #d6438c35": "e3b0c44298fc1c14",
         "Python:agent_calls.py:_called": "29d3ed86368baa0c",
-        "Python:agent_calls.py:spoken": "3276da09d5ba2b5f",
         "Python:converge_prose.py:_A_WAIT": "99faf9109ef687b4",
         "Python:settling_state.py:LEDGER": "046cf030b585ddd4",
         "Python:settling_state.py:PENDING": "8c91601a27c1f08e",
@@ -12920,23 +12942,26 @@
       }
     },
     "Python:converge_prose.py:_Settling": {
-      "own": "f92b447a8f66a924:9d5e39cb0549d103",
-      "rounds": 1,
+      "own": "12546aa34ae59be5:9d5e39cb0549d103",
+      "rounds": 2,
       "read": {
         "Python:agent_calls.py:spoken": "3276da09d5ba2b5f",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
         "Python:converge_prose.py:_claims_files": "665d177b812fea5f",
         "Python:converge_prose.py:_converge": "4ed6e82411167019",
+        "Python:converge_prose.py:_counted": "f81e94e06d04ac77",
         "Python:converge_prose.py:_keyed_batch": "2bd1407e64dfc4b6",
+        "Python:converge_prose.py:_logged": "f8320b46891e0f20",
+        "Python:converge_prose.py:_progress": "e96c28d29613ecc9",
         "Python:converge_prose.py:_queued": "baa7037da52ab87f",
-        "Python:converge_prose.py:_read": "d27a832c0ea36120",
         "Python:converge_prose.py:_state_of": "021d55f4ab8cb083",
+        "Python:converge_prose.py:_stop": "07034d779edff2d3",
+        "Python:converge_prose.py:_try_compare_task": "10b5d236a7b51495",
         "Python:converge_prose.py:_try_critic_task": "40b016863dcf0238",
         "Python:converge_prose.py:_try_launching": "e985c392d0d0f4db",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
-        "mentions:_Settling": "2a09d7b7e98c8340",
-        "mentions:_progress": "0579afdbb460f4e3"
+        "mentions:_Settling": "4dd5ed3d2f89a5b7"
       }
     },
     "Python:converge_prose.py:_Settling.is_resumable": {
@@ -12967,9 +12992,7 @@
       "own": "c5eb765de257a295:5eb4630ba2f527a6",
       "rounds": 1,
       "read": {
-        "Python:agent_calls.py:_called": "29d3ed86368baa0c",
         "Python:converge_prose.py:main": "b71375dbb64a8182",
-        "mentions:Caller": "23f2c8aca9344ce2",
         "mentions:_TURNS": "defb048801a0c2c1"
       }
     },
@@ -13022,11 +13045,10 @@
       "read": {}
     },
     "Python:converge_prose.py:_calling": {
-      "own": "df509126da76cdff:bafc1350cfe63c8e",
+      "own": "81cbaecba85b81a8:9441b26fc91e16f3",
       "rounds": 1,
       "read": {
         "Python:converge_prose.py:_Settling": "9d5e39cb0549d103",
-        "Python:converge_prose.py:_try_claims_task": "bda830248eec5e4e",
         "Python:converge_prose.py:_try_planning": "520cf64478d7bce7",
         "Python:settling_state.py:TaskResult": "5c25a3790324adf6",
         "Python:settling_state.py:completed": "64e7b4bf4989d42d"
@@ -13057,8 +13079,9 @@
       "read": {
         "Python:collect_fragments.py:CLAIM_DRAFT": "641445c7a2315cce",
         "Python:collect_fragments.py:CLAIM_RECORD": "7af06fdecfeae977",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "callers:_claims_files": "1d858e02e014e4da"
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "Python:converge_prose.py:_claims_asked": "a1c9a4ddd30a8ff8",
+        "callers:_claims_files": "e634a703d3114e86"
       }
     },
     "Python:converge_prose.py:_claims_settled": {
@@ -13099,10 +13122,7 @@
       "own": "cf0452aef5fc8cd6:ffaa8877ae3a8c6e",
       "rounds": 1,
       "read": {
-        "Python:agent_calls.py:try_stopping": "efcb977ad27b18f0",
-        "Python:converge_prose.py:_stop": "07034d779edff2d3",
-        "Python:converge_prose.py:main": "b71375dbb64a8182",
-        "mentions:Caller": "23f2c8aca9344ce2"
+        "Python:converge_prose.py:_stop": "07034d779edff2d3"
       }
     },
     "Python:converge_prose.py:_does_a_pass_take": {
@@ -13130,9 +13150,8 @@
       "own": "3be808a98c96ccd4:e3dd2cdc6db4cf21",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:_try_launching": "e985c392d0d0f4db",
-        "callers:_finished": "e3b0c44298fc1c14",
         "mentions:_finished": "3c51c34dbf4a2cc5"
       }
     },
@@ -13271,12 +13290,12 @@
       "rounds": 1,
       "read": {
         "Python:converge_prose.py:_approved": "928586d1e4b0c9e4",
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
         "Python:converge_prose.py:_is_refused": "a87d3fc142814b6e",
         "Python:converge_prose.py:_read": "d27a832c0ea36120",
         "Python:settling_state.py:TaskResult": "5c25a3790324adf6",
-        "callers:_read_critic": "958cacc325af9b79",
-        "mentions:TaskResult": "43449e535b96ef39"
+        "callers:TaskResult": "5abb7abf08d1add2",
+        "callers:_read_critic": "958cacc325af9b79"
       }
     },
     "Python:converge_prose.py:_resolved": {
@@ -13309,11 +13328,11 @@
       }
     },
     "Python:converge_prose.py:_seed": {
-      "own": "d9b29c31a4e8bf11:40a12efd28248c78",
+      "own": "068609d2b792d390:40a12efd28248c78",
       "rounds": 1,
       "read": {
         "Python:agent_calls.py:_called": "29d3ed86368baa0c",
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b",
+        "Python:agent_calls.py:_replied": "897588ccbd389a31",
         "Python:converge_prose.py:_converge": "4ed6e82411167019",
         "callers:_seed": "0579afdbb460f4e3"
       }
@@ -13562,7 +13581,7 @@
       "rounds": 1,
       "read": {
         "Python:edit_landed.py:_first_difference": "702baee711623be7",
-        "mentions:_THE_END": "5126b0ceb268d501"
+        "mentions:_THE_END": "980fe2ffb406e200"
       }
     },
     "Python:edit_landed.py:_first_difference": {
@@ -13593,7 +13612,7 @@
         "Python:collect_fragments.py:CLAIM_RECORD": "7af06fdecfeae977",
         "Python:converge_claims.py:_converge": "1f457cdfbefdcaf0",
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
-        "mentions:CLAIM_RECORD": "ab6f1ae6ef97291e"
+        "mentions:CLAIM_RECORD": "e674f0122b869350"
       }
     },
     "Python:fetch_fragments.py:#455b54fa": {
@@ -13842,7 +13861,7 @@
       "rounds": 1,
       "read": {
         "Python:gate.py:TOOL_DIRECTIVE": "ba751b84cc6c39d6",
-        "mentions:TOOLS": "f6a2023e8741d93e"
+        "mentions:TOOLS": "895b98d9c7673566"
       }
     },
     "Python:gate.py:TOOL_DIRECTIVE": {
@@ -14529,7 +14548,7 @@
       "read": {}
     },
     "Python:interpreter.py": {
-      "own": "c8edd7a4a4e71b0f:20e3f713b9db2e47",
+      "own": "0cd5f6b558cebf03:a2f28d11e0cebae7",
       "rounds": 1,
       "read": {
         "Grammar:yeast-spec-1.2.yaml:l-unparsed": "2f142c9b53833fa1",
@@ -14572,9 +14591,11 @@
       "own": "e4f274dddbe25a66:ba768b331fd86cec",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py": "20e3f713b9db2e47",
+        "Python:interpreter.py": "a2f28d11e0cebae7",
+        "Python:interpreter.py:_try_cut": "df6532fa87a23255",
         "Python:interpreter.py:_try_recover": "9f7b7967860b48b1",
-        "mentions:MESSAGES": "d54f79b65fae155c"
+        "Python:interpreter.py:_try_recovering": "13b2a06d20beae08",
+        "mentions:MESSAGES": "041895b383bede50"
       }
     },
     "Python:interpreter.py:ASKED": {
@@ -14593,16 +14614,17 @@
       "own": "2ba5f6d76e6b1906:81c85ad1288e8df7",
       "rounds": 1,
       "read": {
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_evaluated_call": "4e84f7f37bfe4a68",
         "Python:interpreter.py:_try_call": "fe2f509343067525",
         "Python:interpreter.py:_try_way": "d5ec52d94040dc84",
         "Python:interpreter.py:run": "391326f1aa2ceff9",
-        "mentions:Coverage": "d0fbe8dd5183002d"
+        "mentions:Coverage": "5f06ce2cf79e7a4f"
       }
     },
     "Python:interpreter.py:Emitter": {
-      "own": "eb793dccb1e41983:052e754b33f5f3fd",
-      "rounds": 2,
+      "own": "eb793dccb1e41983:c5d2fb0f9f576f74",
+      "rounds": 1,
       "read": {
         "Python:check_normalize.py:_check": "2c3f9dcf944c8faf",
         "Python:interpreter.py:ASKED": "15c8d213f795a034",
@@ -14611,23 +14633,25 @@
         "Python:interpreter.py:_evaluated_global": "1256fb0827a1abc9",
         "Python:interpreter.py:_evaluated_length": "ea56f868b6932748",
         "Python:interpreter.py:_evaluated_parameter": "b0b308dd85ce8779",
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
         "Python:interpreter.py:_try_call": "fe2f509343067525",
         "Python:interpreter.py:_try_clear": "be088b2448bb4584",
         "Python:interpreter.py:_try_close_settled": "fab77b24bca6523e",
         "Python:interpreter.py:_try_close_window": "acfdc838ac885e0d",
+        "Python:interpreter.py:_try_cut": "df6532fa87a23255",
         "Python:interpreter.py:_try_did_fill_span": "ced3daed59d4fc7b",
-        "Python:interpreter.py:_try_forbidding": "7c2a0e6e4d793e0f",
         "Python:interpreter.py:_try_limited_span": "81221f0c6c2349e0",
         "Python:interpreter.py:_try_match": "ffe2e0adb5b59d97",
         "Python:interpreter.py:_try_open_settled": "332c097ea90b16ec",
+        "Python:interpreter.py:_try_open_window": "2764e015ea1db7a4",
         "Python:interpreter.py:_try_run_measured": "e5bcadb8d48294dc",
         "Python:interpreter.py:_try_token": "3befd96e3ee79539",
         "Python:interpreter.py:_try_write": "093ec39baaca4bd7",
         "Python:interpreter.py:_what_a_grammar_holds": "75438b4364953d44",
         "Python:interpreter.py:run": "391326f1aa2ceff9",
-        "Python:ir.py:GLOBAL_PARAMS": "6567d93992543750"
+        "Python:ir.py:GLOBAL_PARAMS": "6567d93992543750",
+        "mentions:Emitter": "939b29e8bdd7212c"
       }
     },
     "Python:interpreter.py:Emitter._is_before_line_feed": {
@@ -14692,9 +14716,9 @@
       "own": "ae2f66c3e5b0f7bd:183ec8cd5fbc67a4",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_try_open_settled": "332c097ea90b16ec",
-        "callers:give_back": "76c7b8c6e66a09ff"
+        "callers:Emitter.give_back": "76c7b8c6e66a09ff"
       }
     },
     "Python:interpreter.py:Emitter.inject_before": {
@@ -14704,11 +14728,16 @@
         "Python:interpreter.py:Emitter.cut": "29c88054842de08b"
       }
     },
+    "Python:interpreter.py:Emitter.is_at_line_start": {
+      "own": "8e1fc816ba8be544:e63881bd593f669f",
+      "rounds": 1,
+      "read": {}
+    },
     "Python:interpreter.py:Emitter.is_unwinding": {
       "own": "94daeb0350f175eb:0d8018f0d5010366",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74"
       }
     },
     "Python:interpreter.py:Emitter.mark_provisional": {
@@ -14784,7 +14813,6 @@
       "own": "13eb4aff1b74453b:29e3e7f71de6dabb",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
         "Python:interpreter.py:_checked_against_what_was_predicted": "4d8c3123285be5f8",
         "Python:interpreter.py:_try_way": "d5ec52d94040dc84"
       }
@@ -14803,7 +14831,8 @@
       "rounds": 1,
       "read": {
         "Python:interpreter.py:_try_char": "e810e324b6f8e251",
-        "mentions:_Continuation": "31a3ad3560464d45"
+        "Python:interpreter.py:_try_optional": "58088208b8af67cb",
+        "mentions:_Continuation": "2f4203d3bb7d2ccf"
       }
     },
     "Python:interpreter.py:_DEPTH_LIMIT": {
@@ -14869,10 +14898,15 @@
       "read": {}
     },
     "Python:interpreter.py:_MATCHED": {
-      "own": "e019a248016e135d:d742152accff3d5a",
-      "rounds": 0,
-      "read": {},
-      "is_attested": true
+      "own": "4671043009dffe0b:0678527d28f17002",
+      "rounds": 1,
+      "read": {
+        "Python:interpreter.py:_try_alternation": "61dc7b5c5575ebb9",
+        "Python:interpreter.py:_try_choice": "c0ffa8d51bf9071d",
+        "Python:interpreter.py:_try_sequence": "c2888f9acfc807ef",
+        "Python:ir.py:Question": "3b36f7e97042a0ba",
+        "Python:ir.py:TrimStarTree": "da9e8efaffa531b3"
+      }
     },
     "Python:interpreter.py:_NS_CHAR": {
       "own": "d29086246dd62168:372b280f14a38b69",
@@ -14896,10 +14930,10 @@
       "own": "6eb84bd3abb23a0d:c574bdc84f5f0acb",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:Emitter.try_consume": "6b00db6b9b9560ba",
         "Python:wire.py:Mark": "edbfa80eecad2676",
-        "mentions:_OpenToken": "703968d34e8d6408"
+        "mentions:_OpenToken": "918e3ceea2c2ed55"
       }
     },
     "Python:interpreter.py:_RECOVER": {
@@ -14922,18 +14956,18 @@
       "own": "1d2d550ca7397299:899c1595edca6a50",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
         "Python:interpreter.py:run": "391326f1aa2ceff9",
-        "mentions:_Scope": "7a57c5b520ca7923"
+        "mentions:_Scope": "77020e1329e7aa3f"
       }
     },
     "Python:interpreter.py:_TrailEntry": {
       "own": "1c8a3cfaf6d2c6af:8dcc657fe3f65bb2",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
-        "mentions:_TrailEntry": "145c843f24429d1b"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
+        "mentions:_TrailEntry": "e13d031d55031ebd"
       }
     },
     "Python:interpreter.py:_Value": {
@@ -14963,9 +14997,11 @@
       }
     },
     "Python:interpreter.py:_answers_now": {
-      "own": "7944980898434704:61751fd1dbcab66a",
+      "own": "7944980898434704:a4e5eb19316d93b4",
       "rounds": 1,
       "read": {
+        "Grammar:yeast-spec-1.2.yaml:ns-char": "d686248b72710d53",
+        "Python:interpreter.py:_DOES_TAKE_THE_ANSWER_AWAY": "41964ace8172f45a",
         "Python:interpreter.py:_guard_answers_now": "803621b01b0a73cb",
         "Python:interpreter.py:_indent_or_none": "f097c99808405ee6",
         "Python:interpreter.py:_ns_char_spans": "4961ff0dc032633f",
@@ -14973,9 +15009,11 @@
         "Python:interpreter.py:_try_match": "ffe2e0adb5b59d97",
         "Python:interpreter.py:_try_write": "093ec39baaca4bd7",
         "Python:spaces.py:GuardAnswers": "1d71225bd2ea148c",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
         "Python:spaces.py:_every_ordering": "2e8d894b753a359a",
+        "Python:spaces.py:_quantified": "c14deb87ba2383c7",
         "callers:_answers_now": "80c0ade0b1141442",
-        "mentions:Emitter": "c24d175e5b55a3db"
+        "mentions:Emitter": "939b29e8bdd7212c"
       }
     },
     "Python:interpreter.py:_as_number": {
@@ -15059,10 +15097,8 @@
       "own": "8b607d6a2f1a87c5:ea56f868b6932748",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
-        "Python:interpreter.py:_try_token": "3befd96e3ee79539",
-        "Python:ir.py:IS_THE_CONSUMED_LENGTH": "cadf24fc78e62653",
-        "callers:Emitter.cut": "787d77fd85b80079"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
+        "Python:ir.py:IS_THE_CONSUMED_LENGTH": "cadf24fc78e62653"
       }
     },
     "Python:interpreter.py:_evaluated_match": {
@@ -15082,7 +15118,7 @@
         "Python:interpreter.py:_indent_in_force": "a70e975bdb9615dd",
         "Python:interpreter.py:_try_clear": "be088b2448bb4584",
         "Python:ir.py:ClearVarAction": "fe7d80408e4b781a",
-        "mentions:ClearVarAction": "595402af68655f8e"
+        "mentions:ClearVarAction": "5a920c0467d7b2bc"
       }
     },
     "Python:interpreter.py:_evaluated_switch": {
@@ -15091,21 +15127,18 @@
       "read": {}
     },
     "Python:interpreter.py:_fail": {
-      "own": "65f40b637c6cfd02:95428857e0dcf8c5",
-      "rounds": 1,
+      "own": "d32922ff722a090c:95428857e0dcf8c5",
+      "rounds": 2,
       "read": {
         "Grammar:yeast-spec-1.2.yaml:l-recover": "2b812888850c6ff6",
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
         "Python:interpreter.py:Emitter.error": "6addcc5c5eca0e52",
         "Python:interpreter.py:Emitter.give_back": "183ec8cd5fbc67a4",
         "Python:interpreter.py:Emitter.marker": "6507c6005f22e241",
         "Python:interpreter.py:_fail": "95428857e0dcf8c5",
         "Python:interpreter.py:_try_marker": "8d140a376946d4f4",
         "Python:interpreter.py:_try_wrapped": "9ef482b78300e525",
-        "Python:interpreter.py:run": "391326f1aa2ceff9",
         "Python:wire.py:marker_fault": "d24d46a4ac4fcc12",
-        "callers:Emitter.marker": "d17c0ed4241c10eb",
-        "callers:_fail": "2f210b2796bc72c5"
+        "callers:Emitter.marker": "d17c0ed4241c10eb"
       }
     },
     "Python:interpreter.py:_guard_answers_now": {
@@ -15144,13 +15177,17 @@
       }
     },
     "Python:interpreter.py:_is_forbidden_here": {
-      "own": "f688e927e5482fad:44cd9bd032a08497",
+      "own": "f688e927e5482fad:910fe02d45b0628d",
       "rounds": 1,
       "read": {
         "Grammar:yeast-spec-1.2.yaml:c-directives-end": "492ca1ffe5018b7c",
         "Grammar:yeast-spec-1.2.yaml:c-document-end": "00ca790e2403a9f7",
         "Grammar:yeast-spec-1.2.yaml:c-forbidden": "37f73ee2ef8fb236",
-        "Grammar:yeast-spec-1.2.yaml:l-bare-document": "8c6bf6d9a91eecdc"
+        "Grammar:yeast-spec-1.2.yaml:l-bare-document": "8c6bf6d9a91eecdc",
+        "Python:interpreter.py:_try_char": "e810e324b6f8e251",
+        "Python:interpreter.py:_try_exclusion": "237239c9e38d8f77",
+        "callers:_is_forbidden_here": "393286aa330f95dc",
+        "mentions:_try_probe": "046365097d3db614"
       }
     },
     "Python:interpreter.py:_is_only_the_mark": {
@@ -15226,16 +15263,15 @@
       "read": {
         "Grammar:yeast-spec-1.2.yaml:c-b-block-header": "e9c2c600ffb3f579",
         "Grammar:yeast-spec-1.2.yaml:c-chomping-indicator": "9f06396ee91e3396",
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
-        "Python:interpreter.py:_try_recover": "9f7b7967860b48b1",
-        "mentions:_Continuation": "31a3ad3560464d45"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
+        "Python:interpreter.py:_try_recover": "9f7b7967860b48b1"
       }
     },
     "Python:interpreter.py:_try_char": {
       "own": "f4848f84923c387f:e810e324b6f8e251",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497"
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d"
       }
     },
     "Python:interpreter.py:_try_choice": {
@@ -15251,7 +15287,7 @@
       "own": "b0b6a91d61a869c4:be088b2448bb4584",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_evaluated_parameter": "b0b308dd85ce8779"
       }
     },
@@ -15272,8 +15308,11 @@
       "own": "5f682f57227eda27:fab77b24bca6523e",
       "rounds": 1,
       "read": {
+        "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
+        "Python:interpreter.py:_try_choice": "c0ffa8d51bf9071d",
         "Python:interpreter.py:_try_open_settled": "332c097ea90b16ec",
-        "mentions:_try_close_settled": "2c4e21ea21adac2f"
+        "mentions:Emitter": "939b29e8bdd7212c",
+        "mentions:_try_close_settled": "8a0779f6819f16a7"
       }
     },
     "Python:interpreter.py:_try_close_turn": {
@@ -15337,7 +15376,7 @@
       "own": "e649f293b883a92f:ced3daed59d4fc7b",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74"
       }
     },
     "Python:interpreter.py:_try_difference": {
@@ -15399,10 +15438,10 @@
       "own": "edb312a611c139dd:81221f0c6c2349e0",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_counted_run": "5ea16565473dff8b",
         "Python:interpreter.py:_try_did_fill_span": "ced3daed59d4fc7b",
-        "mentions:DidMatchFullSpanGuard": "58b11a04828d0b3f"
+        "mentions:DidMatchFullSpanGuard": "cab714a5390dfa05"
       }
     },
     "Python:interpreter.py:_try_longest_run": {
@@ -15417,9 +15456,9 @@
       "own": "f87b682cc3a80bdd:070de21de73c628c",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
-        "mentions:_try_match": "387436d30cd1daeb"
+        "mentions:_try_match": "6af667e7c6b597df"
       }
     },
     "Python:interpreter.py:_try_mark_provisional": {
@@ -15450,19 +15489,17 @@
     "Python:interpreter.py:_try_no_char": {
       "own": "e4076983a81a90f2:a6c416dd811facba",
       "rounds": 1,
-      "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "mentions:_try_no_char": "2c4e21ea21adac2f"
-      }
+      "read": {}
     },
     "Python:interpreter.py:_try_open_committed": {
       "own": "3cbc4a00abd4b3af:ded778cb9fd84567",
       "rounds": 1,
       "read": {
+        "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
         "Python:interpreter.py:_try_close_committed": "95d022a500db5884",
         "Python:ir.py:PopMessageAction": "d20e316057353bca",
         "Python:normalize.py:_lowered_commit": "6dee751cc2e4a23d",
-        "mentions:PopMessageAction": "0a97f4edacb673ef"
+        "mentions:PopMessageAction": "402251d64ec3e121"
       }
     },
     "Python:interpreter.py:_try_open_provisional": {
@@ -15485,18 +15522,17 @@
       "own": "4107886d99a4f86e:332c097ea90b16ec",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
         "Python:interpreter.py:_try_choice": "c0ffa8d51bf9071d",
         "Python:interpreter.py:_try_close_settled": "fab77b24bca6523e",
-        "mentions:_try_open_settled": "2c4e21ea21adac2f"
+        "mentions:_try_open_settled": "8a0779f6819f16a7"
       }
     },
     "Python:interpreter.py:_try_open_turn": {
-      "own": "94c416339d399694:c8f61134edf1605f",
+      "own": "8825c152f651f220:c8f61134edf1605f",
       "rounds": 1,
       "read": {
         "Python:interpreter.py:_try_did_consume_since_open": "8f7dfdf520fff958",
-        "mentions:StartMustConsumeAction": "9c22e8951d68589d"
+        "mentions:StartMustConsumeAction": "1568f1bafa2bb218"
       }
     },
     "Python:interpreter.py:_try_open_window": {
@@ -15599,7 +15635,7 @@
       "own": "73f2b4adb87fcd59:e5bcadb8d48294dc",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74"
       }
     },
     "Python:interpreter.py:_try_sequence": {
@@ -15672,12 +15708,9 @@
       }
     },
     "Python:interpreter.py:_try_wrapped": {
-      "own": "902d3b1c8bec4759:9ef482b78300e525",
+      "own": "c48a8e76aa6ab7f0:9ef482b78300e525",
       "rounds": 1,
-      "read": {
-        "Python:interpreter.py:Emitter.give_back": "183ec8cd5fbc67a4",
-        "mentions:_try_wrapped": "2c4e21ea21adac2f"
-      }
+      "read": {}
     },
     "Python:interpreter.py:_try_write": {
       "own": "03be4c20906edc7d:093ec39baaca4bd7",
@@ -15750,16 +15783,11 @@
       "own": "53fb368bac9d2b9b:ba768b331fd86cec",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_fail": "95428857e0dcf8c5",
         "Python:interpreter.py:_try_token": "3befd96e3ee79539",
-        "Python:ir.py:TokenWrapper": "2a004720ba3b5d10",
-        "Python:validate_grammar.py:_CONSUMED": "b17142deb4d04bec",
         "Python:validate_grammar.py:_check_annotated": "2e70b7de9e5ee7da",
-        "Python:validate_grammar.py:_taken_by_a_call": "bd691b312a362ed9",
-        "Python:validate_grammar.py:_taken_by_what_it_holds": "5ef7f7cbc9e42bb1",
-        "Python:validate_grammar.py:_taken_under_an_annotation": "fd658dd3befd04bb",
-        "mentions:TokenWrapper": "24e781cad90b9d32"
+        "mentions:TokenWrapper": "f0e18d383d954764"
       }
     },
     "Python:ir.py:#c310a64f": {
@@ -15804,9 +15832,13 @@
     },
     "Python:ir.py:ASKED_NOT_TAKEN_NODES": {
       "own": "01bdd0285a4a9fd0:2b9f26353474281e",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
+        "Python:interpreter.py:_try_char": "e810e324b6f8e251",
+        "Python:interpreter.py:_try_invalid": "ebe0a7049024ade3",
+        "Python:interpreter.py:_try_range": "9586b17b6a5cce74",
+        "Python:interpreter.py:_try_set": "614409e8e8c1b6dd",
         "Python:ir.py:CONSUMING": "473f134788332a69",
         "Python:ir.py:EndOfStreamGuard": "f334a87cf1205af2",
         "Python:ir.py:ExcludeAtAction": "c81e7530c812e92d",
@@ -15814,6 +15846,7 @@
         "Python:ir.py:LookGuard": "c40e6780a0e1e066",
         "Python:ir.py:NegLookGuard": "2df946eb5c4e0cbf",
         "Python:validate_grammar.py:_CONSUMED": "b17142deb4d04bec",
+        "callers:_is_forbidden_here": "393286aa330f95dc",
         "mentions:ASKED_NOT_TAKEN_NODES": "2144996e55578d2f"
       }
     },
@@ -15832,7 +15865,7 @@
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:interpreter.py:_try_alternation": "61dc7b5c5575ebb9",
-        "mentions:AltTree": "732dbc18a0c04b84"
+        "mentions:AltTree": "f82d039f22b98221"
       }
     },
     "Python:ir.py:AlternativeState": {
@@ -15841,9 +15874,8 @@
       "read": {
         "Python:interpreter.py:_try_recovering": "13b2a06d20beae08",
         "Python:interpreter.py:_try_way": "d5ec52d94040dc84",
-        "Python:ir.py:GatePart": "f820469c1b45a584",
-        "mentions:AlternativeState": "208e859236d73cab",
-        "mentions:RecoverWrapper": "6ec121a24167cb85"
+        "mentions:AlternativeState": "4a5b41b5dc7691b8",
+        "mentions:RecoverWrapper": "8aafed9c14552144"
       }
     },
     "Python:ir.py:AlternativeState.__post_init__": {
@@ -15892,7 +15924,7 @@
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:interpreter.py:_try_binding": "10ff2dcc41c021d5",
-        "mentions:BindTree": "66f7fdf0a0c785c5"
+        "mentions:BindTree": "f14aad9b69acc177"
       }
     },
     "Python:ir.py:BranchPart": {
@@ -15957,7 +15989,7 @@
       "read": {
         "Python:interpreter.py:_try_switch": "feb2ecf565629205",
         "Python:ir.py:BranchPart": "1325e1cf81ad911c",
-        "mentions:CaseTree": "a30f0bd3b97fb1ab"
+        "mentions:CaseTree": "151c933d23189bcd"
       }
     },
     "Python:ir.py:CharSet": {
@@ -15967,9 +15999,10 @@
         "C:decoder.c": "4ca6bac984baf927",
         "Python:chars.py:Model": "33f706889d147a3b",
         "Python:chars.py:_denoted_set": "183f1023c258f6fa",
-        "Python:interpreter.py:_try_set": "614409e8e8c1b6dd",
+        "Python:normalize.py:_peeks_merged": "02b3537442989efd",
         "Python:normalize.py:_spans_node": "47352bb8954e4379",
-        "mentions:CharSet": "285d394340b8282d"
+        "mentions:CharSet": "45502ed2486ebdeb",
+        "mentions:intersected_spans": "2190e37eb3a1adf3"
       }
     },
     "Python:ir.py:ChoiceState": {
@@ -15978,52 +16011,47 @@
       "read": {
         "Python:interpreter.py:_try_choice": "c0ffa8d51bf9071d",
         "Python:normalize.py:_AS_A_MACHINE_BODY": "0dbe5b05b71a67ff",
-        "mentions:ChoiceState": "838a243269bd6590"
+        "mentions:ChoiceState": "02b80163023731c6"
       }
     },
     "Python:ir.py:ClearVarAction": {
       "own": "c32b9bc7adcd325e:fe7d80408e4b781a",
-      "rounds": 3,
+      "rounds": 1,
       "read": {
         "Python:interpreter.py:_evaluated_parameter": "b0b308dd85ce8779",
         "Python:interpreter.py:_try_clear": "be088b2448bb4584",
         "Python:normalize.py:_clear_reads": "5b09e04eff620682",
-        "Python:normalize.py:_is_bounded": "1bd0b862dfc66d76",
-        "mentions:ClearVarAction": "595402af68655f8e"
+        "mentions:ClearVarAction": "5a920c0467d7b2bc"
       }
     },
     "Python:ir.py:CloseWindowAction": {
       "own": "ade2de6f899e9d4b:beedb2693cb85b16",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
         "Python:interpreter.py:_try_close_window": "acfdc838ac885e0d",
-        "Python:ir.py:MaxWrapper": "c825f8fa1d73170d",
         "Python:ir.py:OpenWindowAction": "e6111685afb6a310",
         "Python:normalize.py:_lowered_window": "ae6f9295a6705fe8",
-        "mentions:CloseWindowAction": "e438f6a915d496c1"
+        "mentions:CloseWindowAction": "b7d95be827c405f2"
       }
     },
     "Python:ir.py:ColumnValue": {
       "own": "ae9f27cc17ee4c04:ec009866e397d33c",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_EVALUATE": "039bea578aebfa6c",
-        "Python:ir2annotated.py:_EXPR_YAML": "decaf80618085e90",
-        "Python:wire.py:Mark": "edbfa80eecad2676",
-        "mentions:ColumnValue": "c3945d5790ae0c36"
+        "Python:wire.py:Mark": "edbfa80eecad2676"
       }
     },
     "Python:ir.py:CommitProvisionalAction": {
       "own": "0450d6383514cb62:88a2df235b1843e0",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
         "C:parser.c:ys_queue_run": "16a9dc7ee11a68ac",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
         "Python:interpreter.py:_try_commit_provisional": "e5a1c9e64c3d6732",
-        "Python:ir.py:_NOT_ONE_CHAR": "bb9dbc6313c4f360",
-        "mentions:CommitProvisionalAction": "dec4b94788203580"
+        "Python:interpreter.py:_try_open_provisional": "f4b498432653e386",
+        "Python:ir.py:ACTIONS": "0d867e5bcbe59107",
+        "mentions:CommitProvisionalAction": "db169e7385a3d062"
       }
     },
     "Python:ir.py:CommitWrapper": {
@@ -16035,9 +16063,10 @@
         "Grammar:yeast-spec-1.2.yaml:c-flow-sequence": "3c9b1cd1f33477b0",
         "Grammar:yeast-spec-1.2.yaml:c-single-quoted": "6308b80e046484aa",
         "Python:check_messages.py": "7974035f5749f5ee",
+        "Python:check_messages.py:_NAMED_CODE": "6386d90b614d4fdb",
         "Python:interpreter.py:_try_committed": "fc9e521f2bedb7df",
         "Python:interpreter.py:_try_cut": "df6532fa87a23255",
-        "mentions:CommitWrapper": "1e1be6c8faf856a2"
+        "mentions:CommitWrapper": "74f8bd458bb486f1"
       }
     },
     "Python:ir.py:ConsumeCharAction": {
@@ -16047,31 +16076,30 @@
         "Python:interpreter.py:_try_gated_char": "4ecd5f0db10ebfc7",
         "Python:normalize.py:_SET_TAKEN": "4be3b9c546a7d13a",
         "Python:normalize.py:_hoist_guards_to_callers": "d7aaf9dfd3395a20",
+        "Python:normalize.py:_hoisted_once": "f3e20cb5df9e879d",
         "Python:normalize.py:_split_consumes_into_gates": "e50b3b5d47a20cde",
-        "mentions:ConsumeCharAction": "60700a53ee01d777"
+        "mentions:ConsumeCharAction": "494c8f2b0cab17dd"
       }
     },
     "Python:ir.py:ConsumeLimitedSpanAction": {
       "own": "68844fac768e814f:4112c0c28f689b4e",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_limited_span": "81221f0c6c2349e0",
         "Python:ir.py:DidMatchFullSpanGuard": "3482583ecec2c902",
-        "mentions:ConsumeLimitedSpanAction": "eaa94c9b78681a56"
+        "mentions:ConsumeLimitedSpanAction": "c1338ba3ebc7e076"
       }
     },
     "Python:ir.py:ConsumeNoCharAction": {
       "own": "d6a74d169044ba1c:aeccad34c6dd60f9",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
         "Python:interpreter.py:_try_no_char": "a6c416dd811facba",
-        "Python:ir.py:ConsumeNoCharAction": "aeccad34c6dd60f9",
         "Python:normalize.py:_spanned_count": "827eb5153eea2ee6",
         "Python:normalize.py:_spanned_run": "981ed98f9279b741",
         "Python:normalize.py:_spanned_star": "d7d7e1703f0b973f",
-        "mentions:ConsumeNoCharAction": "ec43639f42db5a48"
+        "mentions:ConsumeNoCharAction": "923c862644350e0f"
       }
     },
     "Python:ir.py:ConsumeSpanAction": {
@@ -16081,12 +16109,13 @@
         "Python:interpreter.py:_try_span": "37be51e547b28180",
         "Python:ir.py:ConsumeNoCharAction": "aeccad34c6dd60f9",
         "Python:ir.py:NegLookGuard": "2df946eb5c4e0cbf",
+        "Python:ir.py:PlusTree": "b1bdba559056a139",
+        "Python:ir.py:StarTree": "d1c721307d475c7c",
         "Python:normalize.py:_spanned_plus": "bc3342fdd8d3158e",
         "Python:normalize.py:_spanned_run": "981ed98f9279b741",
         "Python:normalize.py:_spanned_star": "d7d7e1703f0b973f",
-        "Python:normalize.py:_took_a_run": "23b81f8010f0df62",
         "callers:_spanned_run": "93ffaf20fca2af2b",
-        "mentions:ConsumeSpanAction": "3dbcb94a70565ce3"
+        "mentions:ConsumeSpanAction": "ee2d3c9ad936a5dc"
       }
     },
     "Python:ir.py:ConsumeTrimmedSpanAction": {
@@ -16094,19 +16123,22 @@
       "rounds": 1,
       "read": {
         "Python:check_dead_code.py:_KEPT_THOUGH_DEAD": "72d4e0179f1579ea",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_trimmed_run": "1f43de42eb5257d3",
-        "Python:ir.py:CONSUMING": "473f134788332a69",
-        "mentions:ConsumeTrimmedSpanAction": "c61f2e53c30046cd"
+        "Python:ir.py:TrimStarTree": "da9e8efaffa531b3",
+        "mentions:ConsumeTrimmedSpanAction": "1e8005c4f5889118"
       }
     },
     "Python:ir.py:CutAction": {
-      "own": "124afcb069b40e6e:93608b0c36a71ca7",
-      "rounds": 1,
+      "own": "26a72af508f97f1b:93608b0c36a71ca7",
+      "rounds": 2,
       "read": {
         "Python:check_messages.py": "7974035f5749f5ee",
+        "Python:interpreter.py:Emitter.is_unwinding": "0d8018f0d5010366",
+        "Python:interpreter.py:_try_alternation": "61dc7b5c5575ebb9",
         "Python:interpreter.py:_try_cut": "df6532fa87a23255",
-        "mentions:CutAction": "d16a1b24fd5b8279"
+        "callers:Emitter.is_unwinding": "fd5e5043969ac526",
+        "mentions:CutAction": "aece34bd705216fe"
       }
     },
     "Python:ir.py:DOES_ALWAYS_FAIL": {
@@ -16142,8 +16174,10 @@
       "read": {
         "Python:interpreter.py:_try_did_consume_since_open": "8f7dfdf520fff958",
         "Python:ir.py:EndMustConsumeAction": "2e09985fae5ffeb9",
+        "Python:ir.py:GUARDS": "68c4d8d50472146a",
         "Python:ir.py:StartMustConsumeAction": "719187c46746f4b1",
-        "mentions:DidConsumeSinceOpenGuard": "4065e27ca196c5a6"
+        "Python:normalize.py:_Namer.pair": "ff4a048b01c3e18c",
+        "mentions:DidConsumeSinceOpenGuard": "4caf8df3ddb88495"
       }
     },
     "Python:ir.py:DidMatchFullSpanGuard": {
@@ -16151,22 +16185,21 @@
       "rounds": 1,
       "read": {
         "Python:interpreter.py:_DOES_TAKE_THE_ANSWER_AWAY": "41964ace8172f45a",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
         "Python:interpreter.py:_try_did_fill_span": "ced3daed59d4fc7b",
         "Python:interpreter.py:_try_limited_span": "81221f0c6c2349e0",
         "Python:interpreter.py:_try_match": "ffe2e0adb5b59d97",
         "Python:normalize.py:GUARD_CROSSES_ACTION": "fcfc2c28676a14cc",
-        "mentions:DidMatchFullSpanGuard": "58b11a04828d0b3f"
+        "mentions:DidMatchFullSpanGuard": "cab714a5390dfa05"
       }
     },
     "Python:ir.py:DiffSet": {
       "own": "b92d0472fa316ef8:3879b5adac1333fd",
       "rounds": 1,
       "read": {
-        "Python:annotated2ir.py:_node": "871d95b5518467c6",
+        "Python:chars.py:_denoted_difference": "ab091d7a0f9458ea",
         "Python:interpreter.py:_try_difference": "c5fed98af8ce3bff",
-        "Python:ir.py:KINDS": "958f72880bdc795b",
-        "mentions:DiffSet": "fdd5dd463524ca61"
+        "Python:ir2annotated.py:_NODE_YAML": "e4d8b2384abeefcb",
+        "mentions:DiffSet": "a12d7dcdbdbac61c"
       }
     },
     "Python:ir.py:EmitAction": {
@@ -16184,8 +16217,10 @@
       "rounds": 1,
       "read": {
         "Python:annotated2ir.py:_SPECIALS": "3f7f1766e4773661",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:ir.py:CONSUMES_NOTHING": "46b2534781ccb52b",
-        "mentions:EmptyTree": "57cc1b987feb0f96"
+        "Python:ir2annotated.py:_NODE_YAML": "e4d8b2384abeefcb",
+        "mentions:EmptyTree": "83b812086f6b0231"
       }
     },
     "Python:ir.py:EndMustConsumeAction": {
@@ -16195,9 +16230,9 @@
         "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
         "Python:interpreter.py:_try_close_turn": "ccd6878e8dcb3b26",
         "Python:interpreter.py:_try_did_consume_since_open": "8f7dfdf520fff958",
+        "Python:ir.py:DidConsumeSinceOpenGuard": "dc711816d3223d1a",
         "Python:normalize.py:_lower_runs": "b7b57691c580f660",
-        "mentions:DidConsumeSinceOpenGuard": "4065e27ca196c5a6",
-        "mentions:EndMustConsumeAction": "a4c8b5f546954197"
+        "mentions:EndMustConsumeAction": "d3cdfd27e370c19b"
       }
     },
     "Python:ir.py:EndOfStreamGuard": {
@@ -16206,8 +16241,8 @@
       "read": {
         "Python:annotated2ir.py:_SPECIALS": "3f7f1766e4773661",
         "Python:chars.py:_TAKES_NONE": "6286746026bcaa57",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "mentions:EndOfStreamGuard": "d99b7b4fcea591e0"
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
+        "mentions:EndOfStreamGuard": "31a179bfd84335b7"
       }
     },
     "Python:ir.py:ErrorAction": {
@@ -16216,9 +16251,8 @@
       "read": {
         "Python:check_messages.py:_NAMED_CODE": "6386d90b614d4fdb",
         "Python:interpreter.py:Emitter.error": "6addcc5c5eca0e52",
-        "Python:interpreter.py:_try_cut": "df6532fa87a23255",
         "Python:interpreter.py:_try_error": "b7a9d102a06d5c62",
-        "mentions:ErrorAction": "ac3ee2b6ebab5568"
+        "mentions:ErrorAction": "9ab6541aff6fe806"
       }
     },
     "Python:ir.py:ExcludeAtAction": {
@@ -16227,8 +16261,7 @@
       "read": {
         "Python:chars.py:_TAKES_NONE": "6286746026bcaa57",
         "Python:interpreter.py:_try_exclusion": "237239c9e38d8f77",
-        "Python:ir2annotated.py:_NODE_YAML": "e4d8b2384abeefcb",
-        "mentions:ExcludeAtAction": "b26b481236b74711"
+        "mentions:ExcludeAtAction": "17474e4f0c3c7210"
       }
     },
     "Python:ir.py:FINITE_DEFAULTS": {
@@ -16258,7 +16291,7 @@
       "rounds": 1,
       "read": {
         "Grammar:yeast-spec-1.2.yaml:l-recover-entry": "b30fd94ffc5049b6",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:validate_grammar.py:_TOTALITY_FAULTS": "829edd264c187b17",
         "Python:validate_grammar.py:_case_faults": "07101f5140d0f00e",
         "Python:validate_grammar.py:_check_total_cases": "d0cc2b89d04d1af0"
@@ -16294,14 +16327,15 @@
       }
     },
     "Python:ir.py:GUARDS": {
-      "own": "f9d5d43f8a594f67:68c4d8d50472146a",
+      "own": "0a6be92fdb05491d:68c4d8d50472146a",
       "rounds": 2,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_cut": "df6532fa87a23255",
         "Python:interpreter.py:_try_did_consume_since_open": "8f7dfdf520fff958",
         "Python:interpreter.py:_try_did_fill_span": "ced3daed59d4fc7b",
         "Python:interpreter.py:_try_look_behind": "070de21de73c628c",
+        "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
         "Python:ir.py:ACTIONS": "0d867e5bcbe59107"
       }
     },
@@ -16334,9 +16368,9 @@
         "Python:ir.py:ClearVarAction": "fe7d80408e4b781a",
         "Python:ir.py:IncreaseAction": "92088af38fcff037",
         "Python:ir.py:SetVarAction": "8e7413da2219c009",
-        "callers:_try_write": "e3b0c44298fc1c14",
+        "callers:IncreaseAction": "15852b818ec7f94d",
         "mentions:GlobalValue": "34ea168b5c7c2467",
-        "mentions:IncreaseAction": "01de7f62ddb9ed10"
+        "mentions:IncreaseAction": "90a082e0a9c132a0"
       }
     },
     "Python:ir.py:HOLDS_A_MATCH": {
@@ -16424,9 +16458,8 @@
         "Grammar:yeast-spec-1.2.yaml:l-keep-empty": "c14de2db35581d58",
         "Grammar:yeast-spec-1.2.yaml:l-leading-empties": "8cabca164154b2ff",
         "Grammar:yeast-spec-1.2.yaml:l-strip-empty": "4250d8ea22edad3d",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
         "Python:interpreter.py:_try_raise": "84e77dcd892d14ae",
-        "mentions:IncreaseAction": "01de7f62ddb9ed10"
+        "mentions:IncreaseAction": "90a082e0a9c132a0"
       }
     },
     "Python:ir.py:IndentValue": {
@@ -16456,27 +16489,26 @@
       "read": {
         "C:decoder.c:ys_next_char_slow": "e841ed7a3801dd23",
         "C:decoder.h:ys_next_char": "13460805481f535a",
-        "C:decoder_tables.h:YS_LIT_KEY_INVALID": "34d941272d969508",
         "Grammar:yeast-spec-1.2.yaml:l-unparsed": "2f142c9b53833fa1",
         "Python:chars.py:_DENOTES": "4633c2a79e3d8460",
         "Python:normalize.py:_denoted_peek_spans, _PEEK_SPANS": "02c856eea3508c7d",
-        "mentions:InvalidSet": "be157d1808c2ce95"
+        "mentions:InvalidSet": "bd51f24db125ad3f"
       }
     },
     "Python:ir.py:IsLessEqualGuard": {
       "own": "6f875b6ff7f95151:46817504d3de185f",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "mentions:IsLessEqualGuard": "9c1ea061adb4f75e"
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
+        "mentions:IsLessEqualGuard": "ac9c2709488387f4"
       }
     },
     "Python:ir.py:IsLessThanGuard": {
       "own": "2eb989c3f8df3820:e4dfbe3659495e19",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "mentions:IsLessThanGuard": "97db27852e40d7c5"
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
+        "mentions:IsLessThanGuard": "e7fd61779c4e745e"
       }
     },
     "Python:ir.py:KINDS": {
@@ -16522,11 +16554,11 @@
       }
     },
     "Python:ir.py:LenValue": {
-      "own": "71504692eb667e49:886cf61d1ca68357",
+      "own": "4bbefbcac2b44e7e:886cf61d1ca68357",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
         "Python:interpreter.py:_evaluated_length": "ea56f868b6932748",
+        "Python:interpreter.py:_try_run_measured": "e5bcadb8d48294dc",
         "Python:ir.py:IS_THE_CONSUMED_LENGTH": "cadf24fc78e62653"
       }
     },
@@ -16544,7 +16576,7 @@
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:interpreter.py:_try_look_behind": "070de21de73c628c",
-        "mentions:LookBehindGuard": "4bc94825125b6ca2"
+        "mentions:LookBehindGuard": "2a2d6418f3e00460"
       }
     },
     "Python:ir.py:LookGuard": {
@@ -16552,8 +16584,8 @@
       "rounds": 1,
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
-        "Python:ir.py:ASKED_NOT_TAKEN_NODES": "2b9f26353474281e",
-        "mentions:LookGuard": "30ad30e8a4c53b26"
+        "Python:chars.py:_TAKES_NONE": "6286746026bcaa57",
+        "mentions:LookGuard": "f783bfbadc32b905"
       }
     },
     "Python:ir.py:MarkProvisionalAction": {
@@ -16583,8 +16615,10 @@
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:interpreter.py:_try_window": "00aeff69e2cf20c7",
+        "Python:ir2annotated.py:_max_yaml": "ea1c6ac4f51ff20a",
         "Python:ir2spec.py:_erased_bound": "b54398ba6ebcf06b",
-        "mentions:MaxWrapper": "1408ba0d24dfe5aa"
+        "Python:normalize.py:_lowered_window": "ae6f9295a6705fe8",
+        "mentions:MaxWrapper": "66bc398578639ce6"
       }
     },
     "Python:ir.py:NAME_CALLED": {
@@ -16598,9 +16632,9 @@
       "own": "cb21319f4deb7203:2df946eb5c4e0cbf",
       "rounds": 1,
       "read": {
+        "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:chars.py:_TAKES_NONE": "6286746026bcaa57",
-        "Python:ir2annotated.py:_NODE_YAML": "e4d8b2384abeefcb",
-        "mentions:NegLookGuard": "c719010c03c34008"
+        "mentions:NegLookGuard": "c3467e5176025a4e"
       }
     },
     "Python:ir.py:Node": {
@@ -16637,12 +16671,13 @@
       "read": {
         "C:parser.c:ys_parser_read": "2522458661b082cf",
         "C:parser.c:ys_queue_emit": "e9c8ee9abb55291d",
+        "C:parser.c:ys_queue_open_run": "3965860ba3ad8c10",
         "C:parser.c:ys_queue_pop": "74b07ab579071289",
         "C:parser.c:ys_queue_resolve_run": "4c359651d4a3c4b5",
         "C:parser.c:ys_queue_run": "16a9dc7ee11a68ac",
-        "C:parser.h:ys_queue": "f288d3eb216cd5f3",
         "C:parser.h:ys_queue_is_ready": "5cf0252808d950a8",
-        "mentions:OpenProvisionalAction": "dec4b94788203580",
+        "Python:ir.py:_NOT_ONE_CHAR": "bb9dbc6313c4f360",
+        "mentions:OpenProvisionalAction": "db169e7385a3d062",
         "mentions:ys_queue": "0194ca404394c082"
       }
     },
@@ -16650,18 +16685,18 @@
       "own": "50a7ad8fe2e10db2:e6111685afb6a310",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:interpreter.py:_try_open_window": "2764e015ea1db7a4",
-        "mentions:OpenWindowAction": "7c708fc92323c94a"
+        "mentions:OpenWindowAction": "cf21a615b1ed41fb"
       }
     },
     "Python:ir.py:OptTree": {
       "own": "b3573673669183db:dcf32f63ebc13da9",
       "rounds": 1,
       "read": {
-        "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:interpreter.py:_try_optional": "58088208b8af67cb",
-        "mentions:OptTree": "fd45b964d4960d71"
+        "Python:ir2annotated.py:_NODE_YAML": "e4d8b2384abeefcb",
+        "mentions:OptTree": "a74a32aa05baa8d0"
       }
     },
     "Python:ir.py:PAIR_HELD": {
@@ -16726,8 +16761,8 @@
       "rounds": 1,
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "mentions:PlusTree": "7ac2312f82e6787d"
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
+        "mentions:PlusTree": "930b65e11ee503bd"
       }
     },
     "Python:ir.py:PopBackTrackAction": {
@@ -16747,7 +16782,7 @@
         "Python:interpreter.py:_try_pop_code": "6915096122260f08",
         "Python:ir.py:PushCodeAction": "c2ee956f790dec60",
         "Python:normalize.py:_lowered_token": "78c5ed3efb1491dd",
-        "mentions:PopCodeAction": "49e1a9e023334ecc"
+        "mentions:PopCodeAction": "ad3b969454d4438a"
       }
     },
     "Python:ir.py:PopIndentAction": {
@@ -16770,10 +16805,10 @@
         "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
         "Python:interpreter.py:_try_close_committed": "95d022a500db5884",
         "Python:interpreter.py:_try_open_committed": "ded778cb9fd84567",
-        "Python:interpreter.py:_try_pop_code": "6915096122260f08",
+        "Python:ir.py:_PAIRED": "31b7fdff4d7eec81",
         "Python:normalize.py:_lowered_commit": "6dee751cc2e4a23d",
-        "mentions:PopCodeAction": "49e1a9e023334ecc",
-        "mentions:PopMessageAction": "0a97f4edacb673ef"
+        "mentions:PopMessageAction": "402251d64ec3e121",
+        "mentions:PushMessageAction": "971feaae2fdbc519"
       }
     },
     "Python:ir.py:PopRecoveryAction": {
@@ -16782,7 +16817,8 @@
       "read": {
         "Python:interpreter.py:_popped": "d707e2b9cd3a6dd0",
         "Python:interpreter.py:_try_close_recovery": "191cfc49f3adb7d9",
-        "mentions:PopRecoveryAction": "cc0c0ff0e19025ec"
+        "Python:ir.py:ACTIONS": "0d867e5bcbe59107",
+        "mentions:PopRecoveryAction": "fdbf5fc6d81f7fdb"
       }
     },
     "Python:ir.py:Prod": {
@@ -16791,49 +16827,43 @@
       "read": {}
     },
     "Python:ir.py:PushBackTrackAction": {
-      "own": "4cd26ac4390dbd6d:4bd71064f5d13d55",
-      "rounds": 1,
+      "own": "8812233920d16510:4bd71064f5d13d55",
+      "rounds": 2,
       "read": {
         "Python:interpreter.py:_try_close_settled": "fab77b24bca6523e",
         "Python:interpreter.py:_try_open_settled": "332c097ea90b16ec",
-        "Python:ir.py:PopBackTrackAction": "45c59f8d9735d75b",
         "Python:normalize.py:_lower_runs": "b7b57691c580f660",
-        "mentions:PopBackTrackAction": "bb64ca51c1fd470e",
-        "mentions:PushBackTrackAction": "0965597cf9183b4d"
+        "mentions:PopBackTrackAction": "fcbcda66ddfabaa9",
+        "mentions:PushBackTrackAction": "fc533dee1a166248"
       }
     },
     "Python:ir.py:PushCodeAction": {
       "own": "1ef2acd4a485bb6e:c2ee956f790dec60",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_try_pop_code": "6915096122260f08",
         "Python:interpreter.py:_try_push_code": "4196632ea32204be",
         "Python:ir.py:PopCodeAction": "97c03aae01b959a9",
         "Python:normalize.py:_lowered_token": "78c5ed3efb1491dd",
-        "mentions:PushCodeAction": "02fda069fb64a2f0"
+        "mentions:PushCodeAction": "deed5a18ffc964b3"
       }
     },
     "Python:ir.py:PushIndentAction": {
       "own": "b42976f6bea5d82f:37ee61bd41f5eca0",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_EVALUATE": "039bea578aebfa6c",
-        "Python:interpreter.py:_indent_in_force": "a70e975bdb9615dd",
-        "Python:interpreter.py:_indent_or_none": "f097c99808405ee6",
         "Python:interpreter.py:_try_push_indent": "c39b4328bd69efe7",
         "Python:normalize.py:_push_indents": "47efb1f0abe216d9",
-        "mentions:IndentValue": "51fc8948d69a93e7",
-        "mentions:PushIndentAction": "08abbe877595acd8"
+        "mentions:PushIndentAction": "fabf79103092ce31"
       }
     },
     "Python:ir.py:PushMessageAction": {
-      "own": "5cf1fddbf3864a99:4677e9781ac950f1",
+      "own": "fe653845b9f23473:4677e9781ac950f1",
       "rounds": 1,
       "read": {
         "Python:interpreter.py:_try_open_committed": "ded778cb9fd84567",
         "Python:normalize.py:GUARD_CROSSES_ACTION": "fcfc2c28676a14cc",
         "Python:normalize.py:_lowered_commit": "6dee751cc2e4a23d",
-        "mentions:PushMessageAction": "fb1d35a4713a82e1"
+        "mentions:PushMessageAction": "971feaae2fdbc519"
       }
     },
     "Python:ir.py:PushRecoveryAction": {
@@ -16843,7 +16873,8 @@
         "Grammar:yeast-spec-1.2.yaml:l-recover-entry": "b30fd94ffc5049b6",
         "Python:interpreter.py:_try_open_recovery": "0067fe4f14d989e5",
         "Python:interpreter.py:_try_recover": "9f7b7967860b48b1",
-        "mentions:PushRecoveryAction": "a6b8e3507e674721"
+        "Python:ir.py:ACTIONS": "0d867e5bcbe59107",
+        "mentions:PushRecoveryAction": "2252a70dd358ae97"
       }
     },
     "Python:ir.py:Question": {
@@ -16946,7 +16977,7 @@
       "rounds": 1,
       "read": {
         "Python:interpreter.py:_try_range": "9586b17b6a5cce74",
-        "mentions:RangeSet": "f0aa3c88915f0720"
+        "mentions:RangeSet": "28ae7b01d9f154fd"
       }
     },
     "Python:ir.py:Reached": {
@@ -16963,7 +16994,8 @@
       "read": {
         "Grammar:yeast-spec-1.2.yaml:l-recover-entry": "b30fd94ffc5049b6",
         "Python:interpreter.py:_try_recovering": "13b2a06d20beae08",
-        "mentions:RecoverWrapper": "6ec121a24167cb85"
+        "Python:interpreter.py:_try_way": "d5ec52d94040dc84",
+        "mentions:RecoverWrapper": "8aafed9c14552144"
       }
     },
     "Python:ir.py:RefCall": {
@@ -16975,11 +17007,10 @@
       "own": "1d21ded59a9e107e:b882ac557be7c830",
       "rounds": 1,
       "read": {
-        "Python:annotated2ir.py:_REP": "72d3c801ecf6ad17",
         "Python:annotated2ir.py:_count": "da539a911a4dd7e6",
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:interpreter.py:_try_counted_run": "5ea16565473dff8b",
-        "mentions:RepTree": "0aabd8004a96f136"
+        "mentions:RepTree": "19a2a7acee09e894"
       }
     },
     "Python:ir.py:RetypeProvisionalAction": {
@@ -17006,7 +17037,7 @@
         "Python:ir.py:ChoiceState": "ee86807f2940435c",
         "Python:ir.py:TREES": "2ca40e0de0d3aa58",
         "Python:normalize.py:_AS_A_MACHINE_BODY": "0dbe5b05b71a67ff",
-        "mentions:ChoiceState": "838a243269bd6590",
+        "mentions:ChoiceState": "02b80163023731c6",
         "mentions:STATES": "db3a43e280a0f50f"
       }
     },
@@ -17015,7 +17046,7 @@
       "rounds": 1,
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
-        "mentions:SeqTree": "112dd948cbded716"
+        "mentions:SeqTree": "c85961297c752472"
       }
     },
     "Python:ir.py:SetForbiddenAction": {
@@ -17025,11 +17056,11 @@
         "Grammar:yeast-spec-1.2.yaml:l-bare-document": "8c6bf6d9a91eecdc",
         "Grammar:yeast-spec-1.2.yaml:l-recover-entry": "b30fd94ffc5049b6",
         "Grammar:yeast-spec-1.2.yaml:l-unparsed": "2f142c9b53833fa1",
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:interpreter.py:_try_forbidding": "7c2a0e6e4d793e0f",
         "Python:normalize.py:_excluded_sequence": "3993a7d15d4111ea",
-        "callers:l-unparsed": "0905259a0b6b1762",
-        "mentions:SetForbiddenAction": "5bfeb3ab26ddd1ad"
+        "mentions:SetForbiddenAction": "cf842ab2930799f8",
+        "mentions:l-unparsed": "bbc1241f33afbdeb"
       }
     },
     "Python:ir.py:SetVarAction": {
@@ -17038,7 +17069,7 @@
       "read": {
         "Python:chars.py:_TAKES_NONE": "6286746026bcaa57",
         "Python:interpreter.py:_try_write": "093ec39baaca4bd7",
-        "mentions:SetVarAction": "e06f060850581313"
+        "mentions:SetVarAction": "db1bb173f7349760"
       }
     },
     "Python:ir.py:StarTree": {
@@ -17046,9 +17077,9 @@
       "rounds": 1,
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "Python:normalize.py:_IS_NULLABLE": "6ce288d6d6fdfae3",
-        "mentions:StarTree": "53cbb681d8d96758"
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
+        "Python:ir2annotated.py:_NODE_YAML": "e4d8b2384abeefcb",
+        "mentions:StarTree": "ffc5cb6f1dca5e99"
       }
     },
     "Python:ir.py:StartMustConsumeAction": {
@@ -17057,20 +17088,18 @@
       "read": {
         "Python:interpreter.py:_try_did_consume_since_open": "8f7dfdf520fff958",
         "Python:interpreter.py:_try_open_turn": "c8f61134edf1605f",
-        "Python:ir.py:DidConsumeSinceOpenGuard": "dc711816d3223d1a",
         "Python:normalize.py:_lower_runs": "b7b57691c580f660",
-        "mentions:DidConsumeSinceOpenGuard": "4065e27ca196c5a6",
-        "mentions:StartMustConsumeAction": "9c22e8951d68589d"
+        "mentions:DidConsumeSinceOpenGuard": "4caf8df3ddb88495",
+        "mentions:StartMustConsumeAction": "1568f1bafa2bb218"
       }
     },
     "Python:ir.py:StartOfLineGuard": {
-      "own": "e2fb049f637358b3:1e9bfc84009b2c8c",
-      "rounds": 1,
+      "own": "d4f72e9e78dd688d:1e9bfc84009b2c8c",
+      "rounds": 2,
       "read": {
-        "Python:annotated2ir.py:_SPECIALS": "3f7f1766e4773661",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "Python:ir.py:GUARDS": "68c4d8d50472146a",
-        "mentions:StartOfLineGuard": "50273073611cba64"
+        "Python:interpreter.py:Emitter.is_at_line_start": "e63881bd593f669f",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
+        "callers:Emitter.is_at_line_start": "c51268cb2d97d8cd"
       }
     },
     "Python:ir.py:SubValue": {
@@ -17098,7 +17127,7 @@
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
         "Python:interpreter.py:Emitter.cut": "29c88054842de08b",
         "Python:interpreter.py:_try_token": "3befd96e3ee79539",
-        "mentions:TokenWrapper": "24e781cad90b9d32"
+        "mentions:TokenWrapper": "f0e18d383d954764"
       }
     },
     "Python:ir.py:TrimStarTree": {
@@ -17106,7 +17135,7 @@
       "rounds": 1,
       "read": {
         "Python:interpreter.py:_try_trimmed_run": "1f43de42eb5257d3",
-        "mentions:TrimStarTree": "25c3065850e63ad0"
+        "mentions:TrimStarTree": "0a63f80136c2a34a"
       }
     },
     "Python:ir.py:VALUE_KINDS": {
@@ -17165,9 +17194,8 @@
       "rounds": 1,
       "read": {
         "Python:interpreter.py:_try_wrapped": "9ef482b78300e525",
-        "Python:ir.py:EmitAction": "2ef3392df214f026",
         "Python:normalize.py:_LOWERED_WRAP": "0bcd5016feabe3af",
-        "mentions:Wrapper": "bc0bb9478e50db0b"
+        "mentions:Wrapper": "245aa9417e8be003"
       }
     },
     "Python:ir.py:_ALWAYS_ONE_CHAR": {
@@ -17486,11 +17514,11 @@
         "Python:ir.py:Kept": "eec3db29b032e547",
         "Python:ir.py:Node": "53af2111ab39f9a2",
         "Python:normalize.py:_actions_worked_out": "eb45b61117ee32a7",
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
         "Python:normalize.py:_leaf_tables": "6b020a3b5a1a2a98",
         "Python:normalize.py:_spaces_paths_enter_ways_in": "21f40eb78f7b1a66",
         "Python:normalize.py:after_action": "7b89d49062e752ff",
-        "callers:kept_for": "0608476b1fb9dae7"
+        "callers:kept_for": "7989a23d17791db9"
       }
     },
     "Python:ir.py:kinds_other_than": {
@@ -18075,7 +18103,7 @@
       }
     },
     "Python:normalize.py": {
-      "own": "d552f4abe5638063:3aed848d06918d56",
+      "own": "d552f4abe5638063:b35ae3ef747c5828",
       "rounds": 1,
       "read": {
         "Python:check_normalize.py:_check": "2c3f9dcf944c8faf",
@@ -18087,7 +18115,7 @@
         "Python:normalize.py:_accepted_way": "cf7b7ca7b70b0d7f",
         "Python:normalize.py:_entered_unconsumed": "3506617312c596e4",
         "Python:normalize.py:_entry_and_exit_spaces": "d7c4a9ef4e47dcb7",
-        "Python:normalize.py:_gated_by": "bbbb366de278712d",
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd",
         "Python:normalize.py:_is_nullable": "5a0c43c0d9bd6fed",
         "Python:normalize.py:_shortest_match": "dd435b610860cf7c",
         "Python:normalize.py:_spaces_paths_enter_ways_in": "21f40eb78f7b1a66",
@@ -18290,11 +18318,9 @@
         "Python:ir.py:ConsumeCharAction": "6ff4362c1cce36cd",
         "Python:ir.py:LookGuard": "c40e6780a0e1e066",
         "Python:normalize.py:GUARD_CROSSES_ACTION": "fcfc2c28676a14cc",
-        "Python:normalize.py:_GATE_THE_WAYS": "57d0306d7df2798c",
+        "Python:normalize.py:_GATE_THE_WAYS": "44495f38f9700add",
         "Python:normalize.py:_GUARDS_INTO_GATES": "114ac31935cd71e4",
         "Python:normalize.py:_PHASES": "20fdc4e4a1189ef1",
-        "Python:normalize.py:_every_way_takes_at_most_once, _EVERY_WAY_TAKES_AT_MOST_ONCE": "b3ff89f9c50c510b",
-        "Python:normalize.py:_may_cross_every": "a529445fabd12eca",
         "Python:normalize.py:_mint_consume_states": "2fbd2f7003ce0864",
         "Python:normalize.py:_minted_consume_states": "63bdf35606e511a8",
         "Python:normalize.py:_no_char_set_is_an_item, _NO_CHAR_SET_IS_AN_ITEM": "ff5a014cbee4cb1d",
@@ -18467,7 +18493,7 @@
       "rounds": 1,
       "read": {
         "Python:ir.py:kept_for": "b5b9fca78bce60ab",
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a"
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9"
       }
     },
     "Python:normalize.py:_ENTERED_UNCONSUMED": {
@@ -18567,10 +18593,12 @@
       "own": "a1c443c8eb29889b:a8ee22a9ea9fa4cc",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
         "Python:normalize.py:_LOWER_SCOPES": "838ebf206459c8c1",
         "Python:normalize.py:_PHASES": "20fdc4e4a1189ef1",
+        "Python:normalize.py:_UNTOKENED": "0832b7443ee367ed",
+        "Python:normalize.py:_every_forbidden_only_matches_and_asks, _EVERY_FORBIDDEN_ONLY_MATCHES_AND_ASKS": "670047a0b12488e9",
         "Python:normalize.py:_forbidden_productions": "a10876ccae1be6c0",
         "Python:normalize.py:_mint_forbidden_probes": "a106ab12afe09e62",
         "mentions:_FORBIDDEN_PROBES": "6e142b2eb68f2ee5"
@@ -18585,35 +18613,46 @@
         "Python:normalize.py:_forbids_a_copy": "42ff65d5415c2fb6"
       }
     },
-    "Python:normalize.py:_GATE_THE_WAYS": {
-      "own": "23bca8d2c3a24f9d:57d0306d7df2798c",
+    "Python:normalize.py:_FlatPath": {
+      "own": "8901681559ddfe39:0cbc28e63d58b86a",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:GUARD_CROSSES_ACTION": "fcfc2c28676a14cc",
+        "Python:normalize.py:_flatten_call_trees": "aee5f7d4903fef34"
+      }
+    },
+    "Python:normalize.py:_GATE_THE_WAYS": {
+      "own": "f1e2d27260cf8f05:44495f38f9700add",
+      "rounds": 1,
+      "read": {
         "Python:normalize.py:_Phase": "25814de570901ccf",
         "Python:normalize.py:_accepted_and_gated_charsets_are_equal, _ACCEPTED_AND_GATED_CHARSETS_ARE_EQUAL": "3ae3f4a734741b77",
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
         "Python:normalize.py:_every_consume_is_protected_by_a_gate, _EVERY_CONSUME_IS_PROTECTED_BY_A_GATE": "5fafa8bc1dd422ba",
         "Python:normalize.py:_every_path_reaches_a_leaf_way, _EVERY_PATH_REACHES_A_LEAF_WAY": "a59a3e49bbc39bef",
-        "Python:normalize.py:_flatten_ungated_call_trees": "43b0f03b08e7d0a3",
+        "Python:normalize.py:_flatten_call_trees": "aee5f7d4903fef34",
         "Python:normalize.py:_hoisted_once": "f3e20cb5df9e879d",
+        "Python:normalize.py:_is_gated_with_no_action": "02aede78a7060bad",
+        "Python:normalize.py:_may_cross_every": "a529445fabd12eca",
         "Python:normalize.py:_ungated_ways": "346f826966c21337",
         "Python:normalize.py:unsettled_invariants": "5cf1c58138fa721b"
       }
     },
     "Python:normalize.py:_GUARDS_INTO_GATES": {
-      "own": "27158b345c882ae3:114ac31935cd71e4",
-      "rounds": 1,
+      "own": "9fa274f91a75e73a:114ac31935cd71e4",
+      "rounds": 2,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
+        "Python:ir.py:EndOfStreamGuard": "f334a87cf1205af2",
         "Python:ir.py:IS_LOOKING_AHEAD": "519a89c788ebedef",
+        "Python:ir.py:LookGuard": "c40e6780a0e1e066",
+        "Python:ir.py:NegLookGuard": "2df946eb5c4e0cbf",
         "Python:ir.py:_LOOKS_AHEAD": "1720cc70815ceca9",
-        "Python:normalize.py:_LOOKED": "ec6e4f3fa0631cd7",
         "Python:normalize.py:_every_guard_is_in_a_gate, _EVERY_GUARD_IS_IN_A_GATE": "7e099714b1f41a32",
         "Python:normalize.py:_hoist_guards_to_gates": "d1bcc502a095f84a",
-        "Python:normalize.py:_merge_gate_peeks": "0f4dbeaacbcbf3de",
-        "Python:normalize.py:_mint_guard_states": "6c0775adf13ffdef"
+        "Python:normalize.py:_mint_guard_states": "6c0775adf13ffdef",
+        "Python:normalize.py:_no_guard_comes_past_an_action, _NO_GUARD_COMES_PAST_AN_ACTION": "0b8a63c1f6df2edc",
+        "Python:normalize.py:_peeks_merged": "02b3537442989efd"
       }
     },
     "Python:normalize.py:_Grouping": {
@@ -18705,7 +18744,7 @@
       "own": "10bf83a13fbea29c:8c566c40c5574a0b",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_taking": "b2c4d33baf9b9758"
+        "Python:normalize.py:_taking": "0825686014eba637"
       }
     },
     "Python:normalize.py:_IS_THE_ERROR_WHERE_ITS_ITEM_FAILS": {
@@ -18732,10 +18771,10 @@
       "rounds": 1,
       "read": {
         "Python:ir.py:Prod": "b4d38ce9e78d874c",
-        "Python:normalize.py:_Step": "a6570a593eb4aeef",
-        "Python:normalize.py:_counted": "4810f313d5d4897a",
+        "Python:normalize.py:_Step.invariants": "20bea8b957d0e787",
         "Python:normalize.py:_counted_over": "1e956a04a5bfc902",
-        "mentions:_Invariant": "d6de250aa91b24b0"
+        "Python:normalize.py:invariants_by_name": "347105f5111496cc",
+        "mentions:_Invariant": "a4fe8d5cd1339953"
       }
     },
     "Python:normalize.py:_Invariant.__call__": {
@@ -18922,21 +18961,21 @@
       "own": "34623b497fda32be:1db01d5028e7e383",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_AFTER_ACTION": "9527998d9250e8d7",
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
         "Python:normalize.py:_moved": "e22958c13655853d",
         "Python:normalize.py:_took_no_character": "69d4e508bb29d3ba",
-        "mentions:_Moved": "db6ccb71db76d96f"
+        "mentions:_Moved": "51013e61517da16b"
       }
     },
     "Python:normalize.py:_NO_BIND_NODES": {
       "own": "3c92f1863b0de053:4126fa855e219e3e",
       "rounds": 1,
       "read": {
+        "Python:interpreter.py:_try_binding": "10ff2dcc41c021d5",
         "Python:ir.py:BindTree": "0ff4a35e2c3f176c",
         "Python:normalize.py:_LOWERED_BIND": "d6119e203d8ae070",
         "Python:normalize.py:_absent": "bc7cb98dcccfc07e",
-        "mentions:BindTree": "66f7fdf0a0c785c5"
+        "mentions:BindTree": "f14aad9b69acc177"
       }
     },
     "Python:normalize.py:_NO_COMMIT_NODES": {
@@ -18953,12 +18992,12 @@
       "read": {
         "C:decoder.c": "4ca6bac984baf927",
         "Python:chars.py:Model": "33f706889d147a3b",
+        "Python:ir.py:DiffSet": "3879b5adac1333fd",
         "Python:normalize.py:_CHARACTER_SETS": "05f9965526ab9e6a",
-        "Python:normalize.py:_as_char_set": "6e195461ec7131e1",
-        "Python:normalize.py:_denoted_peek_spans, _PEEK_SPANS": "02c856eea3508c7d",
-        "Python:normalize.py:_distribute_differences": "4229725b4b8a41f1",
-        "Python:normalize.py:_lowered_char_set": "9a1ef35cfa12dd28",
-        "mentions:DiffSet": "fdd5dd463524ca61"
+        "Python:normalize.py:_absent": "bc7cb98dcccfc07e",
+        "mentions:DiffSet": "a12d7dcdbdbac61c",
+        "mentions:_NO_DIFF_NODES": "42a5a966e6505e67",
+        "mentions:_SUBTRACTION": "18abe5e8f6cf4cb3"
       }
     },
     "Python:normalize.py:_NO_EMPTY_NODES": {
@@ -18966,9 +19005,9 @@
       "rounds": 1,
       "read": {
         "Python:ir.py:AlternativeState": "d0fd04d960b24316",
+        "Python:ir.py:EmptyTree": "61dfeee9dfbbf8e8",
         "Python:normalize.py:_BUILD_ALTERNATIVES": "6bce5fc51235599f",
         "Python:normalize.py:_absent": "bc7cb98dcccfc07e",
-        "mentions:EmptyTree": "57cc1b987feb0f96",
         "mentions:_NO_EMPTY_NODES": "65d3bbde46a16de2"
       }
     },
@@ -18976,13 +19015,11 @@
       "own": "615d6ee7092acf85:f58f5779b3d646ed",
       "rounds": 1,
       "read": {
-        "Python:ir.py:ExcludeAtAction": "c81e7530c812e92d",
-        "Python:ir.py:SetForbiddenAction": "94ca0db15476d356",
-        "Python:normalize.py:_EXCLUDED": "b0d55630ec3ffb7a",
         "Python:normalize.py:_absent": "bc7cb98dcccfc07e",
         "Python:normalize.py:_excluded_sequence": "3993a7d15d4111ea",
-        "mentions:ExcludeAtAction": "b26b481236b74711",
-        "mentions:SetForbiddenAction": "5bfeb3ab26ddd1ad"
+        "Python:normalize.py:_lower_exclusions": "ab36f108533029dc",
+        "callers:_EXCLUDED": "c160dd5c8577fbf7",
+        "mentions:ExcludeAtAction": "17474e4f0c3c7210"
       }
     },
     "Python:normalize.py:_NO_FAILS": {
@@ -19208,7 +19245,7 @@
       "own": "caebd978006d744f:2392550230fb0d44",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a"
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9"
       }
     },
     "Python:normalize.py:_Phase": {
@@ -19258,16 +19295,15 @@
       }
     },
     "Python:normalize.py:_REFINE_COUNTED_RUNS": {
-      "own": "33def1fc22331264:71bea73a484562f1",
+      "own": "33def1fc22331264:d282bdaa27399425",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
         "Python:normalize.py:_every_counted_run_can_be_followed_by_its_character, _EVERY_COUNTED_RUN_CAN_BE_FOLLOWED_BY_ITS_CHARACTER": "5071d8faf3828a3f",
         "Python:normalize.py:_is_refinable": "faf670451ed17031",
         "Python:normalize.py:_refine_counted_runs": "9114c6e10b760ea3",
         "Python:normalize.py:_refined_copy": "fb014298ddcdc87e",
-        "Python:normalize.py:_refined_way": "62534faf605ec445",
-        "Python:normalize.py:_unfollowed_runs": "55dadb2112af5d3e"
+        "Python:normalize.py:_refined_way": "62534faf605ec445"
       }
     },
     "Python:normalize.py:_REPEATED": {
@@ -19383,7 +19419,7 @@
       "rounds": 1,
       "read": {
         "Python:check_dead_code.py:_KEPT_THOUGH_DEAD": "72d4e0179f1579ea",
-        "mentions:OpenProvisionalAction": "dec4b94788203580"
+        "mentions:OpenProvisionalAction": "db169e7385a3d062"
       }
     },
     "Python:normalize.py:_SPLIT_OVERLAPS": {
@@ -19391,9 +19427,9 @@
       "rounds": 1,
       "read": {
         "Python:normalize.py:_PHASES": "20fdc4e4a1189ef1",
-        "Python:normalize.py:_merge_gate_peeks": "0f4dbeaacbcbf3de",
+        "Python:normalize.py:_merge_gate_peeks": "ce5af352c894c25e",
         "Python:normalize.py:_no_choice_ways_partially_overlap, _NO_CHOICE_WAYS_PARTIALLY_OVERLAP": "af9fa58b6df868fc",
-        "Python:normalize.py:_split_overlapping_ways": "fe7b3a2aa5cd5458",
+        "Python:normalize.py:_split_overlapping_ways": "39bff9b85169787d",
         "mentions:_SPLIT_OVERLAPS": "6e142b2eb68f2ee5"
       }
     },
@@ -19484,7 +19520,7 @@
       "read": {
         "Python:ir.py:kept_for": "b5b9fca78bce60ab",
         "Python:normalize.py:_accepted_spaces": "dd52b3c5bf9655e9",
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
         "Python:normalize.py:_leaf_tables": "6b020a3b5a1a2a98",
         "Python:normalize.py:_split_ways": "a15f2f770b94a75a",
         "mentions:_TABLES": "5c854b497a089752"
@@ -19586,11 +19622,11 @@
         "Python:ir.py:kept_for": "b5b9fca78bce60ab",
         "Python:normalize.py:_MOVES_NOTHING": "4e79de96768ae8e5",
         "Python:normalize.py:_actions_worked_out": "eb45b61117ee32a7",
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
         "Python:normalize.py:_leaf_tables": "6b020a3b5a1a2a98",
         "Python:normalize.py:_took_one_character": "e590e39a0a6c2573",
         "Python:normalize.py:after_action": "7b89d49062e752ff",
-        "Python:spaces.py:after": "46f802e940916cf8",
+        "Python:spaces.py:after": "c2d59dba314ff7d2",
         "Python:spaces.py:reached_by": "946a6634fc0dd9aa",
         "mentions:_WHERE_AN_ACTION_LEAVES_A_PARSE": "475a51820ccf4d41"
       }
@@ -19600,8 +19636,7 @@
       "rounds": 1,
       "read": {
         "Python:ir.py:kept_for": "b5b9fca78bce60ab",
-        "Python:normalize.py:after_action": "7b89d49062e752ff",
-        "Python:spaces.py:after": "46f802e940916cf8"
+        "Python:normalize.py:after_action": "7b89d49062e752ff"
       }
     },
     "Python:normalize.py:_WINDOW_DEPTH_CHANGES_OF_BODY": {
@@ -19673,9 +19708,9 @@
       "own": "ddc0e423f868ec6d:3ae3f4a734741b77",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_gated_by": "bbbb366de278712d",
-        "Python:normalize.py:_ways_consuming_by_themselves": "dd28ae6ac8d27eb2",
-        "Python:spaces.py:SubSpace.under": "aeb6a8a5e0f724ad"
+        "Python:normalize.py:_accepted_way": "cf7b7ca7b70b0d7f",
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd",
+        "Python:normalize.py:_ways_consuming_by_themselves": "dd28ae6ac8d27eb2"
       }
     },
     "Python:normalize.py:_accepted_body": {
@@ -19683,18 +19718,17 @@
       "rounds": 1,
       "read": {
         "Python:ir.py:Question": "3b36f7e97042a0ba",
-        "Python:normalize.py:_accepted_way": "cf7b7ca7b70b0d7f",
+        "Python:normalize.py:_ALTERNATIVES": "64580ff56a707272",
         "Python:normalize.py:_denoted_peek_spans, _PEEK_SPANS": "02c856eea3508c7d",
         "Python:normalize.py:_peek_spans": "9cea556449249745",
-        "Python:spaces.py:SubSpace": "85679b12431753d7"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17"
       }
     },
     "Python:normalize.py:_accepted_characters": {
       "own": "e78323d887674d75:b351648e5ba01a12",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:ANY_CHARACTER": "ce8f60993ea826da",
-        "Python:spaces.py:characters": "be25eee1a53474e3"
+        "Python:normalize.py:_denoted_peek_spans, _PEEK_SPANS": "02c856eea3508c7d"
       }
     },
     "Python:normalize.py:_accepted_part": {
@@ -19711,7 +19745,7 @@
       "read": {
         "Python:normalize.py:_accepted_part": "9881a4bc6e55fc1f",
         "Python:normalize.py:_is_nullable": "5a0c43c0d9bd6fed",
-        "Python:spaces.py:SubSpace": "85679b12431753d7"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17"
       }
     },
     "Python:normalize.py:_accepted_past": {
@@ -19763,6 +19797,14 @@
         "Python:normalize.py:_peek_spans": "9cea556449249745",
         "Python:normalize.py:_peeked_admits": "c58a829263e64b4f",
         "Python:normalize.py:_refused_admits": "104c70561722ff77"
+      }
+    },
+    "Python:normalize.py:_admitted_by": {
+      "own": "750b17022e2373e4:a895951db0811ec9",
+      "rounds": 1,
+      "read": {
+        "Python:normalize.py:_admits": "a5002eb1d3346138",
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17"
       }
     },
     "Python:normalize.py:_after_actions": {
@@ -19854,14 +19896,14 @@
       "read": {}
     },
     "Python:normalize.py:_asked_where_entered": {
-      "own": "ecba4b91bbbff486:e4c86e3f8502673a",
+      "own": "b8981f8a474df61e:9fdbfd1f56e76cd9",
       "rounds": 1,
       "read": {
         "Python:ir.py:fixed_point": "c40325cc69040c3a",
         "Python:normalize.py:_entered_by_name": "e28a53cb98dc7057",
         "Python:normalize.py:_entered_in": "3d31ce13df7db6e1",
         "Python:normalize.py:_first_call_of_way": "86eaf51cf6454d3c",
-        "Python:normalize.py:_gated_by": "bbbb366de278712d"
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd"
       }
     },
     "Python:normalize.py:_asked_where_it_sits": {
@@ -19877,8 +19919,8 @@
       "own": "a5ddc213af2dfe85:d99f87d82d87b39b",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_split_overlapping_ways": "fe7b3a2aa5cd5458",
-        "callers:_atoms": "1ab3e08603fa7b3b"
+        "Python:normalize.py:_split_overlapping_ways": "39bff9b85169787d",
+        "callers:_atoms": "46580c020122f78d"
       }
     },
     "Python:normalize.py:_behind_admits": {
@@ -20109,16 +20151,16 @@
       }
     },
     "Python:normalize.py:_consumed": {
-      "own": "c7aeaa05936eee46:c9559c8b431f618e",
-      "rounds": 1,
+      "own": "ea582649c2fe3930:c12426ca279e76ce",
+      "rounds": 2,
       "read": {
         "Python:check_dead_code.py:_KEPT_THOUGH_DEAD": "72d4e0179f1579ea",
         "Python:normalize.py:_entry_and_exit_spaces": "d7c4a9ef4e47dcb7",
-        "Python:normalize.py:_taken_apart": "52a6ecd8e9dab8e7",
         "Python:normalize.py:_took_a_limited_run": "61413afb73fa5ad3",
         "Python:normalize.py:_took_a_run": "23b81f8010f0df62",
         "Python:normalize.py:_took_a_trimmed_run": "8d8608e350704a50",
         "Python:normalize.py:_took_one_character": "e590e39a0a6c2573",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
         "callers:_consumed": "fd901e6c37270473"
       }
     },
@@ -20139,12 +20181,18 @@
         "Python:normalize.py:_one_count": "d9833fd1ccdadc26"
       }
     },
+    "Python:normalize.py:_dead_ways_dropped_once": {
+      "own": "957d6e71ec3f5e7a:d3f243f197fd389b",
+      "rounds": 1,
+      "read": {
+        "Python:normalize.py:_without_dead_ways": "4afc20c302b58b25"
+      }
+    },
     "Python:normalize.py:_decided_ways": {
       "own": "e9ee96684d418bcc:8a5799507a77ebd2",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_ALTERNATIVES": "64580ff56a707272",
-        "Python:normalize.py:_split_overlapping_ways": "fe7b3a2aa5cd5458"
+        "Python:normalize.py:_split_overlapping_ways": "39bff9b85169787d"
       }
     },
     "Python:normalize.py:_denoted_peek_spans, _PEEK_SPANS": {
@@ -20210,9 +20258,7 @@
         "Python:ir.py:IS_CONSUMING": "068b44c5f2627cc1",
         "Python:ir.py:StartMustConsumeAction": "719187c46746f4b1",
         "Python:normalize.py:_TURN_ASKED_ABOUT": "d1becae014b55bf6",
-        "Python:normalize.py:_TURN_OPENED": "74eba538472f061e",
-        "Python:normalize.py:_flatten_ungated_call_trees": "43b0f03b08e7d0a3",
-        "callers:_does_ask_after_an_empty_turn": "19d23725791a3138"
+        "Python:normalize.py:_TURN_OPENED": "74eba538472f061e"
       }
     },
     "Python:normalize.py:_does_every_part_only_match_and_ask": {
@@ -20248,32 +20294,28 @@
       }
     },
     "Python:normalize.py:_does_reach_nothing": {
-      "own": "c0334f99779391e2:048cb4e00dafabc0",
-      "rounds": 1,
+      "own": "cc7269a726ff8f05:048cb4e00dafabc0",
+      "rounds": 2,
       "read": {
-        "Python:ir.py:AlternativeState": "d0fd04d960b24316",
-        "Python:normalize.py:_ALTERNATIVES": "64580ff56a707272",
         "Python:normalize.py:_first_call_of_way": "86eaf51cf6454d3c",
-        "Python:normalize.py:_gated_by": "bbbb366de278712d"
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd"
       }
     },
     "Python:normalize.py:_does_read_none_of_the_forbidden": {
       "own": "36ac4f070b35be24:027ade3d259fe457",
-      "rounds": 3,
+      "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "Python:interpreter.py:_does_gate_hold": "50a55afac17b9901",
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:interpreter.py:_try_char": "e810e324b6f8e251",
         "Python:interpreter.py:_try_invalid": "ebe0a7049024ade3",
         "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
         "Python:interpreter.py:_try_range": "9586b17b6a5cce74",
         "Python:interpreter.py:_try_set": "614409e8e8c1b6dd",
         "Python:ir.py:SetForbiddenAction": "94ca0db15476d356",
+        "Python:normalize.py:_accepted_part": "9881a4bc6e55fc1f",
         "Python:normalize.py:_admits": "a5002eb1d3346138",
-        "Python:spaces.py:SubSpace": "85679b12431753d7",
-        "callers:_is_forbidden_here": "393286aa330f95dc",
-        "callers:_try_probe": "3ecca70741fe70bd"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17",
+        "callers:_is_forbidden_here": "393286aa330f95dc"
       }
     },
     "Python:normalize.py:_does_read_nothing_the_write_writes": {
@@ -20350,9 +20392,9 @@
     },
     "Python:normalize.py:_entered_by_matching": {
       "own": "81e4cdd648ab6858:98920496985ed51c",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:ir.py:AlternativeState": "d0fd04d960b24316",
         "Python:normalize.py:_referenced_from": "e4f0905327d49bf7"
       }
@@ -20366,10 +20408,10 @@
         "Python:annotated2ir.py:RESUMES": "8299002c575b4ba8",
         "Python:ir.py:RECOVER": "2a09947e40de4325",
         "Python:ir.py:ROOT": "dbede7881f48a6d2",
+        "Python:ir.py:entry": "679d218093b209ee",
         "Python:normalize.py:_cleaned": "652f26463e17ba9c",
-        "Python:normalize.py:_merged": "493368b643d3d1eb",
         "Python:normalize.py:_spliced": "87e59fe830967220",
-        "callers:_entered_by_name": "8b4374814196c202"
+        "callers:_entered_by_name": "2914c096b6bcf089"
       }
     },
     "Python:normalize.py:_entered_by_parts": {
@@ -20383,12 +20425,12 @@
       }
     },
     "Python:normalize.py:_entered_in": {
-      "own": "46fb1359d23da0b3:3d31ce13df7db6e1",
-      "rounds": 1,
+      "own": "d047f8a71b900404:3d31ce13df7db6e1",
+      "rounds": 2,
       "read": {
         "Python:normalize.py:_Entered": "4670680c74368f50",
-        "Python:normalize.py:_gated_by": "bbbb366de278712d",
-        "Python:spaces.py:SubSpace": "85679b12431753d7"
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd",
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17"
       }
     },
     "Python:normalize.py:_entered_unconsumed": {
@@ -20406,11 +20448,10 @@
       }
     },
     "Python:normalize.py:_entry_and_exit_spaces": {
-      "own": "19aa4b55712edb43:d7c4a9ef4e47dcb7",
-      "rounds": 1,
+      "own": "39d843378d093b8d:d7c4a9ef4e47dcb7",
+      "rounds": 3,
       "read": {
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
-        "Python:normalize.py:_entered_by_matching": "98920496985ed51c",
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
         "Python:normalize.py:_entered_by_name": "e28a53cb98dc7057",
         "Python:normalize.py:_through_a_way": "2877f877241477f8"
       }
@@ -20469,7 +20510,7 @@
       "own": "79dc12c4b7b790ea:667c5b159bfdfb0a",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
         "Python:normalize.py:_decided_ways": "8a5799507a77ebd2",
         "Python:normalize.py:_every_consume_is_protected_by_a_gate, _EVERY_CONSUME_IS_PROTECTED_BY_A_GATE": "5fafa8bc1dd422ba",
         "Python:normalize.py:_ungated_ways": "346f826966c21337"
@@ -20486,10 +20527,10 @@
       "own": "b9ed445e8609ed30:5fafa8bc1dd422ba",
       "rounds": 1,
       "read": {
+        "Python:ir.py:LookGuard": "c40e6780a0e1e066",
         "Python:normalize.py:_LOOKED": "ec6e4f3fa0631cd7",
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
-        "Python:normalize.py:_guards_in_force": "c6537cdcd9155697",
-        "Python:normalize.py:_parts_of_way": "764712995f2fa591"
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
+        "Python:normalize.py:_guards_in_force": "c6537cdcd9155697"
       }
     },
     "Python:normalize.py:_every_counted_run_can_be_followed_by_its_character, _EVERY_COUNTED_RUN_CAN_BE_FOLLOWED_BY_ITS_CHARACTER": {
@@ -20532,7 +20573,7 @@
         "Grammar:yeast-spec-1.2.yaml:c-document-end": "00ca790e2403a9f7",
         "Grammar:yeast-spec-1.2.yaml:c-forbidden": "37f73ee2ef8fb236",
         "Grammar:yeast-spec-1.2.yaml:s-white": "f333d12e80f26594",
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:normalize.py:_is_bounded_question": "64a13951b63615b2"
       }
     },
@@ -20540,7 +20581,7 @@
       "own": "4776c39e391c154c:670047a0b12488e9",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
         "Python:normalize.py:_ONLY_MATCHES_AND_ASKS": "2f75be0f917dfea3",
         "Python:normalize.py:_forbidden_productions": "a10876ccae1be6c0"
@@ -20552,6 +20593,15 @@
       "read": {
         "Python:ir.py:IS_LOOKING_AHEAD": "519a89c788ebedef",
         "Python:ir.py:_LOOKS_AHEAD": "1720cc70815ceca9"
+      }
+    },
+    "Python:normalize.py:_every_gated_way_acts_first, _EVERY_GATED_WAY_ACTS_FIRST": {
+      "own": "61212adb373ee2fc:40d49eb39ba1a06d",
+      "rounds": 1,
+      "read": {
+        "Python:ir.py:AlternativeState": "d0fd04d960b24316",
+        "Python:normalize.py:_ALTERNATIVES": "64580ff56a707272",
+        "Python:normalize.py:_is_gated_with_no_action": "02aede78a7060bad"
       }
     },
     "Python:normalize.py:_every_guard_is_in_a_gate, _EVERY_GUARD_IS_IN_A_GATE": {
@@ -20578,16 +20628,18 @@
         "Python:normalize.py:_DOES_A_GATE_DECIDE": "623898c56161b081",
         "Python:normalize.py:_RunEnd": "db8be4cdb43aea05",
         "Python:normalize.py:_entered_in": "3d31ce13df7db6e1",
-        "Python:normalize.py:_gated_by": "bbbb366de278712d",
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd",
         "Python:normalize.py:_is_after_backtracked": "2250fdc878408ee0",
-        "Python:normalize.py:_is_end_backtracked": "77a43b60a09529e1"
+        "Python:normalize.py:_is_end_backtracked": "77a43b60a09529e1",
+        "Python:normalize.py:_items_end": "238877e5b0376850"
       }
     },
     "Python:normalize.py:_every_path_reaches_a_leaf_way, _EVERY_PATH_REACHES_A_LEAF_WAY": {
       "own": "0c18e1510da3700e:a59a3e49bbc39bef",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_gated_by": "bbbb366de278712d"
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd"
       }
     },
     "Python:normalize.py:_every_peek_is_a_character_set, _EVERY_PEEK_IS_A_CHARACTER_SET": {
@@ -20595,10 +20647,9 @@
       "rounds": 1,
       "read": {
         "Python:annotated2ir.py:_node": "871d95b5518467c6",
-        "Python:ir.py:IS_A_CHARACTER_SET": "893d75922d021c0c",
         "Python:ir.py:PEEKED": "e2e51eb904fae860",
         "Python:ir.py:PEEKS": "bb6cb5a795c24309",
-        "mentions:ExcludeAtAction": "b26b481236b74711"
+        "mentions:ExcludeAtAction": "17474e4f0c3c7210"
       }
     },
     "Python:normalize.py:_every_span_question_follows_its_run, _EVERY_SPAN_QUESTION_FOLLOWS_ITS_RUN": {
@@ -20694,6 +20745,20 @@
         "Python:normalize.py:_does_step_name": "6ce9bbe6e47c99d2"
       }
     },
+    "Python:normalize.py:_flatten_call_trees": {
+      "own": "1e8837264f734b23:aee5f7d4903fef34",
+      "rounds": 1,
+      "read": {
+        "Python:normalize.py:GUARD_CROSSES_ACTION": "fcfc2c28676a14cc",
+        "Python:normalize.py:_WAYS_SPLIT": "3e38dbe0fd9643d9",
+        "Python:normalize.py:_does_ask_after_an_empty_turn": "3cdc4bb727418540",
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd",
+        "Python:normalize.py:_may_cross_every": "a529445fabd12eca",
+        "Python:normalize.py:_peeks_merged": "02b3537442989efd",
+        "Python:normalize.py:_ungated_ways": "346f826966c21337",
+        "Python:normalize.py:_without_dead_ways": "4afc20c302b58b25"
+      }
+    },
     "Python:normalize.py:_flatten_called_alternations": {
       "own": "a879bf03188e1795:a070847019e1a351",
       "rounds": 1,
@@ -20714,18 +20779,6 @@
         "Python:normalize.py:_flattened_once": "408cbfa04d17dc65",
         "Python:normalize.py:_mint_continuations": "27c86e3f0c158c45",
         "mentions:_mint_continuations": "fe248d562847fb2c"
-      }
-    },
-    "Python:normalize.py:_flatten_ungated_call_trees": {
-      "own": "9f3254f2dc36d228:43b0f03b08e7d0a3",
-      "rounds": 1,
-      "read": {
-        "Python:normalize.py:GUARD_CROSSES_ACTION": "fcfc2c28676a14cc",
-        "Python:normalize.py:_ALTERNATIVES": "64580ff56a707272",
-        "Python:normalize.py:_WAYS_SPLIT": "3e38dbe0fd9643d9",
-        "Python:normalize.py:_does_ask_after_an_empty_turn": "3cdc4bb727418540",
-        "Python:normalize.py:_may_cross_every": "a529445fabd12eca",
-        "Python:normalize.py:_ungated_ways": "346f826966c21337"
       }
     },
     "Python:normalize.py:_flattened": {
@@ -20783,9 +20836,9 @@
       "read": {
         "Python:normalize.py:_entered_by_matching": "98920496985ed51c",
         "Python:normalize.py:_entered_by_name": "e28a53cb98dc7057",
-        "Python:spaces.py:COMPLETE": "6dde597145770392",
+        "Python:spaces.py:COMPLETE": "81edebab5dde6271",
         "Python:spaces.py:NOWHERE": "087f48d4b49daa0c",
-        "Python:spaces.py:characters": "be25eee1a53474e3"
+        "Python:spaces.py:characters": "c625ec69eba67b07"
       }
     },
     "Python:normalize.py:_follows": {
@@ -20826,12 +20879,13 @@
       }
     },
     "Python:normalize.py:_forbidden_productions": {
-      "own": "8134c6cf19bfc212:a10876ccae1be6c0",
-      "rounds": 1,
+      "own": "ebb074604dc81eab:a10876ccae1be6c0",
+      "rounds": 2,
       "read": {
-        "Python:interpreter.py:_is_forbidden_here": "44cd9bd032a08497",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
+        "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
         "Python:normalize.py:_FORBIDDEN_NAMES": "4d9de74833711933",
-        "callers:_forbidden_productions": "986a9030ed556daa"
+        "Python:normalize.py:_mint_forbidden_probes": "a106ab12afe09e62"
       }
     },
     "Python:normalize.py:_forbids_a_copy": {
@@ -20840,27 +20894,29 @@
       "read": {}
     },
     "Python:normalize.py:_gate_for": {
-      "own": "df06377a9836aca3:b2b0c580a1322750",
+      "own": "df06377a9836aca3:341a7c3c33ea484e",
       "rounds": 1,
       "read": {
+        "Python:normalize.py:_COMPARES": "24b77a52f9744370",
         "Python:normalize.py:_admits": "a5002eb1d3346138",
         "Python:normalize.py:_pinned": "8781ed5fb9332b92",
         "Python:normalize.py:_says": "cf355078e9e62050",
-        "Python:normalize.py:_split_overlapping_ways": "fe7b3a2aa5cd5458",
-        "Python:spaces.py:_every_ordering": "2e8d894b753a359a",
-        "callers:_gate_for": "1ab3e08603fa7b3b"
+        "Python:normalize.py:_split_overlapping_ways": "39bff9b85169787d",
+        "callers:_gate_for": "46580c020122f78d"
       }
     },
     "Python:normalize.py:_gated_by": {
-      "own": "1b83b76b64770fa2:bbbb366de278712d",
+      "own": "7693f8c53bd3b5d7:7d07ca1d078939dd",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
+        "Python:normalize.py:_admitted_by": "a895951db0811ec9",
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
+        "Python:normalize.py:_dead_ways_dropped_once": "d3f243f197fd389b",
         "Python:normalize.py:_does_reach_nothing": "048cb4e00dafabc0",
         "Python:normalize.py:_entered_in": "3d31ce13df7db6e1",
         "Python:normalize.py:_entry_and_exit_spaces": "d7c4a9ef4e47dcb7",
-        "Python:normalize.py:spaces_of_ways": "062220d4ebe9f088",
-        "callers:_gated_by": "6224298366ad7d8e"
+        "Python:normalize.py:_flatten_call_trees": "aee5f7d4903fef34",
+        "Python:normalize.py:spaces_of_ways": "062220d4ebe9f088"
       }
     },
     "Python:normalize.py:_gather_finite": {
@@ -20890,9 +20946,10 @@
       "own": "5655cd14c8c42e12:c6537cdcd9155697",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_PARTS_OF_WAY": "5a420bb9c7a5f3ef",
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
-        "Python:normalize.py:_parts_of_way": "764712995f2fa591"
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
+        "Python:normalize.py:_every_consume_is_protected_by_a_gate, _EVERY_CONSUME_IS_PROTECTED_BY_A_GATE": "5fafa8bc1dd422ba",
+        "Python:normalize.py:_parts_of_way": "764712995f2fa591",
+        "callers:_guards_in_force": "435d5de5e96eafc1"
       }
     },
     "Python:normalize.py:_hands_a_finite_argument": {
@@ -20933,12 +20990,10 @@
       "own": "f1ea9ec49fb04a29:d1bcc502a095f84a",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
-        "Python:interpreter.py:_try_did_consume_since_open": "8f7dfdf520fff958",
-        "Python:interpreter.py:_try_did_fill_span": "ced3daed59d4fc7b",
-        "Python:interpreter.py:_try_look_behind": "070de21de73c628c",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
         "Python:interpreter.py:_try_way": "d5ec52d94040dc84",
+        "Python:normalize.py:_guard_past_an_action_at": "fab3009606fccb0a",
         "Python:normalize.py:_no_guard_comes_past_an_action, _NO_GUARD_COMES_PAST_AN_ACTION": "0b8a63c1f6df2edc"
       }
     },
@@ -21059,6 +21114,11 @@
         "Python:normalize.py:_placed": "81d17cfc9f13d242"
       }
     },
+    "Python:normalize.py:_is_gated_with_no_action": {
+      "own": "fec0b7932129cd44:02aede78a7060bad",
+      "rounds": 3,
+      "read": {}
+    },
     "Python:normalize.py:_is_less_equal_admits, _ADMITS": {
       "own": "fbdf6de9a95c10e2:823929940ff956c9",
       "rounds": 1,
@@ -21150,7 +21210,7 @@
       "read": {
         "Python:ir.py:kept_for": "b5b9fca78bce60ab",
         "Python:normalize.py:_accepted_spaces": "dd52b3c5bf9655e9",
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
         "Python:normalize.py:_split_ways": "a15f2f770b94a75a"
       }
     },
@@ -21190,11 +21250,11 @@
       "read": {
         "Grammar:yeast-spec-1.2.yaml:c-indentation-indicator": "df0860f830482736",
         "Grammar:yeast-spec-1.2.yaml:ns-dec-digit": "72b42c6a759cdc39",
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_binding": "10ff2dcc41c021d5",
         "Python:interpreter.py:_try_write": "093ec39baaca4bd7",
         "Python:normalize.py:_LOWERED_BIND": "d6119e203d8ae070",
-        "mentions:BindTree": "66f7fdf0a0c785c5"
+        "mentions:BindTree": "f14aad9b69acc177"
       }
     },
     "Python:normalize.py:_lower_char_sets": {
@@ -21215,12 +21275,14 @@
       "own": "3eb62541801ec892:6732ca3cade59085",
       "rounds": 1,
       "read": {
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_close_committed": "95d022a500db5884",
         "Python:interpreter.py:_try_committed": "fc9e521f2bedb7df",
         "Python:interpreter.py:_try_open_committed": "ded778cb9fd84567",
+        "Python:normalize.py:_LOWERED_COMMIT": "bf7083857650df43",
         "Python:normalize.py:_Namer.pair": "ff4a048b01c3e18c",
         "Python:normalize.py:_lowered_commit": "6dee751cc2e4a23d",
-        "mentions:PushMessageAction": "fb1d35a4713a82e1"
+        "mentions:PushMessageAction": "971feaae2fdbc519"
       }
     },
     "Python:normalize.py:_lower_continuations_into_conflicts": {
@@ -21251,8 +21313,7 @@
         "Python:interpreter.py:_try_alternation": "61dc7b5c5575ebb9",
         "Python:interpreter.py:_try_optional": "58088208b8af67cb",
         "Python:normalize.py:_LOWERED_OPTIONAL": "af43f82ce2fefd0a",
-        "mentions:AltTree": "732dbc18a0c04b84",
-        "mentions:OptTree": "fd45b964d4960d71"
+        "mentions:OptTree": "a74a32aa05baa8d0"
       }
     },
     "Python:normalize.py:_lower_runs": {
@@ -21351,30 +21412,22 @@
       }
     },
     "Python:normalize.py:_merge_gate_peeks": {
-      "own": "37c90701e2cec3a2:0f4dbeaacbcbf3de",
+      "own": "a115e573fa1af2ae:ce5af352c894c25e",
       "rounds": 1,
       "read": {
-        "Python:ir.py:EndOfStreamGuard": "f334a87cf1205af2",
-        "Python:ir.py:LookGuard": "c40e6780a0e1e066",
-        "Python:ir.py:NegLookGuard": "2df946eb5c4e0cbf",
-        "Python:ir.py:_LOOKS_AHEAD": "1720cc70815ceca9",
-        "Python:normalize.py:_LOOKED": "ec6e4f3fa0631cd7"
+        "Python:normalize.py:_WAYS_RETOLD": "53cc79df6051dc37",
+        "Python:normalize.py:_peeks_merged": "02b3537442989efd"
       }
     },
     "Python:normalize.py:_merged": {
       "own": "f979d77ee27eab1e:493368b643d3d1eb",
       "rounds": 1,
       "read": {
-        "Python:ir.py:Node.renamed": "fc0931b690bef430",
         "Python:ir.py:Prod": "b4d38ce9e78d874c",
         "Python:ir.py:_renamed": "2d7ea2849c8c2ca8",
-        "Python:normalize.py:_cleaned": "652f26463e17ba9c",
-        "Python:normalize.py:_entered_by_name": "e28a53cb98dc7057",
         "Python:normalize.py:_grouped": "f2b2458bd6a395d3",
         "Python:normalize.py:_pairs_blanked": "d8a618f89ce52c0d",
-        "Python:normalize.py:_pairs_written": "7319818a31b2a798",
-        "callers:_merged": "408c869a89535df4",
-        "mentions:Prod": "55916c0f1f143cbb"
+        "Python:normalize.py:_pairs_written": "7319818a31b2a798"
       }
     },
     "Python:normalize.py:_mint_call_states": {
@@ -21404,16 +21457,13 @@
       }
     },
     "Python:normalize.py:_mint_forbidden_probes": {
-      "own": "870bd34e0aa2736d:a106ab12afe09e62",
-      "rounds": 1,
+      "own": "8e755c09ac7ec49e:a106ab12afe09e62",
+      "rounds": 3,
       "read": {
-        "Grammar:yeast-spec-1.2.yaml:c-directives-end": "492ca1ffe5018b7c",
-        "Grammar:yeast-spec-1.2.yaml:c-forbidden": "37f73ee2ef8fb236",
-        "Grammar:yeast-spec-1.2.yaml:l-explicit-document": "2d283ac755b082f2",
+        "Python:interpreter.py:_is_forbidden_here": "910fe02d45b0628d",
         "Python:interpreter.py:_try_probe": "a2d1ca35978b743e",
         "Python:normalize.py:_UNTOKENED": "0832b7443ee367ed",
-        "Python:normalize.py:_forbidden_productions": "a10876ccae1be6c0",
-        "mentions:c-directives-end": "d18cdbf374c08e3b"
+        "Python:normalize.py:_forbidden_productions": "a10876ccae1be6c0"
       }
     },
     "Python:normalize.py:_mint_guard_states": {
@@ -21520,7 +21570,7 @@
         "Python:normalize.py:_decided_ways": "8a5799507a77ebd2",
         "Python:normalize.py:_does_the_same": "f58059763b739b5b",
         "Python:normalize.py:_entered_in": "3d31ce13df7db6e1",
-        "Python:normalize.py:_gated_by": "bbbb366de278712d",
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd",
         "Python:normalize.py:_is_less_equal_admits, _ADMITS": "823929940ff956c9",
         "Python:normalize.py:_spaces_paths_enter_ways_in": "21f40eb78f7b1a66",
         "Python:spaces.py:GuardAnswers": "1d71225bd2ea148c"
@@ -21567,8 +21617,8 @@
       "own": "c6c81710f0c86add:45246a98bd9970f5",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
-        "callers:_ns_answers": "04e4ae2d6e9b7eac"
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
+        "callers:_ns_answers": "6c6d55b65e7d0ab3"
       }
     },
     "Python:normalize.py:_offered_ways, _OFFERED_WAYS": {
@@ -21665,11 +21715,24 @@
         "Python:normalize.py:_asked_through_a_call": "9a685c2a79016f7d"
       }
     },
+    "Python:normalize.py:_peeks_merged": {
+      "own": "f6c6ea0d40f25584:02b3537442989efd",
+      "rounds": 1,
+      "read": {
+        "Python:interpreter.py:_try_set": "614409e8e8c1b6dd",
+        "Python:ir.py:EndOfStreamGuard": "f334a87cf1205af2",
+        "Python:ir.py:LookGuard": "c40e6780a0e1e066",
+        "Python:ir.py:NegLookGuard": "2df946eb5c4e0cbf",
+        "Python:ir.py:_LOOKS_AHEAD": "1720cc70815ceca9",
+        "Python:normalize.py:_DOES_ASK_FOR_THE_END": "8ef82c3c96c4dc88",
+        "Python:normalize.py:_LOOKED": "ec6e4f3fa0631cd7"
+      }
+    },
     "Python:normalize.py:_pinned": {
       "own": "1aebb47a55626f78:8781ed5fb9332b92",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
-        "Python:normalize.py:_gate_for": "b2b0c580a1322750"
+        "Python:normalize.py:_gate_for": "341a7c3c33ea484e"
       }
     },
     "Python:normalize.py:_placed": {
@@ -21761,7 +21824,7 @@
         "Python:interpreter.py:_indent": "5d4ee27a39512ba0",
         "Python:normalize.py:_MOVES_NOTHING": "4e79de96768ae8e5",
         "Python:spaces.py:TOP": "a454e832770bf912",
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88"
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f"
       }
     },
     "Python:normalize.py:_pushed_level": {
@@ -22032,11 +22095,9 @@
       "own": "c1a2d56979afa43a:d7d7e1703f0b973f",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
         "Python:interpreter.py:_try_no_char": "a6c416dd811facba",
-        "Python:ir.py:ConsumeNoCharAction": "aeccad34c6dd60f9",
         "Python:normalize.py:_spanned_run": "981ed98f9279b741",
-        "mentions:ConsumeNoCharAction": "ec43639f42db5a48"
+        "mentions:ConsumeNoCharAction": "923c862644350e0f"
       }
     },
     "Python:normalize.py:_spans_node": {
@@ -22045,10 +22106,8 @@
       "read": {
         "Python:chars.py:merged_spans": "2214d30e981bb4b0",
         "Python:ir.py:CharSet": "5861ca1098dcf888",
-        "Python:normalize.py:_as_char_set": "6e195461ec7131e1",
-        "Python:normalize.py:_gate_for": "b2b0c580a1322750",
-        "Python:normalize.py:_taking": "b2c4d33baf9b9758",
-        "callers:_spans_node": "73f320f854af763c"
+        "Python:normalize.py:_CHARACTER_QUESTIONS": "5b19ef19492ceb98",
+        "mentions:CharSet": "45502ed2486ebdeb"
       }
     },
     "Python:normalize.py:_specialized": {
@@ -22068,9 +22127,9 @@
     },
     "Python:normalize.py:_specialized_case": {
       "own": "049d7ffcfdac0541:bf11fdc19295fe3a",
-      "rounds": 3,
+      "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:ir.py:FINITE_PARAMS": "1dfead8a0c3adfa9"
       }
     },
@@ -22120,13 +22179,13 @@
       }
     },
     "Python:normalize.py:_split_overlapping_ways": {
-      "own": "2d857dad85a5eb72:fe7b3a2aa5cd5458",
+      "own": "60b282e8466d184b:39bff9b85169787d",
       "rounds": 1,
       "read": {
         "Python:normalize.py:_atoms": "d99f87d82d87b39b",
         "Python:normalize.py:_does_the_same": "f58059763b739b5b",
-        "Python:normalize.py:_gate_for": "b2b0c580a1322750",
-        "Python:normalize.py:_taking": "b2c4d33baf9b9758"
+        "Python:normalize.py:_gate_for": "341a7c3c33ea484e",
+        "Python:normalize.py:_taking": "0825686014eba637"
       }
     },
     "Python:normalize.py:_split_parts": {
@@ -22179,10 +22238,8 @@
       "read": {
         "Grammar:yeast-spec-1.2.yaml:nb-json": "9e3fa5692c2a8ddf",
         "Python:interpreter.py:_is_only_the_mark": "1ce2753ab8479cf4",
-        "Python:normalize.py:_BYTE_ORDER_MARK_SPANS": "22be7dc1dbeecce4",
-        "Python:normalize.py:_LINE_BREAK_SPANS": "8241171bc99d0a7c",
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
-        "callers:_taken_apart": "04e4ae2d6e9b7eac"
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
+        "callers:_taken_apart": "6c6d55b65e7d0ab3"
       }
     },
     "Python:normalize.py:_taken_spans": {
@@ -22194,14 +22251,16 @@
       }
     },
     "Python:normalize.py:_taking": {
-      "own": "69af5a48feee8908:b2c4d33baf9b9758",
-      "rounds": 1,
+      "own": "5d14b7275dcf1b26:0825686014eba637",
+      "rounds": 2,
       "read": {
         "Python:interpreter.py:_try_span": "37be51e547b28180",
         "Python:ir.py:CONSUMING": "473f134788332a69",
+        "Python:ir.py:ConsumeLimitedSpanAction": "4112c0c28f689b4e",
         "Python:ir.py:ConsumeSpanAction": "464f4e11404ffad1",
         "Python:normalize.py:_IS_PEELED": "8c566c40c5574a0b",
-        "Python:normalize.py:_SET_TAKEN": "4be3b9c546a7d13a"
+        "Python:normalize.py:_SET_TAKEN": "4be3b9c546a7d13a",
+        "Python:normalize.py:_peek_spans": "9cea556449249745"
       }
     },
     "Python:normalize.py:_through_a_way": {
@@ -22223,17 +22282,18 @@
       }
     },
     "Python:normalize.py:_took_a_limited_run": {
-      "own": "cddeda5e8c52183c:61413afb73fa5ad3",
+      "own": "e3528b6b5c418957:61413afb73fa5ad3",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_consumed": "c9559c8b431f618e"
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
+        "Python:spaces.py:TOP": "a454e832770bf912"
       }
     },
     "Python:normalize.py:_took_a_run": {
       "own": "e4aff0d422a74b14:23b81f8010f0df62",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
         "Python:normalize.py:_taken_spans": "33c18af1689b68ae",
         "Python:spaces.py:TOP": "a454e832770bf912"
       }
@@ -22244,7 +22304,7 @@
       "read": {
         "Python:chars.py:subtracted_spans": "322b0f0184444667",
         "Python:ir.py:ConsumeTrimmedSpanAction": "e6903bcee49892f2",
-        "Python:normalize.py:_consumed": "c9559c8b431f618e"
+        "Python:normalize.py:_consumed": "c12426ca279e76ce"
       }
     },
     "Python:normalize.py:_took_no_character": {
@@ -22260,8 +22320,7 @@
       "rounds": 1,
       "read": {
         "Python:ir.py:ConsumeCharAction": "6ff4362c1cce36cd",
-        "Python:normalize.py:_AFTER_ACTION": "9527998d9250e8d7",
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
+        "Python:normalize.py:_consumed": "c12426ca279e76ce",
         "callers:_took_one_character": "e3b0c44298fc1c14",
         "mentions:_took_one_character": "feb2a907f2d7c37e"
       }
@@ -22282,12 +22341,12 @@
       "own": "cfc30d57bb743d0d:346f826966c21337",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_asked_where_entered": "e4c86e3f8502673a",
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
         "Python:normalize.py:_decided_ways": "8a5799507a77ebd2",
         "Python:normalize.py:_every_conditional_way_is_gated, _EVERY_CONDITIONAL_WAY_IS_GATED": "667c5b159bfdfb0a",
         "Python:normalize.py:_every_ungated_way_has_actions_or_a_call, _EVERY_UNGATED_WAY_HAS_ACTIONS_OR_A_CALL": "a60934fd8f3f6e9b",
-        "Python:normalize.py:_flatten_ungated_call_trees": "43b0f03b08e7d0a3",
-        "callers:_ungated_ways": "b238003685393bc9"
+        "Python:normalize.py:_flatten_call_trees": "aee5f7d4903fef34",
+        "callers:_ungated_ways": "8772f6d60c4f7759"
       }
     },
     "Python:normalize.py:_unheld": {
@@ -22413,6 +22472,14 @@
         "callers:_with_pair": "9c5ac58d484dd7d5"
       }
     },
+    "Python:normalize.py:_without_dead_ways": {
+      "own": "54d50bc6dd4f2f7f:4afc20c302b58b25",
+      "rounds": 2,
+      "read": {
+        "Python:normalize.py:_asked_where_entered": "9fdbfd1f56e76cd9",
+        "Python:normalize.py:_dead_ways_dropped_once": "d3f243f197fd389b"
+      }
+    },
     "Python:normalize.py:_wrote_a_variable": {
       "own": "0e88e1de932643e0:2621d9a7f2a8f28b",
       "rounds": 1,
@@ -22426,7 +22493,7 @@
       "rounds": 1,
       "read": {
         "Python:normalize.py:_AFTER_ACTION": "9527998d9250e8d7",
-        "Python:spaces.py:after": "46f802e940916cf8"
+        "Python:spaces.py:after": "c2d59dba314ff7d2"
       }
     },
     "Python:normalize.py:invariant_faults": {
@@ -22461,7 +22528,7 @@
       "read": {
         "Python:check_normalize.py:_spaces_held": "ff4cd2b2c0d65365",
         "Python:ir.py:AlternativeState": "d0fd04d960b24316",
-        "Python:normalize.py:_gated_by": "bbbb366de278712d",
+        "Python:normalize.py:_gated_by": "7d07ca1d078939dd",
         "Python:normalize.py:_through_a_way": "2877f877241477f8"
       }
     },
@@ -24483,8 +24550,8 @@
       "own": "bcd835cb821bbdbc:5c25a3790324adf6",
       "rounds": 1,
       "read": {
-        "Python:converge_prose.py:_calling": "bafc1350cfe63c8e",
-        "mentions:TaskResult": "43449e535b96ef39"
+        "Python:converge_prose.py:_calling": "9441b26fc91e16f3",
+        "mentions:TaskResult": "ca9822fb3a4bef87"
       }
     },
     "Python:settling_state.py:UNEXAMINED": {
@@ -24762,12 +24829,10 @@
       }
     },
     "Python:spaces.py": {
-      "own": "e988c7d15cef5eef:78a08af0395fbd48",
+      "own": "e988c7d15cef5eef:c2fba58f074fbbed",
       "rounds": 1,
       "read": {
-        "Python:chars.py:intersected_spans": "dc801a17e65e83ce",
         "Python:chars.py:merged_spans": "2214d30e981bb4b0",
-        "Python:chars.py:subtracted_spans": "322b0f0184444667",
         "Python:normalize.py:_admits": "a5002eb1d3346138"
       }
     },
@@ -24776,7 +24841,7 @@
       "rounds": 1,
       "read": {
         "Python:chars.py:MAX_CODEPOINT": "a6694ccdbae5cc59",
-        "mentions:InvalidSet": "be157d1808c2ce95"
+        "mentions:ALL_CHARACTERS": "75d1725e6dfccbdb"
       }
     },
     "Python:spaces.py:ANY_CHARACTER": {
@@ -24786,7 +24851,7 @@
         "Python:normalize.py:_accepted_body": "b38463f202f84788",
         "Python:normalize.py:_accepted_characters": "b351648e5ba01a12",
         "Python:spaces.py:ALL_CHARACTERS": "cdea37a83661fa48",
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
         "Python:spaces.py:held, _NONE": "326f765932e84b5f",
         "mentions:ANY_CHARACTER": "86877697b4b41038"
       }
@@ -24797,16 +24862,16 @@
       "read": {
         "Python:interpreter.py:_guard_answers_now": "803621b01b0a73cb",
         "Python:spaces.py:GuardAnswers": "1d71225bd2ea148c",
-        "mentions:AXES": "f91b236a3872cb84"
+        "mentions:AXES": "766ecff26dad9f0f"
       }
     },
     "Python:spaces.py:BOOKKEEPING_AXES": {
       "own": "ca1b906505d34e9b:51ecc035cd6f730a",
       "rounds": 1,
       "read": {
-        "Python:spaces.py": "78a08af0395fbd48",
+        "Python:spaces.py": "c2fba58f074fbbed",
         "Python:spaces.py:GuardAnswers": "1d71225bd2ea148c",
-        "mentions:BOOKKEEPING_AXES": "4d7b344f48aaba08"
+        "mentions:BOOKKEEPING_AXES": "a371f22c12f1b893"
       }
     },
     "Python:spaces.py:COMPARISON_AXES": {
@@ -24824,12 +24889,12 @@
       }
     },
     "Python:spaces.py:COMPLETE": {
-      "own": "31c1c015fdd99a4e:6dde597145770392",
+      "own": "3474fe30fd7d64c2:81edebab5dde6271",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:SubSpace": "85679b12431753d7",
         "Python:spaces.py:_ANYTHING": "a43b34deb55b8fb5",
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88"
+        "Python:spaces.py:_POSSIBLE": "0fcc5eeb7d9e296a",
+        "Python:spaces.py:_possible": "582b57824e3e4ef6"
       }
     },
     "Python:spaces.py:GuardAnswers": {
@@ -24846,14 +24911,14 @@
       "own": "61c42097dcef2ab8:767b762ad1a75663",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88"
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f"
       }
     },
     "Python:spaces.py:NOWHERE": {
       "own": "c42d7587678fd802:087f48d4b49daa0c",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:SubSpace": "85679b12431753d7"
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17"
       }
     },
     "Python:spaces.py:QUANTITIES": {
@@ -24863,18 +24928,18 @@
         "Python:interpreter.py:_compared_now": "a411174baa98a58b",
         "Python:spaces.py:COMPARISON_READS": "ffa1f613a2b7b597",
         "Python:spaces.py:_Quantities": "45224863115aefb3",
-        "mentions:COMPARISON_READS": "9c78b3904732bd28",
-        "mentions:QUANTITIES": "9c78b3904732bd28"
+        "mentions:COMPARISON_READS": "ddcaa916e8a07dff",
+        "mentions:QUANTITIES": "ddcaa916e8a07dff"
       }
     },
     "Python:spaces.py:SubSpace": {
-      "own": "ba0e4a1d02c9b839:85679b12431753d7",
+      "own": "1cb4f121190ef0c7:7a648d6559e87e17",
       "rounds": 1,
       "read": {
         "Python:spaces.py:NOWHERE": "087f48d4b49daa0c",
         "Python:spaces.py:_AT": "966c9c9bb872a7a7",
         "Python:spaces.py:_Characters": "6676ffe3b0081db3",
-        "Python:spaces.py:_joined": "7721c34b7651a8c9",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
         "Python:spaces.py:held, _NONE": "326f765932e84b5f"
       }
     },
@@ -24894,7 +24959,6 @@
       "own": "5a91e031aa6a342d:c311d4cae893b601",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:SubSpace": "85679b12431753d7",
         "Python:spaces.py:_joined": "7721c34b7651a8c9"
       }
     },
@@ -24902,7 +24966,6 @@
       "own": "b438c2f06307d6ac:1757a406f0a9e44f",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88",
         "Python:spaces.py:held, _NONE": "326f765932e84b5f"
       }
     },
@@ -24911,6 +24974,14 @@
       "rounds": 1,
       "read": {
         "Python:spaces.py:_dropped": "19dc6154a023c9e2"
+      }
+    },
+    "Python:spaces.py:SubSpace.characters_anywhere": {
+      "own": "9b070f244cbfd87c:b52d7d5cc2543200",
+      "rounds": 1,
+      "read": {
+        "Python:spaces.py:_joined": "7721c34b7651a8c9",
+        "Python:spaces.py:held, _NONE": "326f765932e84b5f"
       }
     },
     "Python:spaces.py:SubSpace.does_hold": {
@@ -24932,10 +25003,10 @@
       "rounds": 1,
       "read": {
         "Python:check_spaces.py:_WIDER": "22d7ae30a7de047a",
-        "Python:check_spaces.py:_check_guard_answers": "73b4d7cf33f3a17c",
+        "Python:check_spaces.py:_check_guard_answers": "e2de7b366fa9ac3c",
         "Python:spaces.py:_RANKS": "6af756a38f1af2ec",
         "Python:spaces.py:_guard_answers_at": "52914967dc4f684f",
-        "mentions:TOP": "7ab5edeafdb3487b"
+        "mentions:TOP": "00449107a5391e39"
       }
     },
     "Python:spaces.py:_ANYTHING": {
@@ -24948,20 +25019,29 @@
     },
     "Python:spaces.py:_AT": {
       "own": "0ed338d15e273445:966c9c9bb872a7a7",
-      "rounds": 2,
+      "rounds": 1,
       "read": {
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88"
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f"
+      }
+    },
+    "Python:spaces.py:_AT_THE_END_OF": {
+      "own": "e9bd047c9de5bdbb:a018e1bd6f3e7a8a",
+      "rounds": 1,
+      "read": {
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
+        "mentions:_AT_THE_END_OF": "5c50676fe02e5615"
       }
     },
     "Python:spaces.py:_Characters": {
-      "own": "e3fd2d5a107b02f2:6676ffe3b0081db3",
-      "rounds": 2,
+      "own": "ebda591c79cca56d:6676ffe3b0081db3",
+      "rounds": 1,
       "read": {
-        "Python:spaces.py:SubSpace": "85679b12431753d7",
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17",
         "Python:spaces.py:_INTERSECTED": "320deb74a89fcdcc",
         "Python:spaces.py:_KNOWN": "c5d36e53b99b35a5",
         "Python:spaces.py:_intersected": "38fd3cc5e2adbe66",
-        "Python:spaces.py:held, _NONE": "326f765932e84b5f"
+        "Python:spaces.py:held, _NONE": "326f765932e84b5f",
+        "mentions:_Characters": "2481f3debc3dfc44"
       }
     },
     "Python:spaces.py:_Characters.__bool__": {
@@ -24988,12 +25068,20 @@
       }
     },
     "Python:spaces.py:_HOLDING": {
-      "own": "7a3d115e9b174024:be3affe4972abd32",
+      "own": "5bf249c797f3d24b:be3affe4972abd32",
+      "rounds": 2,
+      "read": {
+        "Python:spaces.py:_holding": "1c0bd9fa481599e9"
+      }
+    },
+    "Python:spaces.py:_HOLDING_AT_THE_END": {
+      "own": "9218ed5c387ff531:08580cf827303d63",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:_Quantities": "45224863115aefb3",
-        "Python:spaces.py:_holding": "2d2614fea9b75f63",
-        "mentions:_HOLDING": "0545ebba6c9171e5"
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
+        "Python:spaces.py:_holding": "1c0bd9fa481599e9",
+        "Python:spaces.py:_quantified": "c14deb87ba2383c7",
+        "mentions:_HOLDING_AT_THE_END": "e4a40e456c9a7e4e"
       }
     },
     "Python:spaces.py:_INTERSECTED": {
@@ -25019,26 +25107,51 @@
         "Python:spaces.py:_Characters": "6676ffe3b0081db3"
       }
     },
+    "Python:spaces.py:_ONLY_AT_THE_END": {
+      "own": "9328de6ce70e5023:f77cd243f17399d4",
+      "rounds": 1,
+      "read": {
+        "Python:spaces.py:_ORDERINGS_OFF_A_LINE_START": "075da81330114a54",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f"
+      }
+    },
+    "Python:spaces.py:_ORDERINGS_OFF_A_LINE_START": {
+      "own": "84afe88f2ff3cbb9:075da81330114a54",
+      "rounds": 1,
+      "read": {
+        "Python:spaces.py:_every_ordering": "2e8d894b753a359a",
+        "Python:spaces.py:_quantified": "c14deb87ba2383c7"
+      }
+    },
+    "Python:spaces.py:_POSSIBLE": {
+      "own": "502d8446717c6e09:0fcc5eeb7d9e296a",
+      "rounds": 1,
+      "read": {
+        "Python:spaces.py:_ANYTHING": "a43b34deb55b8fb5",
+        "Python:spaces.py:_THE_END": "15e1b86f31fdd392",
+        "Python:spaces.py:held, _NONE": "326f765932e84b5f"
+      }
+    },
     "Python:spaces.py:_Quantities": {
       "own": "b47f2d25fc17e7dd:45224863115aefb3",
       "rounds": 1,
       "read": {
         "Python:normalize.py:_moved": "e22958c13655853d",
+        "Python:spaces.py:_quantified": "c14deb87ba2383c7",
         "Python:spaces.py:comparisons": "7763f2499b73b6c7",
-        "Python:spaces.py:reached_by": "946a6634fc0dd9aa",
-        "mentions:_Quantities": "7e78e2dc17e010d5"
+        "callers:_Quantities": "9d05417b995e77f7",
+        "mentions:_Quantities": "1db83562ed4235e2"
       }
     },
     "Python:spaces.py:_RANKS": {
       "own": "1b28bb2d3affa74e:6af756a38f1af2ec",
       "rounds": 1,
       "read": {
-        "mentions:_RANKS": "291fff2f42f87685",
-        "Python:check_spaces.py:_check_guard_answers": "73b4d7cf33f3a17c",
         "Python:check_spaces.py:_WIDER": "22d7ae30a7de047a",
-        "Python:spaces.py:_RANKS": "6af756a38f1af2ec",
-        "Python:spaces.py:_every_ordering": "2e8d894b753a359a",
-        "Python:spaces.py:_quantified": "c14deb87ba2383c7"
+        "Python:check_spaces.py:_check_guard_answers": "e2de7b366fa9ac3c",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
+        "Python:spaces.py:_quantified": "c14deb87ba2383c7",
+        "mentions:_RANKS": "291fff2f42f87685"
       }
     },
     "Python:spaces.py:_Spans": {
@@ -25049,16 +25162,26 @@
         "Python:chars.py:merged_spans": "2214d30e981bb4b0"
       }
     },
+    "Python:spaces.py:_THE_END": {
+      "own": "6b5d72e5f5663faf:15e1b86f31fdd392",
+      "rounds": 1,
+      "read": {
+        "Python:spaces.py:held, _NONE": "326f765932e84b5f"
+      }
+    },
     "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": {
-      "own": "ddd8cfeb592e2f98:ea3db6e6eb3c2d88",
+      "own": "cf8f72dcd3bdba53:cd8978d78a18f45f",
       "rounds": 1,
       "read": {
         "Grammar:yeast-spec-1.2.yaml:nb-char": "baac87f5425bd04f",
         "Grammar:yeast-spec-1.2.yaml:ns-char": "d686248b72710d53",
         "Grammar:yeast-spec-1.2.yaml:s-white": "f333d12e80f26594",
         "Python:check_spaces.py:_check_grammar": "ade33730642c4fa7",
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
-        "Python:interpreter.py:Emitter.try_consume": "6b00db6b9b9560ba"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
+        "Python:interpreter.py:Emitter.is_at_line_start": "e63881bd593f669f",
+        "Python:interpreter.py:Emitter.try_consume": "6b00db6b9b9560ba",
+        "Python:spaces.py:GuardAnswers": "1d71225bd2ea148c",
+        "Python:spaces.py:_every_ordering": "2e8d894b753a359a"
       }
     },
     "Python:spaces.py:_dropped": {
@@ -25071,7 +25194,7 @@
       }
     },
     "Python:spaces.py:_every_ordering": {
-      "own": "3b06c5c55ea17577:2e8d894b753a359a",
+      "own": "a517012b60bcfc1c:2e8d894b753a359a",
       "rounds": 1,
       "read": {
         "Grammar:yeast-spec-1.2.yaml:l-bare-document": "8c6bf6d9a91eecdc",
@@ -25080,6 +25203,7 @@
         "Python:interpreter.py:Emitter.try_consume": "6b00db6b9b9560ba",
         "Python:interpreter.py:_indent": "5d4ee27a39512ba0",
         "Python:spaces.py:_RANKS": "6af756a38f1af2ec",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
         "Python:spaces.py:_quantified": "c14deb87ba2383c7",
         "Python:spaces.py:comparisons": "7763f2499b73b6c7"
       }
@@ -25094,11 +25218,10 @@
       }
     },
     "Python:spaces.py:_holding": {
-      "own": "91236afc63332221:2d2614fea9b75f63",
-      "rounds": 2,
+      "own": "91236afc63332221:1c0bd9fa481599e9",
+      "rounds": 1,
       "read": {
         "Python:spaces.py:_Quantities": "45224863115aefb3",
-        "Python:spaces.py:_quantified": "c14deb87ba2383c7",
         "Python:spaces.py:comparisons": "7763f2499b73b6c7"
       }
     },
@@ -25117,27 +25240,37 @@
         "Python:spaces.py:held, _NONE": "326f765932e84b5f"
       }
     },
+    "Python:spaces.py:_possible": {
+      "own": "18e98d39132b5141:582b57824e3e4ef6",
+      "rounds": 1,
+      "read": {
+        "Python:spaces.py:SubSpace": "7a648d6559e87e17",
+        "Python:spaces.py:_intersected": "38fd3cc5e2adbe66"
+      }
+    },
     "Python:spaces.py:_quantified": {
       "own": "32662492d71fda9c:c14deb87ba2383c7",
       "rounds": 1,
       "read": {
-        "Python:spaces.py:_Quantities": "45224863115aefb3",
         "Python:spaces.py:_every_ordering": "2e8d894b753a359a",
-        "Python:spaces.py:_holding": "2d2614fea9b75f63",
-        "callers:_quantified": "ecc26c75306db5e8"
+        "Python:spaces.py:_holding": "1c0bd9fa481599e9",
+        "callers:_quantified": "cc93bce3f39cbdb4"
       }
     },
     "Python:spaces.py:after": {
-      "own": "1492ba0d117815e7:46f802e940916cf8",
-      "rounds": 2,
+      "own": "750b9c3f4ba5a65c:c2d59dba314ff7d2",
+      "rounds": 1,
       "read": {
-        "Python:spaces.py:_ANYTHING": "a43b34deb55b8fb5"
+        "Python:spaces.py:_ANYTHING": "a43b34deb55b8fb5",
+        "Python:spaces.py:_AT_THE_END_OF": "a018e1bd6f3e7a8a",
+        "Python:spaces.py:_THE_END": "15e1b86f31fdd392"
       }
     },
     "Python:spaces.py:characters": {
-      "own": "2e3d70368d40153b:be25eee1a53474e3",
+      "own": "761891c18e4743b1:c625ec69eba67b07",
       "rounds": 1,
       "read": {
+        "Python:spaces.py:_possible": "582b57824e3e4ef6",
         "Python:spaces.py:held, _NONE": "326f765932e84b5f"
       }
     },
@@ -25145,24 +25278,25 @@
       "own": "a96979261f9e8b6b:7763f2499b73b6c7",
       "rounds": 1,
       "read": {
-        "Python:check_spaces.py:_check_guard_answers": "73b4d7cf33f3a17c",
+        "Python:check_spaces.py:_check_guard_answers": "e2de7b366fa9ac3c",
         "Python:interpreter.py:_compared_now": "a411174baa98a58b",
         "Python:spaces.py:GuardAnswers": "1d71225bd2ea148c",
+        "Python:spaces.py:_Quantities": "45224863115aefb3",
         "Python:spaces.py:_every_ordering": "2e8d894b753a359a",
         "Python:spaces.py:_guard_answers_at": "52914967dc4f684f",
-        "Python:spaces.py:_holding": "2d2614fea9b75f63",
-        "callers:comparisons": "086bb439b5687dce"
+        "Python:spaces.py:_holding": "1c0bd9fa481599e9",
+        "callers:comparisons": "06f2afbb4ce9960d"
       }
     },
     "Python:spaces.py:guard_answers_in": {
-      "own": "c25f5f59cf8abe7f:72bcdaac3d804961",
-      "rounds": 3,
+      "own": "c25f5f59cf8abe7f:367123a2b540ec63",
+      "rounds": 1,
       "read": {
         "Python:check_normalize.py:_fixture_spaces_held": "7bc3654da7d63b84",
         "Python:normalize.py:after_action": "7b89d49062e752ff",
         "Python:spaces.py:_ANYTHING": "a43b34deb55b8fb5",
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88",
-        "Python:spaces.py:held, _NONE": "326f765932e84b5f"
+        "Python:spaces.py:held, _NONE": "326f765932e84b5f",
+        "callers:guard_answers_in": "dc4f8b07d39a0abe"
       }
     },
     "Python:spaces.py:held, _NONE": {
@@ -25178,30 +25312,29 @@
       "rounds": 1,
       "read": {
         "Python:chars.py:subtracted_spans": "322b0f0184444667",
-        "Python:spaces.py:characters": "be25eee1a53474e3"
+        "Python:normalize.py:_refused_admits": "104c70561722ff77",
+        "Python:spaces.py:ALL_CHARACTERS": "cdea37a83661fa48",
+        "Python:spaces.py:characters": "c625ec69eba67b07",
+        "callers:not_characters": "c184526c41358a9f"
       }
     },
     "Python:spaces.py:reached_by": {
       "own": "4322e800f7ecaf6c:946a6634fc0dd9aa",
       "rounds": 1,
       "read": {
-        "Python:normalize.py:_closed_a_turn": "92a3da9d871b5708",
-        "Python:normalize.py:_consumed": "c9559c8b431f618e",
-        "Python:normalize.py:_moved": "e22958c13655853d",
         "Python:spaces.py:_AT": "966c9c9bb872a7a7",
-        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "ea3db6e6eb3c2d88",
+        "Python:spaces.py:_all_guard_answers, ALL_GUARD_ANSWERS": "cd8978d78a18f45f",
         "Python:spaces.py:_guard_answers_at": "52914967dc4f684f",
-        "Python:spaces.py:_holding": "2d2614fea9b75f63",
-        "callers:reached_by": "09f8fb0003d8da18"
+        "Python:spaces.py:_holding": "1c0bd9fa481599e9"
       }
     },
     "Python:spaces.py:where": {
-      "own": "a2411416f17c7a15:1b3d28e9f4683702",
+      "own": "a2411416f17c7a15:de8a0bfe92c37e9b",
       "rounds": 1,
       "read": {
         "Python:spaces.py:AXES": "baed06bcbdb88643",
         "Python:spaces.py:_ANYTHING": "a43b34deb55b8fb5",
-        "Python:spaces.py:guard_answers_in": "72bcdaac3d804961"
+        "Python:spaces.py:guard_answers_in": "367123a2b540ec63"
       }
     },
     "Python:spec_tests.py": {
@@ -25718,8 +25851,11 @@
         "Grammar:yeast-spec-1.2.yaml:c-reserved": "6cb87554267ba954",
         "Grammar:yeast-spec-1.2.yaml:c-sequence-entry": "845946b7a487cbfa",
         "Python:ir.py:ROOT": "dbede7881f48a6d2",
-        "mentions:c-reserved": "176425a055315c87",
-        "mentions:c-sequence-entry": "180907479e4d4b1c"
+        "Python:ir2spec.py:INDICATORS": "a4d1c0859dc454f4",
+        "Python:validate_grammar.py:_validate": "14ebcff4487fdf22",
+        "mentions:_UNREFERENCED": "c9b170f99f1b9bf1",
+        "mentions:c-reserved": "4c0f31b63b8f18f1",
+        "mentions:c-sequence-entry": "1c02eee325bf7002"
       }
     },
     "Python:validate_grammar.py:_case_faults": {
@@ -25758,7 +25894,7 @@
       "own": "139d6f2388905e2b:d0cc2b89d04d1af0",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:_MATCHED": "d742152accff3d5a",
+        "Python:interpreter.py:_MATCHED": "0678527d28f17002",
         "Python:interpreter.py:_try_switch": "feb2ecf565629205",
         "Python:ir.py:CaseTree": "6ad350cc1a9f7d67",
         "Python:ir.py:FailTree": "57ac4bd51de72aa9",
@@ -25866,10 +26002,9 @@
       "own": "1b3ef147c0e29620:edbfa80eecad2676",
       "rounds": 1,
       "read": {
-        "Python:interpreter.py:Emitter": "052e754b33f5f3fd",
-        "Python:interpreter.py:Emitter.try_consume": "6b00db6b9b9560ba",
-        "Python:wire.py:is_clean": "fbde89a79d60f1d3",
-        "callers:Mark": "d29ae5005142c833"
+        "Python:interpreter.py:Emitter": "c5d2fb0f9f576f74",
+        "Python:wire.py:_advance": "ed6bf54f3923a5a7",
+        "mentions:Mark": "bf8c17d110483dd5"
       }
     },
     "Python:wire.py:Token": {
@@ -25972,13 +26107,12 @@
       }
     },
     "Python:wrap_long_comments.py": {
-      "own": "152c5d365f294d1b:53a611417bdf1ec8",
+      "own": "74729f1761b60d49:53a611417bdf1ec8",
       "rounds": 1,
       "read": {
         "Make:Makefile:.stamps/vet-format-py, vet-format-py": "5094464cb714bd6b",
-        "Make:Makefile:reformat": "dca2124a61c077d0",
+        "Make:Makefile:reformat": "10cec1615aa903ee",
         "Make:Makefile:reformat-c": "2099fe4c83c8ee68",
-        "Make:Makefile:reformat-make": "379e23e50b268b22",
         "Make:Makefile:reformat-md": "c203aba8ac34041e",
         "Make:Makefile:reformat-py": "3ace1d4ccb026243",
         "Make:Makefile:vet-format": "edbc3c9eed5452e8",
@@ -25989,7 +26123,8 @@
         "Python:collect_fragments.py:standalone_comments": "017e05f368e87376",
         "Python:collect_fragments.py:trailing_comments": "914fde7c45378fe0",
         "Python:gate.py:TOOLS": "7cecf199d3e5a908",
-        "Python:gate.py:TOOL_DIRECTIVE": "ba751b84cc6c39d6"
+        "Python:gate.py:TOOL_DIRECTIVE": "ba751b84cc6c39d6",
+        "mentions:wrap_long_comments.py": "f6682db5a2aefae4"
       }
     },
     "Python:wrap_long_comments.py:_A_BULLET": {
@@ -26072,7 +26207,7 @@
       "own": "4d745de81928b3d8:a856b39b370c5ced",
       "rounds": 1,
       "read": {
-        "Python:agent_calls.py:_replied": "f117c7d97c76f66b",
+        "Python:agent_calls.py:_replied": "897588ccbd389a31",
         "Python:prose_answer.py": "c7d138c4ae748636"
       }
     },
@@ -26558,6 +26693,16 @@
         "Python:claim_state.py:claims_written": "2f4923eae6ffab17"
       }
     },
+    "Shell:no-shell-file-writes.sh:#8f2f6188": {
+      "own": "8f2f61888e7decc0:e3b0c44298fc1c14",
+      "rounds": 1,
+      "read": {
+        "Make:Makefile": "a249933b5e20d125",
+        "Make:Makefile:reformat": "10cec1615aa903ee",
+        "Python:wrap_long_comments.py:_is_past_the_width": "dd265f43d047f72d",
+        "Python:wrap_long_comments.py:_offenders": "13fd14d79ec0d2ed"
+      }
+    },
     "Shell:no-shell-file-writes.sh:#96173432": {
       "own": "961734325c9dfbba:e3b0c44298fc1c14",
       "rounds": 1,
@@ -26591,18 +26736,6 @@
         "Shell:no-shell-file-writes.sh": "0635ac05662e2147"
       }
     },
-    "Shell:no-shell-file-writes.sh:#d3fd90ce": {
-      "own": "d3fd90ce8eee5665:e3b0c44298fc1c14",
-      "rounds": 1,
-      "read": {
-        "Make:Makefile:reformat": "dca2124a61c077d0",
-        "Make:Makefile:reformat-make": "379e23e50b268b22",
-        "Make:Makefile:reformat-py": "3ace1d4ccb026243",
-        "Make:Makefile:reformat-sh": "04c6d030c614ea3b",
-        "Python:wrap_long_comments.py:_is_past_the_width": "dd265f43d047f72d",
-        "Python:wrap_long_comments.py:_offenders": "13fd14d79ec0d2ed"
-      }
-    },
     "Shell:no-shell-file-writes.sh:#e0bda838": {
       "own": "e0bda8389ffbdd2d:e3b0c44298fc1c14",
       "rounds": 1,
@@ -26616,10 +26749,9 @@
       "read": {
         "Python:converge_claims.py:_one_call": "3d6f35c72b919d51",
         "Python:converge_claims.py:_record_path": "ab23ab1621a1ea10",
-        "Python:fetch_fragments.py:_fetched": "5cab617938d2b2fb",
         "Python:fetch_fragments.py:_recorded": "d024e7e3cd568139",
         "Shell:no-shell-file-writes.sh": "0635ac05662e2147",
-        "mentions:CLAIM_RECORD": "ab6f1ae6ef97291e"
+        "mentions:CLAIM_RECORD": "e674f0122b869350"
       }
     },
     "Shell:no-shell-file-writes.sh:#eabeb446": {
@@ -26750,16 +26882,16 @@
       }
     },
     "YAML:messages.yaml": {
-      "own": "5bd4f903d50c0442:500859fe7d433b1f",
+      "own": "dde39923cb805d98:500859fe7d433b1f",
       "rounds": 1,
       "read": {
         "C:decoder.c:ys_next_char_slow": "e841ed7a3801dd23",
         "C:decoder.h:ys_next_char": "13460805481f535a",
         "C:decoder_tables.h:YS_LIT_KEY_INVALID": "34d941272d969508",
         "C:messages.c:YS_MESSAGES": "cb561a85570a3d36",
+        "Python:annotated2ir.py:DEFAULT_GRAMMAR": "455c4f2974834f98",
         "Python:check_messages.py": "7974035f5749f5ee",
-        "Python:interpreter.py": "20e3f713b9db2e47",
-        "mentions:messages.yaml": "83fcd32decbcc30f"
+        "Python:interpreter.py": "a2f28d11e0cebae7"
       }
     },
     "YAML:test.yml": {

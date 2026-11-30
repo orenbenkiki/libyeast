@@ -872,8 +872,14 @@ reformat-yaml:
 reformat-make:
 	python3 scripts/wrap_long_comments.py --apply Makefile
 
+# The formatters of the languages above. A formatter starts once `regen` has written the generated files. The run then
+# formats `src/decoder_tables.h`. `reformat-md` skips the agent definitions, and no formatter reads
+# `generator/cited_names.json`. `regen` reads the Python that `reformat-py` rewrites, and finishes before it.
+REFORMATS := reformat-c reformat-md reformat-py reformat-cmake reformat-sh reformat-js reformat-yaml reformat-make
+$(REFORMATS): regen
+
 # Reformats the languages above in a single run.
-reformat: reformat-c reformat-md reformat-py reformat-cmake reformat-sh reformat-js reformat-yaml reformat-make
+reformat: $(REFORMATS)
 
 # check-build-deps checks the tools a C build needs. check-dev-deps checks those and then the tools a developer needs.
 # Both targets run `check-deps.sh`. That script prints a missing tool by name.

@@ -3,7 +3,8 @@
 Run an agent as a subprocess of the Claude command, and journal what the call cost.
 
 A driver names its kinds of call. `Caller` holds the agent, the answer shape and the turn budget a kind of call takes.
-`converge_prose` settles the prose between a critic and a comparator, and it reaches those agents through here.
+`converge_prose` settles the prose between a critic, a comparator and a claims reader, and it reaches those agents
+through here.
 
 The agent reads its message over standard input. The command writes a JSON line per event. The init line lists the tools
 the agent holds. An agent lacking a tool `write_agent_prompts.TOOLS` names stops the run. A record of the call joins the
@@ -229,6 +230,9 @@ async def _replied(
             result = held
     await run.wait()
     said = (await aside).decode(errors="replace").strip()
+    if not result and run.returncode in _STOP_EXITS:
+        why = f"a stop signal ended the command with {run.returncode}"
+        return {"is_error": True, KILLED: True, "result": f"{why}: {said}" if said else why}
     if not result:
         return {"is_error": True, "result": said or f"the command wrote no answer and left with {run.returncode}"}
     if not is_checked:
@@ -327,7 +331,7 @@ async def spoken(
 
     A seed call holds no batch. The record of such a call counts no item and no prose. `environment` names what this
     call adds to the agent's environment. `is_kept` keeps the transcript of a call that answers, and the reply names
-    that transcript. `is_a_seed` stops the call once it has written the cached prefix.
+    that transcript. `is_a_seed` stops the call at its first assistant message.
     """
     began = time.monotonic()
     caller.calls += 1
@@ -393,6 +397,12 @@ def killed(caller: Caller) -> None:
 
 # The signals that stop a run. A terminal sends `SIGINT` and `SIGHUP`, and `kill` sends `SIGTERM`.
 _STOP_SIGNALS = ("SIGTERM", "SIGHUP", "SIGINT")
+
+# The exit codes of an agent a stop signal ended.
+_STOP_EXITS = frozenset(code for name in _STOP_SIGNALS for code in (-signal.Signals[name], 128 + signal.Signals[name]))
+
+# The key of a reply from an agent a stop signal ended. `converge_prose` records no result for such a reply.
+KILLED = "is_killed"
 
 
 def stops_on_signals(stop: Callable[[str], None]) -> None:
